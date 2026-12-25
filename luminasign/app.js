@@ -113,7 +113,7 @@
       modalPayNote: 'Secure payment via Polar.sh / Creem / Paddle invoice link.',
       proceedCheckout: 'Proceed to Secure Checkout',
       emailInvoice: 'Request Payment Invoice by Email',
-      modalNoticeNoCheckout: 'Download your Order Spec JSON below and click "Request Payment Invoice by Email" (or send the code to hello@luminasign.co). We confirm proof + send your secure Polar.sh / Creem / Paddle payment link within 24 hours.',
+      modalNoticeNoCheckout: 'Download your Order Spec JSON below and click "Request Payment Invoice by Email" (or send the code to support@soloforgelabs.com). We confirm proof + send your secure Polar.sh / Creem / Paddle payment link within 24 hours.',
       modalNoticeCheckout: 'Your exact configuration is ready. Click below to complete secure checkout, and keep your Order Spec (.json) for instant production proof matching.',
       copiedToast: 'Summary copied to clipboard.',
       downloadedToast: 'Order spec downloaded (.json).',
@@ -240,7 +240,7 @@
       modalPayNote: '支持 Polar.sh / Creem / Paddle 合规支付链接结算。',
       proceedCheckout: '前往安全结账',
       emailInvoice: '发送邮件获取付款链接',
-      modalNoticeNoCheckout: '请先下载订单规格文件（.json），再点击“发送邮件获取付款链接”联系 hello@luminasign.co。我们将在 24 小时内确认排版稿并发送 Polar.sh / Creem / Paddle 安全账单。',
+      modalNoticeNoCheckout: '请先下载订单规格文件（.json），再点击“发送邮件获取付款链接”联系 support@soloforgelabs.com。我们将在 24 小时内确认排版稿并发送 Polar.sh / Creem / Paddle 安全账单。',
       modalNoticeCheckout: '配置单已就绪，点击下方按钮即可进入安全结账页，建议同时保存规格文件（.json）以便快速核对排版。',
       copiedToast: '配置摘要已复制到剪贴板。',
       downloadedToast: '订单规格 JSON 已下载。',
@@ -1667,6 +1667,7 @@
     if (checkoutUrl) {
       noticeEl.textContent = t('modalNoticeCheckout');
       primaryCta.textContent = t('proceedCheckout');
+      primaryCta.setAttribute('aria-label', t('proceedCheckout'));
       primaryCta.onclick = () => {
         const sep = checkoutUrl.includes('?') ? '&' : '?';
         window.open(`${checkoutUrl}${sep}ref=${encodeURIComponent(spec.order_id)}`, '_blank', 'noopener,noreferrer');
@@ -1674,6 +1675,7 @@
     } else {
       noticeEl.textContent = t('modalNoticeNoCheckout');
       primaryCta.textContent = t('emailInvoice');
+      primaryCta.setAttribute('aria-label', t('emailInvoice'));
       primaryCta.onclick = () => {
         const subject = encodeURIComponent(`LuminaSign Order ${spec.order_id} — $${spec.quote.total_usd} USD`);
         const body = encodeURIComponent(`${formatSummaryText(spec)}\n\nPlease confirm proof and send my secure payment link.`);
@@ -1984,7 +1986,7 @@
 
     resultEl.innerHTML = `
       <div><strong>${state.lang === 'zh' ? '已生成免费效果图申请单' : 'Mockup request ready'}: <span class="tabular">${escapeHtml(rfqCode)}</span></strong></div>
-      <div>${state.lang === 'zh' ? '我们将在 24 小时内回复等比效果图与确认报价。请下载 JSON 并通过邮件发给 hello@luminasign.co：' : 'We respond within 24 hours with a scaled digital proof and firm quote. Send your brief directly or save a copy below:'}</div>
+      <div>${state.lang === 'zh' ? '我们将在 24 小时内回复等比效果图与确认报价。请下载 JSON 并通过邮件发给 support@soloforgelabs.com：' : 'We respond within 24 hours with a scaled digital proof and firm quote. Send your brief directly or save a copy below:'}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn btn-primary btn-sm" href="mailto:${CFG.orderEmail}?subject=${subject}&body=${body}">${state.lang === 'zh' ? '发送邮件申请' : 'Send RFQ Email'}</a>
         <button id="rfqDownloadBtn" type="button" class="btn btn-secondary btn-sm">${state.lang === 'zh' ? '下载 RFQ (.json)' : 'Download RFQ (.json)'}</button>

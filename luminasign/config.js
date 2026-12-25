@@ -15,7 +15,7 @@
     currency: 'USD',
     currencySymbol: '$',
     supportEmail: 'support@soloforgelabs.com',
-    orderEmail: 'hello@luminasign.co',
+    orderEmail: 'support@soloforgelabs.com',
     leadTimeEn: '7–10 Business Days Express Door-to-Door',
     leadTimeZh: '7–10 个工作日国际特快直达门对门',
     warrantyYears: 2,

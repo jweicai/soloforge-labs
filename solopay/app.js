@@ -914,7 +914,7 @@ function applyTheme(theme) {
   state.theme = clean;
   document.documentElement.setAttribute('data-theme', clean);
   const meta = $('meta-theme-color');
-  if (meta) meta.setAttribute('content', clean === 'light' ? '#f8fafc' : '#090d16');
+  if (meta) meta.setAttribute('content', clean === 'light' ? '#fbfbfd' : '#06070a');
   const btn = $('btn-theme-toggle');
   if (btn) btn.setAttribute('aria-pressed', String(clean === 'light'));
   try { localStorage.setItem(STORAGE_KEYS.theme, clean); } catch { /* ignore */ }

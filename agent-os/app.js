@@ -1099,7 +1099,7 @@
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
     const meta = $('meta-theme-color');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f8fafc' : '#090d16');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#fbfbfd' : '#06070a');
     const icon = $('theme-icon');
     if (icon) {
       icon.innerHTML = state.theme === 'light' ? '<use href="#ic-moon"/>' : '<use href="#ic-sun"/>';
