@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,9 +13,10 @@
   <meta property="og:title" content="SoloForge Labs — AI Export B2B, EU Compliance &amp; Custom LED Signage" />
   <meta property="og:description" content="Offline-first global trade tools and custom commercial LED signage backed by real factory benchmarks and transparent pricing." />
   <meta property="og:image" content="https://jweicai.github.io/soloforge-labs/og-card.svg" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#06070a" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preload" as="image" href="./assets/hero-stage.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="./styles.css?v=4.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -104,8 +105,8 @@
   </script>
 </head>
 <body>
-  <!-- Global 48px Translucent Navigation -->
-  <header class="global-nav">
+  <!-- Adaptive 52px Translucent Global Navigation -->
+  <header class="global-nav" id="globalNav" data-nav-tone="dark">
     <div class="nav-inner">
       <a class="nav-brand" href="#top" aria-label="SoloForge Labs">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -116,115 +117,201 @@
       </a>
 
       <nav class="nav-center" aria-label="Primary">
-        <a href="#solutions" data-i18n="navSolutions">核心方案</a>
-        <a href="#evidence" data-i18n="navEvidence">实测研究</a>
+        <a href="#showcase" data-i18n="navShowcase">实景演示</a>
+        <a href="#solutions" data-i18n="navSolutions">核心产品</a>
+        <a href="#evidence" data-i18n="navEvidence">实测档案</a>
         <a href="#trust" data-i18n="navTrust">信任与标准</a>
         <a href="#faq" data-i18n="navFaq">常见问题</a>
-        <a href="#contact" data-i18n="navContact">商务咨询</a>
       </nav>
 
       <div class="nav-controls">
-        <button id="langToggleBtn" class="nav-btn" type="button" aria-label="Switch language">EN</button>
-        <button id="themeToggleBtn" class="nav-btn nav-icon-btn" type="button" aria-label="Toggle theme" title="Light / Dark">
+        <button id="langToggleBtn" class="nav-pill" type="button" aria-label="Switch language">EN</button>
+        <button id="themeToggleBtn" class="nav-pill nav-icon-btn" type="button" aria-label="Toggle theme" title="Editorial / Dark">
           <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
         </button>
+        <a class="nav-cta" href="#contact" data-i18n="navCta">预约咨询</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Centered Monumental Hero -->
-    <section class="hero">
-      <div class="container hero-center">
-        <p class="hero-eyebrow" data-i18n="heroEyebrow">SoloForge Labs</p>
-        <h1 class="hero-display" data-i18n="heroTitle">工程至简，信任有据。</h1>
-        <p class="hero-sub" data-i18n="heroLead">
-          离线优先的 AI 外贸可见度与欧盟合规软件，以及直达门店的商用定制发光标牌。透明一口价，经得起真实工厂检验。
+    <!-- Full-Bleed Cinematic Flagship Hero (Always immediately visible) -->
+    <section class="hero-cinema" data-tone-section="dark">
+      <img
+        class="hero-media"
+        id="heroParallaxImg"
+        src="./assets/hero-stage.webp"
+        alt="Obsidian optical glass prism studio light refraction"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="hero-kicker" data-i18n="heroKicker">SOLOFORGE LABS · 2026 SUITE</p>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitle1">中国制造出海，</span><br />
+          <span data-i18n="heroTitle2">每一环都经得起检验。</span>
+        </h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          外贸 B2B 的 AI 搜索（GEO）改造、100% 离线欧盟 GPSR 合规软件，与直达门店的商用 3D 发光字。透明一口价，真实工厂实测驱动。
         </p>
-        <div class="hero-ctas">
-          <a class="pill-primary" href="#solutions" data-i18n="ctaExplore">探索全部方案</a>
-          <a class="text-cta" href="#contact"><span data-i18n="ctaConsult">预约商务咨询</span> <span class="chev" aria-hidden="true">›</span></a>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#solutions" data-i18n="ctaExplore">探索三大旗舰产品</a>
+          <a class="btn-glass" href="#evidence"><span data-i18n="ctaEvidence">10 家工厂实测档案</span> <span class="chev" aria-hidden="true">›</span></a>
         </div>
       </div>
 
-      <!-- Segmented Switcher + Wide Studio Stage -->
-      <div class="container stage-wrap reveal">
-        <div id="segmentedControl" class="segmented-control" role="tablist" aria-label="Product Showcase">
+      <!-- Quiet Frosted Metric Dock -->
+      <div class="container hero-dock-wrap">
+        <div class="hero-dock">
+          <div class="dock-item">
+            <strong class="tabular">49.4 <span class="dock-arrow">→</span> 100</strong>
+            <span data-i18n="dock1">出口工厂均分 vs 本站 GEO 自检</span>
+          </div>
+          <div class="dock-sep" aria-hidden="true"></div>
+          <div class="dock-item">
+            <strong class="tabular">0 KB</strong>
+            <span data-i18n="dock2">SKU / 欧代 / 墙面图全离线零上云</span>
+          </div>
+          <div class="dock-sep" aria-hidden="true"></div>
+          <div class="dock-item">
+            <strong class="tabular">7–10d</strong>
+            <span data-i18n="dock3">商用发光字全包直达 · MOQ 1 件起</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Studio Showcase (Immediately visible, gallery surface) -->
+    <section id="showcase" class="showcase-section" data-tone-section="light">
+      <div class="container">
+        <div class="section-head centered">
+          <p class="section-eyebrow" data-i18n="scSectionEyebrow">实时产品演播台</p>
+          <h2 class="section-display" data-i18n="scSectionTitle">不用听承诺，直接点开试。</h2>
+          <p class="section-sub" data-i18n="scSectionLead">切换真实工厂样本、六国合规语种与 3D 色温，直观查看三大旗舰产品的交付质感。</p>
+        </div>
+
+        <div id="segmentedControl" class="segmented-control" role="tablist" aria-label="Interactive Product Showcase">
           <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-sc="geo">GeoPulse GEO</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sc="gpsr">GPSR Studio</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sc="lumina">LuminaSign 3D</button>
         </div>
 
-        <div class="apple-stage">
-          <!-- Stage 1: GeoPulse -->
+        <div class="stage-shell">
+          <!-- Stage 1: GeoPulse Live Factory Sample Switcher -->
           <div class="stage-panel active" data-sc-panel="geo">
-            <div class="stage-geo-grid">
-              <div class="stage-geo-visual">
-                <svg class="stage-ring" width="164" height="164" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--ring-track)" stroke-width="6"/>
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
-                  <text x="60" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="var(--text-primary)" letter-spacing="-1">100</text>
-                  <text x="60" y="76" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-muted)" letter-spacing="1.4">GRADE A</text>
-                </svg>
+            <div class="geo-stage-grid">
+              <div class="geo-visual-frame">
+                <img class="frame-bg" src="./assets/card-geopulse.webp" alt="Optical data beams converging in dark glass" width="1200" height="675" loading="eager" />
+                <div class="frame-scrim" aria-hidden="true"></div>
+                <div class="geo-glass-card">
+                  <div class="geo-sample-tabs" role="group" aria-label="Factory Sample">
+                    <button type="button" class="sample-pill" data-sample="cnc">CNC 17</button>
+                    <button type="button" class="sample-pill" data-sample="pack">Pack 84</button>
+                    <button type="button" class="sample-pill active" data-sample="self">SoloForge 100</button>
+                  </div>
+                  <div class="geo-meter-row">
+                    <svg class="score-ring" width="118" height="118" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="7"/>
+                      <circle id="geoRingProgress" cx="60" cy="60" r="49" fill="none" stroke="#30d158" stroke-width="7" stroke-linecap="round" stroke-dasharray="307.88" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                      <text id="geoRingScore" x="60" y="60" text-anchor="middle" font-size="34" font-weight="700" fill="#f5f5f7" letter-spacing="-1">100</text>
+                      <text id="geoRingGrade" x="60" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#30d158" letter-spacing="1.4">GRADE A</text>
+                    </svg>
+                    <div class="geo-sample-meta">
+                      <strong id="geoSampleName">SoloForge Labs 官方站点</strong>
+                      <span id="geoSampleDesc">2026-12-25 公网实测 · 12/12 项全部通过</span>
+                    </div>
+                  </div>
+                  <div class="geo-live-bars">
+                    <div class="glb-row"><span>robots.txt AI</span><div class="glb-track"><div id="glb1" class="glb-fill" style="width:100%"></div></div><b id="glb1v" class="tabular">100%</b></div>
+                    <div class="glb-row"><span>/llms.txt</span><div class="glb-track"><div id="glb2" class="glb-fill" style="width:100%"></div></div><b id="glb2v" class="tabular">100%</b></div>
+                    <div class="glb-row"><span>Product Schema</span><div class="glb-track"><div id="glb3" class="glb-fill" style="width:100%"></div></div><b id="glb3v" class="tabular">100%</b></div>
+                    <div class="glb-row"><span>FAQPage Schema</span><div class="glb-track"><div id="glb4" class="glb-fill" style="width:100%"></div></div><b id="glb4v" class="tabular">100%</b></div>
+                  </div>
+                </div>
               </div>
-              <div class="stage-geo-copy">
-                <p class="stage-kicker" data-i18n="scGeoKicker">实测对比 · 深圳 / 东莞 / 宁波</p>
-                <h2 class="stage-title" data-i18n="scGeoTitle">从行业均分 49.4，到 AI 可读满分 100。</h2>
-                <div class="stage-metrics">
-                  <div class="sm-row"><span data-i18n="scBar1">Product Schema 现状</span><strong class="tabular">0 / 8</strong></div>
-                  <div class="sm-row"><span data-i18n="scBar2">/llms.txt 索引覆盖</span><strong class="tabular">1 / 8</strong></div>
-                  <div class="sm-row"><span data-i18n="scBar3">AI 爬虫正常放行</span><strong class="tabular">6 / 8</strong></div>
+
+              <div class="stage-side-copy">
+                <span class="side-kicker" data-i18n="scGeoKicker">外贸 B2B · v1.1</span>
+                <h3 data-i18n="scGeoTitle">不推翻旧官网，24 小时补齐 AI 可读底座。</h3>
+                <p data-i18n="scGeoBody">点击左侧真实工厂样本，直观看到 17 分普通工厂、84 分头部包装厂与 100 分完整 GEO 站点之间的硬指标差距。内含 HTTP 403 防火墙拦截诊断与 8 件套标准改造包。</p>
+                <div class="side-spec-list">
+                  <div><strong class="tabular">¥1,980</strong><span data-i18n="scGeoSpec1">一次性买断 · 零年费</span></div>
+                  <div><strong class="tabular">24h</strong><span data-i18n="scGeoSpec2">含 PI/CI/PL 单证台</span></div>
                 </div>
                 <a class="text-cta" href="./geopulse/"><span data-i18n="scLinkGeo">打开 GeoPulse 工作台</span> <span class="chev" aria-hidden="true">›</span></a>
               </div>
             </div>
           </div>
 
-          <!-- Stage 2: GPSR Studio -->
+          <!-- Stage 2: GPSR Studio Real Photo + 6-Language Switcher -->
           <div class="stage-panel" data-sc-panel="gpsr">
-            <div class="stage-gpsr-wrap">
-              <div class="physical-label">
-                <div class="pl-head">
-                  <strong>Silicone Cable Organizer (4-Pack)</strong>
-                  <span class="pl-tag">EU GPSR</span>
-                </div>
-                <div class="pl-meta tabular">MODEL: CBO-M4 &nbsp;·&nbsp; LOT: 2026W52 &nbsp;·&nbsp; EN · DE · FR · IT · ES · NL</div>
-                <div class="pl-rp"><strong>EC REP</strong> &nbsp;EuroTrust Compliance GmbH · Friedrichstrasse 123, Berlin, DE</div>
-                <div class="pl-mid">
-                  <div class="pl-syms">
-                    <span>CE</span><span>WEEE</span><span>FR · Triman</span><span>PAP 21</span>
+            <div class="gpsr-stage-grid">
+              <div class="gpsr-photo-frame">
+                <img class="frame-photo" src="./assets/card-gpsr.webp" alt="Minimal white shipping box, thermal label roll, and precision caliper on limestone" width="1200" height="900" loading="eager" />
+                <div class="label-float">
+                  <div class="lf-top">
+                    <strong>Silicone Cable Organizer</strong>
+                    <span class="lf-badge" id="gpsrLangBadge">EN · EU GPSR</span>
                   </div>
-                  <svg width="52" height="52" viewBox="0 0 21 21" aria-hidden="true">
-                    <rect width="21" height="21" fill="#ffffff"/>
-                    <path d="M1 1h6v6H1zM2 2v4h4V2zM3 3h2v2H3zM14 1h6v6h-6zM15 2v4h4V2zM16 3h2v2h-2zM1 14h6v6H1zM2 15v4h4v-4zM3 16h2v2H3zM9 2h2v2H9zM9 6h2v2H9zM11 8h2v2h-2zM8 10h2v2H8zM12 11h3v2h-3zM10 14h2v2h-2zM14 14h2v2h-2zM17 15h2v3h-2zM13 18h3v2h-3z" fill="#1d1d1f"/>
-                  </svg>
+                  <div class="lf-warning" id="gpsrWarningText">Warning: Not suitable for children under 3 years. Small parts hazard.</div>
+                  <div class="lf-rp"><strong>EC REP</strong> EuroTrust Compliance GmbH · Berlin, DE</div>
+                  <div class="lf-bottom">
+                    <div class="lf-syms"><span>CE</span><span>FR · Triman</span><span>PAP 21</span></div>
+                    <svg width="38" height="38" viewBox="0 0 21 21" aria-hidden="true">
+                      <rect width="21" height="21" fill="#ffffff"/>
+                      <path d="M1 1h6v6H1zM2 2v4h4V2zM3 3h2v2H3zM14 1h6v6h-6zM15 2v4h4V2zM16 3h2v2h-2zM1 14h6v6H1zM2 15v4h4v-4zM3 16h2v2H3zM9 2h2v2H9zM9 6h2v2H9zM11 8h2v2h-2zM8 10h2v2H8zM12 11h3v2h-3zM10 14h2v2h-2zM14 14h2v2h-2zM17 15h2v3h-2zM13 18h3v2h-3z" fill="#1d1d1f"/>
+                    </svg>
+                  </div>
                 </div>
-                <div class="pl-barcode" aria-hidden="true"></div>
-                <div class="pl-foot tabular">ISO/IEC 15417 Code-128B · mod 103 verified</div>
               </div>
-              <div class="stage-center-caption">
-                <p data-i18n="scGpsrPill">六语种矢量合规标签、221 条高频 TRO 词库，100% 浏览器离线运行。</p>
+
+              <div class="stage-side-copy">
+                <span class="side-kicker" data-i18n="scGpsrKicker">欧盟合规 · v1.1</span>
+                <h3 data-i18n="scGpsrTitle">六国语种矢量标签，0 KB 浏览器离线出标。</h3>
+                <p data-i18n="scGpsrBody">点击下方语种实时切换安全警示语。内置 ISO/IEC 15417 Code-128B 条码、ISO/IEC 18004 QR 追溯码、法国 Triman 标与 221 条高频 TRO 词库批量扫描 CSV。</p>
+                <div class="lang-switch-row" role="group" aria-label="EU Label Language">
+                  <button type="button" class="eu-pill active" data-eulang="EN">EN</button>
+                  <button type="button" class="eu-pill" data-eulang="DE">DE</button>
+                  <button type="button" class="eu-pill" data-eulang="FR">FR</button>
+                  <button type="button" class="eu-pill" data-eulang="IT">IT</button>
+                  <button type="button" class="eu-pill" data-eulang="ES">ES</button>
+                  <button type="button" class="eu-pill" data-eulang="NL">NL</button>
+                </div>
+                <div class="side-spec-list">
+                  <div><strong class="tabular">221</strong><span data-i18n="scGpsrSpec1">TRO 与合规规则词条</span></div>
+                  <div><strong class="tabular">¥19.9 – ¥99</strong><span data-i18n="scGpsrSpec2">或 $29 终身买断</span></div>
+                </div>
                 <a class="text-cta" href="./gpsr/"><span data-i18n="scLinkGpsr">打开 GPSR Studio</span> <span class="chev" aria-hidden="true">›</span></a>
               </div>
             </div>
           </div>
 
-          <!-- Stage 3: LuminaSign 3D -->
-          <div class="stage-panel stage-panel-dark" data-sc-panel="lumina">
-            <div class="studio-wall">
-              <div class="studio-aura" aria-hidden="true"></div>
-              <div class="neon-emblem">
-                <svg width="68" height="50" viewBox="0 0 64 48" fill="none" aria-hidden="true">
-                  <path d="M18 22h24v11a12 12 0 0 1-24 0V22Z" stroke="#fff8ec" stroke-width="3"/>
-                  <path d="M42 24h5.5a5 5 0 0 1 0 10H42" stroke="#fff8ec" stroke-width="3"/>
-                  <path d="M25 14c0-4 3.5-4 3.5-8M33 14c0-4 3.5-4 3.5-8" stroke="#fff8ec" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-                <div class="neon-word">BREW HOUSE</div>
-              </div>
-              <div class="studio-wall-caption">
-                <p data-i18n="scLumPill">30&quot; / 75 cm · $199 全包一口价 · 零定金陷阱 · 7–10 工作日直达门店</p>
-                <a class="text-cta light-link" href="./luminasign/"><span data-i18n="scLinkLum">进入 LuminaSign 定制台</span> <span class="chev" aria-hidden="true">›</span></a>
+          <!-- Stage 3: LuminaSign Architectural Dusk Photo + Live Kelvin Switcher -->
+          <div class="stage-panel stage-panel-photo" data-sc-panel="lumina">
+            <div class="lumina-cinema">
+              <img class="lumina-img" id="luminaStageImg" src="./assets/card-luminasign.webp" alt="Backlit brass geometric sign on dark fluted basalt exterior wall at dusk" width="1200" height="900" loading="eager" />
+              <div class="lumina-tint" id="luminaTint" data-kelvin="3000" aria-hidden="true"></div>
+              <div class="lumina-vignette" aria-hidden="true"></div>
+
+              <div class="lumina-overlay-bottom">
+                <div class="lumina-meta">
+                  <span class="side-kicker light-kicker" data-i18n="scLumKicker">商业定制 · v1.1 · MOQ 1</span>
+                  <h3 data-i18n="scLumTitle">把自家墙面放进去，提前看门头夜光。</h3>
+                  <p data-i18n="scLumBody">$169–$589 USD 全包一口价 · 零定金陷阱 · UL/CE/UKCA/SAA 电源 · 4h 老化视频 · 7–10 工作日直达。</p>
+                </div>
+                <div class="lumina-controls">
+                  <div class="kelvin-group" role="group" aria-label="Color Temperature">
+                    <button type="button" class="kelvin-btn active" data-kelvin="3000"><span class="k-dot k3000"></span>3000K</button>
+                    <button type="button" class="kelvin-btn" data-kelvin="4500"><span class="k-dot k4500"></span>4500K</button>
+                    <button type="button" class="kelvin-btn" data-kelvin="6000"><span class="k-dot k6000"></span>6000K</button>
+                  </div>
+                  <a class="btn-primary btn-sm" href="./luminasign/" data-i18n="scLinkLum">进入 LuminaSign 定制台</a>
+                </div>
               </div>
             </div>
           </div>
@@ -232,83 +319,82 @@
       </div>
     </section>
 
-    <!-- Asymmetric Sculptural Bento Grid -->
-    <section id="solutions" class="section">
+    <!-- Full-Bleed Visual Bento Solutions Matrix -->
+    <section id="solutions" class="section-gallery" data-tone-section="light">
       <div class="container">
-        <div class="section-intro reveal">
-          <h2 class="section-display" data-i18n="solTitle">三大核心方案。</h2>
-          <p class="section-sub" data-i18n="solLead">每一项都面向真实商业场景设计，独立法务合规，一次性透明定价。</p>
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="solEyebrow">产品矩阵</p>
+          <h2 class="section-display" data-i18n="solTitle">三大旗舰方案。</h2>
+          <p class="section-sub" data-i18n="solLead">每一条产品线都配独立双语隐私、条款与退款页，一次透明定价，拒绝隐形套路。</p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Row 1: Full-width Featured Flagship -->
-          <article class="bento-tile bento-wide reveal">
-            <div class="bento-copy">
-              <span class="bento-eyebrow" data-i18n="pGeoTag">外贸 B2B · v1.1</span>
+        <div class="bento-matrix">
+          <!-- Row 1: Full-width Obsidian Flagship Visual Card -->
+          <article class="bento-card bento-flagship reveal">
+            <img class="bento-flagship-bg" src="./assets/card-geopulse.webp" alt="Crystalline optical glass data beam" width="1200" height="675" loading="lazy" />
+            <div class="bento-flagship-scrim" aria-hidden="true"></div>
+            <div class="bento-flagship-content">
+              <span class="card-tag light-kicker" data-i18n="pGeoTag">外贸 B2B · v1.1</span>
               <h3>GeoPulse Exporter</h3>
               <p data-i18n="pGeoDesc">不推翻旧官网，24 小时交付 8 件套 AI 搜索（GEO）改造包。内含 HTTP 403 防火墙阻拦诊断、同行 1v1 对比报告与多币种 PI/CI/PL 单证工作台。</p>
-              <div class="bento-links">
-                <a class="pill-primary pill-sm" href="./geopulse/" data-i18n="openTool">打开工作台</a>
-                <a class="text-cta" href="./geopulse/privacy.html"><span data-i18n="linkPrivacyShort">隐私政策</span> <span class="chev" aria-hidden="true">›</span></a>
+              <div class="flagship-stats">
+                <div><strong class="tabular">12/12</strong><span data-i18n="geoStat1">硬指标检测维度</span></div>
+                <div><strong class="tabular">24h</strong><span data-i18n="geoStat2">标准交付周期</span></div>
+                <div><strong class="tabular">¥1,980</strong><span data-i18n="geoStat3">一次性 · 零年费</span></div>
               </div>
-            </div>
-            <div class="bento-stat-cluster">
-              <div class="bs-item"><strong class="tabular">12/12</strong><span data-i18n="geoStat1">硬指标检测维度</span></div>
-              <div class="bs-item"><strong class="tabular">24h</strong><span data-i18n="geoStat2">改造包标准交付</span></div>
-              <div class="bs-item"><strong class="tabular">¥1,980</strong><span data-i18n="geoStat3">一次性 · 零年费</span></div>
+              <div class="card-actions">
+                <a class="btn-primary btn-sm" href="./geopulse/" data-i18n="openTool">打开工作台</a>
+                <a class="text-cta light-link" href="./geopulse/privacy.html"><span data-i18n="linkPrivacyShort">隐私政策</span> <span class="chev" aria-hidden="true">›</span></a>
+              </div>
             </div>
           </article>
 
-          <!-- Row 2: Light + Pure-Black Contrast Duo -->
-          <article class="bento-tile bento-light reveal">
-            <div class="bento-copy">
-              <span class="bento-eyebrow" data-i18n="pGpsrTag">欧盟合规 · v1.1</span>
+          <!-- Row 2: Paired Photo Gallery Cards -->
+          <article class="bento-card bento-photo-light reveal">
+            <div class="bento-card-head">
+              <span class="card-tag" data-i18n="pGpsrTag">欧盟合规 · v1.1</span>
               <h3>ComplianceMark GPSR Studio</h3>
               <p data-i18n="pGpsrDesc">100% 浏览器离线生成 6 国语种矢量标签、真实可扫 Code-128B 与 QR 追溯码、法国 Triman 标，并内置 221 条 TRO 词库批量扫描 CSV。</p>
-              <div class="bento-price tabular">¥19.9 – ¥99 / $29</div>
-              <div class="bento-links">
+              <div class="card-price tabular">¥19.9 – ¥99 / $29</div>
+              <div class="card-actions">
                 <a class="text-cta" href="./gpsr/"><span data-i18n="openTool">打开工作台</span> <span class="chev" aria-hidden="true">›</span></a>
                 <a class="text-cta subtle" href="./gpsr/refund.html"><span data-i18n="linkRefundShort">退款政策</span> <span class="chev" aria-hidden="true">›</span></a>
               </div>
             </div>
-            <div class="bento-visual-mini mono-visual">
-              <span class="mv-line">EU 2023/988 · FR Triman</span>
-              <span class="mv-big tabular">221</span>
-              <span class="mv-sub" data-i18n="gpsrStatSub">高危 TRO 与违规词条 · 0 KB 上传</span>
+            <div class="bento-photo-bottom">
+              <img src="./assets/card-gpsr.webp" alt="Minimal white packaging box, blank thermal label roll, and aluminum caliper" width="1200" height="900" loading="lazy" />
             </div>
           </article>
 
-          <article class="bento-tile bento-black reveal">
-            <div class="bento-copy">
-              <span class="bento-eyebrow light-eyebrow" data-i18n="pLumTag">商业定制 · v1.1</span>
+          <article class="bento-card bento-photo-black reveal">
+            <div class="bento-card-head">
+              <span class="card-tag light-kicker" data-i18n="pLumTag">商业定制 · v1.1</span>
               <h3>LuminaSign Studio</h3>
               <p data-i18n="pLumDesc">上传自家墙面照片与 Logo，实时预览商用 3D 亚克力发光门头字。零定金陷阱全包一口价，配齐安规电源与 1:1 钻孔图纸。</p>
-              <div class="bento-price tabular">$169 – $589 USD</div>
-              <div class="bento-links">
+              <div class="card-price tabular">$169 – $589 USD</div>
+              <div class="card-actions">
                 <a class="text-cta light-link" href="./luminasign/"><span data-i18n="launchStudio">进入定制台</span> <span class="chev" aria-hidden="true">›</span></a>
                 <a class="text-cta light-subtle" href="./luminasign/terms.html"><span data-i18n="linkTermsShort">服务条款</span> <span class="chev" aria-hidden="true">›</span></a>
               </div>
             </div>
-            <div class="bento-visual-mini glow-visual">
-              <span class="mv-line">MOQ 1 · UL / CE / IP67</span>
-              <span class="mv-big glow-text tabular">7–10d</span>
-              <span class="mv-sub" data-i18n="lumStatSub">4h 老化视频 · 运输破损免费重做</span>
+            <div class="bento-photo-bottom">
+              <img src="./assets/card-luminasign.webp" alt="Warm backlit halo geometric storefront emblem on dark fluted basalt wall" width="1200" height="900" loading="lazy" />
             </div>
           </article>
 
           <!-- Row 3: Foundation Utility Duo -->
-          <article class="bento-tile bento-compact reveal">
+          <article class="bento-card bento-utility reveal">
             <div>
-              <span class="bento-eyebrow" data-i18n="fPayTag">底座工具</span>
+              <span class="card-tag" data-i18n="fPayTag">底座工具</span>
               <h4>SoloPay &amp; LaunchKit</h4>
               <p data-i18n="fPayDesc">2026 八大合规收款通道净到手测算与双语独立法务页生成器。</p>
             </div>
             <a class="text-cta" href="./solopay/"><span data-i18n="openCalc">打开测算台</span> <span class="chev" aria-hidden="true">›</span></a>
           </article>
 
-          <article class="bento-tile bento-compact reveal">
+          <article class="bento-card bento-utility reveal">
             <div>
-              <span class="bento-eyebrow" data-i18n="fOsTag">治理框架</span>
+              <span class="card-tag" data-i18n="fOsTag">治理框架</span>
               <h4>OPC Agent OS</h4>
               <p data-i18n="fOsDesc">多 Agent 任务治理拓扑、并发边界冲突锁与 6 大 AI 员工编制沙盘。</p>
             </div>
@@ -318,87 +404,91 @@
       </div>
     </section>
 
-    <!-- Pure-Black "Pro" Empirical Research Chapter -->
-    <section id="evidence" class="pro-chapter">
-      <div class="container">
-        <div class="section-intro centered reveal">
-          <p class="pro-kicker" data-i18n="evKicker">2026 真实市场实测档案</p>
-          <h2 class="section-display pro-white" data-i18n="evTitle">用实测，取代猜想。</h2>
-          <p class="section-sub pro-muted" data-i18n="evLead">2026-12-25 直接抓取深圳、东莞、宁波 10 家在营包装与 CNC 出口工厂官网（非自造样本）。8 家可直达均分 49.4，1 家被防火墙 HTTP 403 拦截，1 家超时。</p>
+    <!-- Obsidian Precision Macro Empirical Research Chapter -->
+    <section id="evidence" class="research-chapter" data-tone-section="dark">
+      <img class="research-bg" src="./assets/card-research.webp" alt="Precision CNC-milled aerospace aluminum components in architectural grid" width="1600" height="900" loading="lazy" />
+      <div class="research-scrim" aria-hidden="true"></div>
+
+      <div class="container research-inner">
+        <div class="section-head centered reveal">
+          <p class="section-eyebrow light-kicker" data-i18n="evKicker">2026 真实市场实测档案</p>
+          <h2 class="section-display white-txt" data-i18n="evTitle">用实测，取代猜想。</h2>
+          <p class="section-sub silver-txt" data-i18n="evLead">2026-12-25 直接抓取深圳、东莞、宁波 10 家在营包装与 CNC 出口工厂官网（非自造样本）。8 家可直达均分 49.4，1 家被防火墙 HTTP 403 拦截，1 家超时。</p>
         </div>
 
-        <div class="pro-hero-numbers reveal">
-          <div class="phn-item">
-            <span class="phn-num tabular">49.4</span>
-            <span class="phn-lbl" data-i18n="phn1">8 家可直达工厂平均分</span>
+        <div class="research-figures reveal">
+          <div class="rf-item">
+            <span class="rf-num tabular">49.4</span>
+            <span class="rf-lbl" data-i18n="phn1">8 家可直达工厂平均分</span>
           </div>
-          <div class="phn-item">
-            <span class="phn-num phn-alert tabular">0 / 8</span>
-            <span class="phn-lbl" data-i18n="phn2">Product Schema 通过率</span>
+          <div class="rf-item">
+            <span class="rf-num rf-coral tabular">0 / 8</span>
+            <span class="rf-lbl" data-i18n="phn2">Product Schema 通过率</span>
           </div>
-          <div class="phn-item">
-            <span class="phn-num phn-ok tabular">100</span>
-            <span class="phn-lbl" data-i18n="phn3">SoloForge 本官网自检分</span>
+          <div class="rf-item">
+            <span class="rf-num rf-emerald tabular">100</span>
+            <span class="rf-lbl" data-i18n="phn3">SoloForge 本官网自检分</span>
           </div>
         </div>
 
-        <div class="pro-grid reveal">
-          <div class="pro-card">
+        <div class="research-panels reveal">
+          <div class="glass-panel">
             <h3 data-i18n="chartTitle">8 家可直达工厂通过率</h3>
             <div class="thin-bars">
-              <div class="tb-row"><span>Product JSON-LD Schema</span><div class="tb-track"><div class="tb-fill red" style="width:1.5%"></div></div><b class="tabular">0%</b></div>
+              <div class="tb-row"><span>Product JSON-LD Schema</span><div class="tb-track"><div class="tb-fill coral" style="width:1.5%"></div></div><b class="tabular">0%</b></div>
               <div class="tb-row"><span>/llms.txt AI Index</span><div class="tb-track"><div class="tb-fill amber" style="width:12.5%"></div></div><b class="tabular">12.5%</b></div>
               <div class="tb-row"><span>Organization Schema</span><div class="tb-track"><div class="tb-fill amber" style="width:12.5%"></div></div><b class="tabular">12.5%</b></div>
               <div class="tb-row"><span>FAQPage Schema</span><div class="tb-track"><div class="tb-fill amber" style="width:12.5%"></div></div><b class="tabular">12.5%</b></div>
               <div class="tb-row"><span>MOQ / Lead Time / Incoterms</span><div class="tb-track"><div class="tb-fill amber" style="width:12.5%"></div></div><b class="tabular">12.5%</b></div>
-              <div class="tb-row"><span>Multilingual hreflang</span><div class="tb-track"><div class="tb-fill blue" style="width:25%"></div></div><b class="tabular">25%</b></div>
-              <div class="tb-row"><span>Certifications Readability</span><div class="tb-track"><div class="tb-fill blue" style="width:50%"></div></div><b class="tabular">50%</b></div>
-              <div class="tb-row"><span>AI Crawlers Allowed</span><div class="tb-track"><div class="tb-fill green" style="width:75%"></div></div><b class="tabular">75%</b></div>
+              <div class="tb-row"><span>Multilingual hreflang</span><div class="tb-track"><div class="tb-fill sapphire" style="width:25%"></div></div><b class="tabular">25%</b></div>
+              <div class="tb-row"><span>Certifications Readability</span><div class="tb-track"><div class="tb-fill sapphire" style="width:50%"></div></div><b class="tabular">50%</b></div>
+              <div class="tb-row"><span>AI Crawlers Allowed</span><div class="tb-track"><div class="tb-fill emerald" style="width:75%"></div></div><b class="tabular">75%</b></div>
             </div>
           </div>
 
-          <div class="pro-card">
+          <div class="glass-panel">
             <h3 data-i18n="sampleTitle">实测样本分布与诚实声明</h3>
             <div class="hair-ledger">
               <div class="hl-row"><span>CNC &amp; Sheet Metal Exporter</span><b class="tabular muted-t">17 / 100 · F</b></div>
               <div class="hl-row"><span>Ningbo CNC OEM Factory</span><b class="tabular muted-t">40 / 100 · D</b></div>
               <div class="hl-row"><span>Precision Machined Parts</span><b class="tabular muted-t">60 / 100 · C</b></div>
               <div class="hl-row"><span>Custom Packaging Leader</span><b class="tabular">84 / 100 · B</b></div>
-              <div class="hl-row"><span>High-Firewall Packaging Site</span><b class="tabular alert-t">HTTP 403 WAF</b></div>
-              <div class="hl-row hl-self"><span data-i18n="lgSelfLbl">SoloForge Labs 官方站点</span><b class="tabular ok-t">100 / 100 · A</b></div>
+              <div class="hl-row"><span>High-Firewall Packaging Site</span><b class="tabular coral-t">HTTP 403 WAF</b></div>
+              <div class="hl-row hl-self"><span data-i18n="lgSelfLbl">SoloForge Labs 官方站点</span><b class="tabular emerald-t">100 / 100 · A</b></div>
             </div>
-            <p class="pro-honesty" data-i18n="evHonesty">我们绝不承诺“装完必排第一”或“包出大单”。GeoPulse 修复的是机器可读的技术底座；ComplianceMark 为离线辅助排版与初筛工具，不构成法律意见或替代持牌欧代服务。</p>
+            <p class="research-honesty" data-i18n="evHonesty">我们绝不承诺“装完必排第一”或“包出大单”。GeoPulse 修复的是机器可读的技术底座；ComplianceMark 为离线辅助排版与初筛工具，不构成法律意见或替代持牌欧代服务。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Apple Privacy-Style Trust & Specs -->
-    <section id="trust" class="section">
+    <!-- Trust Architecture & Trade Specs -->
+    <section id="trust" class="section-gallery" data-tone-section="light">
       <div class="container">
-        <div class="section-intro reveal">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="trEyebrow">架构保障</p>
           <h2 class="section-display" data-i18n="trTitle">值得托付，来自架构设计。</h2>
           <p class="section-sub" data-i18n="trLead">每一项承诺都由可验证的技术机制与透明交付条款支撑。</p>
         </div>
 
         <div class="pillars-row reveal">
           <div class="pillar">
-            <svg class="pillar-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg class="pillar-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             <h3 data-i18n="pl1Title">零上云隐私</h3>
             <p data-i18n="pl1Body">SKU 表格、欧代地址、实拍店面照与品牌 Logo 全部浏览器本地处理，0 KB 上传服务器。</p>
           </div>
           <div class="pillar">
-            <svg class="pillar-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg class="pillar-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <h3 data-i18n="pl2Title">离线密码学授权</h3>
             <p data-i18n="pl2Body">ECDSA P-256 本地验签，断网永久可用。告别强制订阅或云端停服风险。</p>
           </div>
           <div class="pillar">
-            <svg class="pillar-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg class="pillar-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
             <h3 data-i18n="pl3Title">零定金陷阱保障</h3>
             <p data-i18n="pl3Body">商用发光字透明全包一口价，发货前 4h 老化视频确认，运输破损 100% 免费重做。</p>
           </div>
           <div class="pillar">
-            <svg class="pillar-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+            <svg class="pillar-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
             <h3 data-i18n="pl4Title">诚实商业宪章</h3>
             <p data-i18n="pl4Body">书面拒绝虚假“包排第一”与隐藏尾款套路，清晰标明工具边界与退款政策。</p>
           </div>
@@ -427,20 +517,21 @@
       </div>
     </section>
 
-    <!-- Minimalist Hairline FAQ Accordion -->
-    <section id="faq" class="section section-tinted">
+    <!-- Hairline FAQ Accordion -->
+    <section id="faq" class="section-tinted" data-tone-section="light">
       <div class="container container-narrow">
-        <div class="section-intro centered reveal">
+        <div class="section-head centered reveal">
           <h2 class="section-display" data-i18n="faqTitle">常见问题。</h2>
         </div>
         <div class="faq-accordion reveal" id="faqList"></div>
       </div>
     </section>
 
-    <!-- Calm Executive Inquiry Desk -->
-    <section id="contact" class="section">
+    <!-- Executive Inquiry Desk -->
+    <section id="contact" class="section-gallery" data-tone-section="light">
       <div class="container contact-split reveal">
         <div class="contact-copy">
+          <p class="section-eyebrow" data-i18n="contactEyebrow">商务直连</p>
           <h2 class="section-display" data-i18n="contactTitle">开启合作。</h2>
           <p class="section-sub" data-i18n="contactLead">无论是外贸工厂 AI GEO 改造、欧盟 GPSR 标签批量出标，还是商业门店发光字定制，填写简表即可生成询盘摘要直连邮箱（首封回复后提供专属 WhatsApp 对接）。</p>
           <a class="text-cta email-direct" href="mailto:support@soloforgelabs.com">support@soloforgelabs.com <span class="chev" aria-hidden="true">›</span></a>
@@ -466,9 +557,9 @@
           </div>
           <div class="field">
             <label for="inqMsg" data-i18n="lblMsg">需求简述</label>
-            <textarea id="inqMsg" rows="3" required placeholder="Website URL, SKU count, or target signage size & country..."></textarea>
+            <textarea id="inqMsg" rows="3" required placeholder="Website URL, SKU count, or target signage size &amp; country..."></textarea>
           </div>
-          <button type="submit" class="pill-primary pill-full" data-i18n="btnSendInquiry">生成咨询单并打开邮箱</button>
+          <button type="submit" class="btn-primary btn-full" data-i18n="btnSendInquiry">生成咨询单并打开邮箱</button>
           <div id="inqResult" class="inq-result" hidden></div>
         </form>
       </div>
@@ -494,6 +585,6 @@
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=4.0"></script>
 </body>
 </html>

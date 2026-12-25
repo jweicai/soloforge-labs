@@ -1,44 +1,57 @@
 (function () {
   'use strict';
 
-  const STORAGE_THEME = 'soloforge_site_theme_v3';
-  const STORAGE_LANG = 'soloforge_site_lang_v3';
+  const STORAGE_THEME = 'soloforge_site_theme_v4';
+  const STORAGE_LANG = 'soloforge_site_lang_v4';
 
   const I18N = {
     zh: {
-      navSolutions: '核心方案',
-      navEvidence: '实测研究',
+      navShowcase: '实景演示',
+      navSolutions: '核心产品',
+      navEvidence: '实测档案',
       navTrust: '信任与标准',
       navFaq: '常见问题',
-      navContact: '商务咨询',
-      heroEyebrow: 'SoloForge Labs',
-      heroTitle: '工程至简，信任有据。',
-      heroLead: '离线优先的 AI 外贸可见度与欧盟合规软件，以及直达门店的商用定制发光标牌。透明一口价，经得起真实工厂检验。',
-      ctaExplore: '探索全部方案',
-      ctaConsult: '预约商务咨询',
-      scGeoKicker: '实测对比 · 深圳 / 东莞 / 宁波',
-      scGeoTitle: '从行业均分 49.4，到 AI 可读满分 100。',
-      scBar1: 'Product Schema 现状',
-      scBar2: '/llms.txt 索引覆盖',
-      scBar3: 'AI 爬虫正常放行',
+      navCta: '预约咨询',
+      heroKicker: 'SOLOFORGE LABS · 2026 SUITE',
+      heroTitle1: '中国制造出海，',
+      heroTitle2: '每一环都经得起检验。',
+      heroLead: '外贸 B2B 的 AI 搜索（GEO）改造、100% 离线欧盟 GPSR 合规软件，与直达门店的商用 3D 发光字。透明一口价，真实工厂实测驱动。',
+      ctaExplore: '探索三大旗舰产品',
+      ctaEvidence: '10 家工厂实测档案',
+      dock1: '出口工厂均分 vs 本站 GEO 自检',
+      dock2: 'SKU / 欧代 / 墙面图全离线零上云',
+      dock3: '商用发光字全包直达 · MOQ 1 件起',
+      scSectionEyebrow: '实时产品演播台',
+      scSectionTitle: '不用听承诺，直接点开试。',
+      scSectionLead: '切换真实工厂样本、六国合规语种与 3D 色温，直观查看三大旗舰产品的交付质感。',
+      scGeoKicker: '外贸 B2B · v1.1',
+      scGeoTitle: '不推翻旧官网，24 小时补齐 AI 可读底座。',
+      scGeoBody: '点击左侧真实工厂样本，直观看到 17 分普通工厂、84 分头部包装厂与 100 分完整 GEO 站点之间的硬指标差距。内含 HTTP 403 防火墙拦截诊断与 8 件套标准改造包。',
+      scGeoSpec1: '一次性买断 · 零年费',
+      scGeoSpec2: '含 PI/CI/PL 单证台',
       scLinkGeo: '打开 GeoPulse 工作台',
-      scGpsrPill: '六语种矢量合规标签、221 条高频 TRO 词库，100% 浏览器离线运行。',
+      scGpsrKicker: '欧盟合规 · v1.1',
+      scGpsrTitle: '六国语种矢量标签，0 KB 浏览器离线出标。',
+      scGpsrBody: '点击下方语种实时切换安全警示语。内置 ISO/IEC 15417 Code-128B 条码、ISO/IEC 18004 QR 追溯码、法国 Triman 标与 221 条高频 TRO 词库批量扫描 CSV。',
+      scGpsrSpec1: 'TRO 与合规规则词条',
+      scGpsrSpec2: '或 $29 终身买断',
       scLinkGpsr: '打开 GPSR Studio',
-      scLumPill: '30" / 75 cm · $199 全包一口价 · 零定金陷阱 · 7–10 工作日直达门店',
+      scLumKicker: '商业定制 · v1.1 · MOQ 1',
+      scLumTitle: '把自家墙面放进去，提前看门头夜光。',
+      scLumBody: '$169–$589 USD 全包一口价 · 零定金陷阱 · UL/CE/UKCA/SAA 电源 · 4h 老化视频 · 7–10 工作日直达。',
       scLinkLum: '进入 LuminaSign 定制台',
-      solTitle: '三大核心方案。',
-      solLead: '每一项都面向真实商业场景设计，独立法务合规，一次性透明定价。',
+      solEyebrow: '产品矩阵',
+      solTitle: '三大旗舰方案。',
+      solLead: '每一条产品线都配独立双语隐私、条款与退款页，一次透明定价，拒绝隐形套路。',
       pGeoTag: '外贸 B2B · v1.1',
       pGeoDesc: '不推翻旧官网，24 小时交付 8 件套 AI 搜索（GEO）改造包。内含 HTTP 403 防火墙阻拦诊断、同行 1v1 对比报告与多币种 PI/CI/PL 单证工作台。',
       geoStat1: '硬指标检测维度',
-      geoStat2: '改造包标准交付',
+      geoStat2: '标准交付周期',
       geoStat3: '一次性 · 零年费',
       pGpsrTag: '欧盟合规 · v1.1',
       pGpsrDesc: '100% 浏览器离线生成 6 国语种矢量标签、真实可扫 Code-128B 与 QR 追溯码、法国 Triman 标，并内置 221 条 TRO 词库批量扫描 CSV。',
-      gpsrStatSub: '高危 TRO 与违规词条 · 0 KB 上传',
       pLumTag: '商业定制 · v1.1',
       pLumDesc: '上传自家墙面照片与 Logo，实时预览商用 3D 亚克力发光门头字。零定金陷阱全包一口价，配齐安规电源与 1:1 钻孔图纸。',
-      lumStatSub: '4h 老化视频 · 运输破损免费重做',
       openTool: '打开工作台',
       launchStudio: '进入定制台',
       openCalc: '打开测算台',
@@ -60,6 +73,7 @@
       sampleTitle: '实测样本分布与诚实声明',
       lgSelfLbl: 'SoloForge Labs 官方站点',
       evHonesty: '我们绝不承诺“装完必排第一”或“包出大单”。GeoPulse 修复的是机器可读的技术底座；ComplianceMark 为离线辅助排版与初筛工具，不构成法律意见或替代持牌欧代服务。',
+      trEyebrow: '架构保障',
       trTitle: '值得托付，来自架构设计。',
       trLead: '每一项承诺都由可验证的技术机制与透明交付条款支撑。',
       pl1Title: '零上云隐私',
@@ -83,6 +97,7 @@
       t3b: '国内人民币：面包多 · 微信商户号 · 支付宝',
       t3c: '提示：Lemon Squeezy 已于 2026-11-16 停新，2027-03-31 停服。',
       faqTitle: '常见问题。',
+      contactEyebrow: '商务直连',
       contactTitle: '开启合作。',
       contactLead: '无论是外贸工厂 AI GEO 改造、欧盟 GPSR 标签批量出标，还是商业门店发光字定制，填写简表即可生成询盘摘要直连邮箱（首封回复后提供专属 WhatsApp 对接）。',
       lblName: '联系人 / 公司名称',
@@ -93,28 +108,43 @@
       footerNote: 'SoloForge Labs 的 AI GEO 工具改进官网机器可读性，不承诺“包排第一”；ComplianceMark GPSR Studio 提供离线排版与词库初筛，不构成法律意见或替代持牌欧代服务。',
     },
     en: {
+      navShowcase: 'Live Demo',
       navSolutions: 'Solutions',
       navEvidence: 'Research',
       navTrust: 'Trust',
       navFaq: 'FAQ',
-      navContact: 'Contact',
-      heroEyebrow: 'SoloForge Labs',
-      heroTitle: 'Built simply. Proven honestly.',
-      heroLead: 'Offline-first AI export visibility and EU compliance software, paired with direct-to-door custom commercial LED signage. Transparent pricing tested against real factories.',
-      ctaExplore: 'Explore Solutions',
-      ctaConsult: 'Request Consultation',
-      scGeoKicker: 'Live Benchmark · Shenzhen / Dongguan / Ningbo',
-      scGeoTitle: 'From 49.4 factory avg to 100 AI-ready.',
-      scBar1: 'Product Schema Rate',
-      scBar2: '/llms.txt Coverage',
-      scBar3: 'AI Crawlers Allowed',
+      navCta: 'Consult',
+      heroKicker: 'SOLOFORGE LABS · 2026 SUITE',
+      heroTitle1: 'Global trade tools,',
+      heroTitle2: 'engineered to be verified.',
+      heroLead: 'AI search (GEO) patching for export B2B sites, 100% offline EU GPSR compliance software, and direct-to-door custom commercial LED signage. Transparent pricing backed by real factory audits.',
+      ctaExplore: 'Explore Flagship Suite',
+      ctaEvidence: '10-Factory Field Dossier',
+      dock1: 'Factory avg vs SoloForge GEO score',
+      dock2: 'Zero cloud uploads — local browser only',
+      dock3: 'All-in LED signage express · MOQ 1',
+      scSectionEyebrow: 'Interactive Studio',
+      scSectionTitle: 'Don’t take claims. Test live.',
+      scSectionLead: 'Switch real factory audits, six EU label languages, and LED color temperatures directly inside the showcase.',
+      scGeoKicker: 'Export B2B · v1.1',
+      scGeoTitle: 'Surgical AI-ready patch in 24h. No rebuild.',
+      scGeoBody: 'Click the real sample pills to compare a 17-score CNC factory, an 84-score packaging leader, and a 100-score site. Includes HTTP 403 WAF diagnostics and an 8-file pack.',
+      scGeoSpec1: 'One-time · Zero retainer',
+      scGeoSpec2: 'Includes PI/CI/PL docs',
       scLinkGeo: 'Open GeoPulse Workbench',
-      scGpsrPill: 'Six-language vector labels and 221 TRO terms. 100% browser-offline.',
+      scGpsrKicker: 'EU Compliance · v1.1',
+      scGpsrTitle: 'Six-language vector labels. 0 KB uploaded.',
+      scGpsrBody: 'Switch languages below to preview live EU warning copy. Built with ISO/IEC 15417 Code-128B barcodes, ISO/IEC 18004 QR codes, French Triman, and a 221-term TRO CSV scanner.',
+      scGpsrSpec1: 'TRO & policy rules',
+      scGpsrSpec2: 'or $29 lifetime',
       scLinkGpsr: 'Open GPSR Studio',
-      scLumPill: '30" / 75 cm · $199 all-in · Zero deposit traps · 7–10 business days',
+      scLumKicker: 'Custom Signage · v1.1 · MOQ 1',
+      scLumTitle: 'Preview your own wall photo before fabrication.',
+      scLumBody: '$169–$589 USD all-in · Zero deposit traps · UL/CE/UKCA/SAA power · 4h burn-in video · 7–10 business days express.',
       scLinkLum: 'Launch LuminaSign Studio',
+      solEyebrow: 'Product Suite',
       solTitle: 'Three focused solutions.',
-      solLead: 'Designed for real trade operations with standalone legal pages and transparent one-time pricing.',
+      solLead: 'Each line includes standalone bilingual privacy, terms, and refund pages with transparent one-time pricing.',
       pGeoTag: 'Export B2B · v1.1',
       pGeoDesc: 'Surgical 8-file AI search (GEO) patch delivered in 24 hours without rebuilding your site — with HTTP 403 WAF diagnostics, 1v1 peer benchmarks, and PI/CI/PL trade docs.',
       geoStat1: 'Hard audit checks',
@@ -122,10 +152,8 @@
       geoStat3: 'One-time · Zero retainer',
       pGpsrTag: 'EU Compliance · v1.1',
       pGpsrDesc: '100% offline 6-language EU GPSR vector labels, scannable Code-128B and QR traceability codes, French Triman mark, and a 221-term bulk CSV TRO scanner.',
-      gpsrStatSub: 'TRO & policy rules · 0 KB uploaded',
       pLumTag: 'Custom Signage · v1.1',
       pLumDesc: 'Upload your own wall photo and logo for live 3D backlit LED signage previews. Zero deposit traps, certified power kits, and 1:1 drilling templates included.',
-      lumStatSub: '4h burn-in video · Free damage remake',
       openTool: 'Open Workbench',
       launchStudio: 'Launch Studio',
       openCalc: 'Open Calculator',
@@ -147,6 +175,7 @@
       sampleTitle: 'Sample scores & honesty charter',
       lgSelfLbl: 'SoloForge Labs Official Site',
       evHonesty: 'We never promise #1 AI rankings or guaranteed orders. GeoPulse fixes verified technical readability; ComplianceMark is an offline formatting and screening tool, not legal advice.',
+      trEyebrow: 'Engineering Guarantees',
       trTitle: 'Trust, engineered in.',
       trLead: 'Every promise is backed by verifiable technical mechanisms and transparent terms.',
       pl1Title: 'Zero-cloud privacy',
@@ -170,6 +199,7 @@
       t3b: 'Domestic CNY: Mianbaoduo · WeChat Merchant · Alipay',
       t3c: 'Notice: Lemon Squeezy halted new sellers 2026-11-16 and retires 2027-03-31.',
       faqTitle: 'Questions.',
+      contactEyebrow: 'Direct Desk',
       contactTitle: 'Start a conversation.',
       contactLead: 'Share your website URL, EU SKU volume, or signage dimensions to generate a structured brief (direct WhatsApp shared after initial email reply).',
       lblName: 'Contact / Company',
@@ -181,7 +211,39 @@
     },
   };
 
+  const GEO_SAMPLES = {
+    cnc: {
+      score: 17, grade: 'GRADE F', color: '#ff6961',
+      nameZh: 'CNC & Sheet Metal Exporter', nameEn: 'CNC & Sheet Metal Exporter',
+      descZh: '真实在营样本 · 缺少 Schema、llms.txt 与 AI 索引', descEn: 'Live factory sample · Missing Schema & llms.txt',
+      bars: [20, 0, 0, 0],
+    },
+    pack: {
+      score: 84, grade: 'GRADE B', color: '#ff9f0a',
+      nameZh: 'Custom Packaging Leader', nameEn: 'Custom Packaging Leader',
+      descZh: '真实在营头部样本 · 仍缺少 Product Schema 与完整 FAQ', descEn: 'Top live sample · Still lacks Product Schema',
+      bars: [100, 100, 0, 60],
+    },
+    self: {
+      score: 100, grade: 'GRADE A', color: '#30d158',
+      nameZh: 'SoloForge Labs 官方站点', nameEn: 'SoloForge Labs Official Site',
+      descZh: '2026-12-25 公网实测 · 12/12 项全部通过', descEn: 'Live audit 2026-12-25 · 12/12 checks passed',
+      bars: [100, 100, 100, 100],
+    },
+  };
+
+  const EU_WARNINGS = {
+    EN: 'Warning: Not suitable for children under 3 years. Small parts hazard.',
+    DE: 'Achtung: Nicht geeignet für Kinder unter 3 Jahren. Kleinteile.',
+    FR: 'Attention : Ne convient pas aux enfants de moins de 3 ans. Petits éléments.',
+    IT: 'Avvertenza: Non adatto a bambini di età inferiore a 3 anni. Piccole parti.',
+    ES: 'Advertencia: No apto para niños menores de 3 años. Piezas pequeñas.',
+    NL: 'Waarschuwing: Niet geschikt voor kinderen jonger dan 3 jaar. Kleine onderdelen.',
+  };
+
+  const RING_CIRC = 307.88;
   let currentLang = localStorage.getItem(STORAGE_LANG) || 'zh';
+  let activeSample = 'self';
 
   function renderFaqs() {
     const list = document.getElementById('faqList');
@@ -203,18 +265,50 @@
     }
   }
 
+  function updateGeoSample(key) {
+    const s = GEO_SAMPLES[key];
+    if (!s) return;
+    activeSample = key;
+    const progress = document.getElementById('geoRingProgress');
+    const scoreTxt = document.getElementById('geoRingScore');
+    const gradeTxt = document.getElementById('geoRingGrade');
+    const nameEl = document.getElementById('geoSampleName');
+    const descEl = document.getElementById('geoSampleDesc');
+    if (progress) {
+      progress.setAttribute('stroke-dashoffset', String(RING_CIRC * (1 - s.score / 100)));
+      progress.setAttribute('stroke', s.color);
+    }
+    if (scoreTxt) scoreTxt.textContent = String(s.score);
+    if (gradeTxt) {
+      gradeTxt.textContent = s.grade;
+      gradeTxt.setAttribute('fill', s.color);
+    }
+    if (nameEl) nameEl.textContent = currentLang === 'en' ? s.nameEn : s.nameZh;
+    if (descEl) descEl.textContent = currentLang === 'en' ? s.descEn : s.descZh;
+    s.bars.forEach((pct, i) => {
+      const bar = document.getElementById(`glb${i + 1}`);
+      const val = document.getElementById(`glb${i + 1}v`);
+      if (bar) {
+        bar.style.width = `${Math.max(pct, pct === 0 ? 2 : 0)}%`;
+        bar.style.background = pct >= 80 ? '#30d158' : pct >= 40 ? '#ff9f0a' : '#ff6961';
+      }
+      if (val) val.textContent = `${pct}%`;
+    });
+  }
+
   function applyTheme(theme) {
-    const t = theme === 'dark' ? 'dark' : 'light';
+    const t = theme === 'dark' ? 'dark' : 'editorial';
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem(STORAGE_THEME, t);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#06070a');
     const sun = document.getElementById('iconSun');
     const moon = document.getElementById('iconMoon');
     if (sun && moon) {
-      moon.style.display = t === 'light' ? 'block' : 'none';
+      moon.style.display = t === 'editorial' ? 'block' : 'none';
       sun.style.display = t === 'dark' ? 'block' : 'none';
     }
+    syncNavTone();
   }
 
   function applyLang(lang) {
@@ -228,34 +322,77 @@
     });
     const btn = document.getElementById('langToggleBtn');
     if (btn) btn.textContent = currentLang === 'zh' ? 'EN' : '中文';
+    updateGeoSample(activeSample);
   }
 
-  function setupScrollReveal() {
+  function syncNavTone() {
+    const nav = document.getElementById('globalNav');
+    if (!nav) return;
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      nav.setAttribute('data-nav-tone', 'dark');
+      return;
+    }
+    const y = 30;
+    let tone = 'dark';
+    document.querySelectorAll('[data-tone-section]').forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= y && rect.bottom > y) {
+        tone = sec.getAttribute('data-tone-section') || 'light';
+      }
+    });
+    nav.setAttribute('data-nav-tone', tone);
+  }
+
+  function setupParallax() {
+    const img = document.getElementById('heroParallaxImg');
+    if (!img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 900);
+        img.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0) scale(1.03)`;
+        syncNavTone();
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  function setupReveal() {
     const nodes = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       nodes.forEach((n) => n.classList.add('in'));
       return;
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-    );
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -12px 0px' });
     nodes.forEach((n) => io.observe(n));
+    // Fallback so nothing stays hidden on fast jumps or odd viewports
+    window.setTimeout(() => {
+      nodes.forEach((n) => {
+        const r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.15) n.classList.add('in');
+      });
+    }, 800);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     renderFaqs();
-    applyTheme(localStorage.getItem(STORAGE_THEME) || 'light');
+    applyTheme(localStorage.getItem(STORAGE_THEME) || 'editorial');
     applyLang(currentLang);
-    setupScrollReveal();
+    setupReveal();
+    setupParallax();
+    syncNavTone();
+    window.addEventListener('scroll', syncNavTone, { passive: true });
 
+    // Segmented showcase switcher
     document.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-sc');
@@ -270,13 +407,49 @@
       });
     });
 
+    // GeoPulse live factory sample switcher
+    document.querySelectorAll('.sample-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.sample-pill').forEach((p) => p.classList.toggle('active', p === pill));
+        updateGeoSample(pill.getAttribute('data-sample'));
+      });
+    });
+
+    // GPSR 6-language live label preview
+    document.querySelectorAll('.eu-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const lang = pill.getAttribute('data-eulang');
+        document.querySelectorAll('.eu-pill').forEach((p) => p.classList.toggle('active', p === pill));
+        const badge = document.getElementById('gpsrLangBadge');
+        const txt = document.getElementById('gpsrWarningText');
+        if (badge) badge.textContent = `${lang} · EU GPSR`;
+        if (txt && EU_WARNINGS[lang]) txt.textContent = EU_WARNINGS[lang];
+      });
+    });
+
+    // LuminaSign Kelvin color-temperature live preview
+    document.querySelectorAll('.kelvin-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-kelvin');
+        document.querySelectorAll('.kelvin-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        const tint = document.getElementById('luminaTint');
+        const img = document.getElementById('luminaStageImg');
+        if (tint) tint.setAttribute('data-kelvin', k);
+        if (img) {
+          img.style.filter = k === '6000' ? 'hue-rotate(165deg) saturate(0.72) brightness(1.04)' : k === '4500' ? 'saturate(0.84) brightness(1.06)' : 'none';
+        }
+      });
+    });
+
+    // Theme toggle
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'editorial' : 'dark');
       });
     }
 
+    // Language toggle
     const langBtn = document.getElementById('langToggleBtn');
     if (langBtn) {
       langBtn.addEventListener('click', () => {
@@ -284,6 +457,7 @@
       });
     }
 
+    // Inquiry brief generator
     const form = document.getElementById('inquiryForm');
     if (form) {
       form.addEventListener('submit', (e) => {
@@ -307,7 +481,7 @@
         aMail.style.color = 'var(--accent)';
         const dl = document.createElement('button');
         dl.type = 'button';
-        dl.className = 'nav-btn';
+        dl.className = 'nav-pill';
         dl.style.marginLeft = '10px';
         dl.textContent = currentLang === 'en' ? 'Download JSON' : '下载 JSON';
         dl.onclick = () => {
