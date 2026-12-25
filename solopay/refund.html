@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy · 退款政策 — SoloPay &amp; LaunchKit | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual 14-Day Fair Refund Policy for SoloPay &amp; LaunchKit by SoloForge Labs. Clear eligibility criteria, original-method refund timelines for MoR &amp; CN rails, and friendly dispute resolution." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Refund Policy · 退款政策 — SoloPay &amp; LaunchKit" />
+  <meta property="og:description" content="14-day fair refund guarantee for SoloPay &amp; LaunchKit Pro with 2-business-day email response." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #060a11;
+      --bg-elevated: #0b1220;
+      --surface: #0f1726;
+      --surface-soft: rgba(15, 23, 38, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.32);
+      --topbar-bg: rgba(6, 10, 17, 0.82);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.78);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: rgba(255, 255, 255, 0.88);
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.1);
+        --emerald-border: rgba(5, 150, 105, 0.32);
+        --sky: #0284c7;
+        --sky-soft: rgba(2, 132, 199, 0.08);
+        --sky-border: rgba(2, 132, 199, 0.28);
+        --topbar-bg: rgba(248, 250, 252, 0.88);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(56, 189, 248, 0.1), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--sky); text-decoration: none; transition: opacity 160ms ease, color 160ms ease; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .brand-back:hover { text-decoration: none; opacity: 0.88; }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .legal-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .legal-nav a:hover { color: var(--text); text-decoration: none; }
+    .legal-nav a[aria-current="page"] {
+      color: var(--text);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .nav-sep { color: var(--border-strong); font-size: 12px; user-select: none; }
+
+    .container { width: min(1060px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 64px; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald-border);
+    }
+    .pill--neutral { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
+
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.22; letter-spacing: -0.025em; }
+    .hero__subtitle { margin: 0 0 22px; color: var(--text-muted); font-size: 15px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border); }
+    .meta-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+    .meta-value { font-size: 13.5px; font-weight: 600; color: var(--text); font-family: var(--font-mono); }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--emerald-border); color: var(--emerald-bright); text-decoration: none; }
+
+    .callout {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) { .callout { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .callout p { margin: 0; font-size: 13.5px; color: var(--text); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .step-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .step-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+    .step-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .clause h2 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; display: flex; align-items: center; flex-wrap: wrap; }
+
+    .bilingual { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) {
+      .bilingual { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .col-zh { padding-left: 24px; border-left: 1px solid var(--border); }
+    }
+    .col-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .bilingual p { margin: 0 0 11px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual ul { margin: 8px 0 11px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    .cta-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cta-box strong { display: block; font-size: 14px; color: var(--text); }
+    .cta-box span { font-size: 13px; color: var(--text-muted); }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #061016;
+      background: #10b981;
+      text-decoration: none;
+    }
+    .cta-btn:hover { text-decoration: none; opacity: 0.9; }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); font-weight: 500; }
+
+    @media (max-width: 640px) { .hero { padding: 22px; } .clause { padding: 20px; } .topbar__inner { gap: 10px; } }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --bg-elevated: #f8fafc; --text: #0f172a; --text-secondary: #1e293b; --text-muted: #475569; --border: #cbd5e1; }
+      .topbar, .toc { display: none; }
+      body { background: #fff; }
+      .hero, .clause { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="SoloPay &amp; LaunchKit">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f1726" stroke="#10b981" stroke-width="2.5"/>
+            <path d="M15 39.5L26.5 22L35.5 34.5L46.5 19.5" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="47" cy="41.5" r="5" fill="#38bdf8"/>
+          </svg>
+          <span>SoloForge Labs</span>
+        </a>
+        <a class="brand-back" href="./index.html">← SoloPay &amp; LaunchKit</a>
+      </div>
+
+      <nav class="legal-nav" aria-label="Legal documents">
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./terms.html">Terms</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./refund.html" aria-current="page">Refund</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill">Customer Guarantee · 客户保障</span>
+        <span class="pill pill--neutral">14-Day Fair Refund Window</span>
+      </div>
+      <h1>Refund Policy · 退款政策</h1>
+      <p class="hero__subtitle">Transparent, fair, and fast original-method refunds for SoloPay &amp; LaunchKit Pro purchases.</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Merchant · 运营主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Effective Date · 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Refund Window · 保障周期</span>
+          <span class="meta-value">14 Calendar Days</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Response SLA · 响应时效</span>
+          <span class="meta-value">≤ 2 Business Days</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#r1">1. 14-Day Guarantee</a>
+      <a href="#r2">2. Digital Goods Scope</a>
+      <a href="#r3">3. How to Request</a>
+      <a href="#r4">4. Refund Rails &amp; Timing</a>
+      <a href="#r5">5. Anti-Chargeback Commitment</a>
+      <a href="#r6">6. Contact</a>
+    </nav>
+
+    <div class="callout">
+      <p><strong>Our Promise (EN):</strong> If a duplicate charge occurs, an activation issue cannot be resolved within 72 hours, or core Pro functionality materially differs from our product description, we refund <strong>100% back to your original payment method</strong> within 14 days.</p>
+      <p><strong>公平保障承诺（中文）：</strong>购买后 14 天内，如遇重复扣款、技术故障 72 小时内无法修复激活，或核心功能与页面描述严重不符，我们将 <strong>100% 全额原路退回</strong>您的支付账户。</p>
+    </div>
+
+    <!-- Section 1 -->
+    <article class="clause" id="r1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>14-Day Fair Refund Guarantee · 14 天公平退款保障</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p><strong>SoloForge Labs</strong> backs every one-time purchase of <strong>SoloPay &amp; LaunchKit Pro</strong> (¥69 CNY / $29 USD) with a <strong>14-day fair refund guarantee</strong> starting on the date of purchase. You are eligible for a full refund to your original payment method under any of the following conditions:</p>
+          <ul>
+            <li><strong>Duplicate Charge or Billing Error:</strong> You were accidentally billed more than once for the same license or charged an incorrect amount.</li>
+            <li><strong>Unresolved Technical Failure:</strong> A verified technical defect prevents license activation or breaks core advertised functionality, and our engineering support cannot resolve it within <strong>72 hours</strong> of acknowledging your report.</li>
+            <li><strong>Material Feature Mismatch:</strong> The delivered Pro capabilities materially differ from the features explicitly described on the official product and pricing page at the time of purchase.</li>
+          </ul>
+          <p>Statutory consumer cancellation rights applicable in your jurisdiction remain fully unaffected.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p><strong>SoloForge Labs</strong> 为每一笔 <strong>SoloPay &amp; LaunchKit Pro</strong> 一次性买断订单（¥69 CNY / $29 USD）提供自购买之日起 <strong>14 个自然日内的公平退款保障</strong>。符合以下任一情形即可申请全额原路退款：</p>
+          <ul>
+            <li><strong>重复扣款或账单错误：</strong>同一授权因网络重试或通道异常发生重复扣款，或实付金额与公示价格不符。</li>
+            <li><strong>技术故障无法修复：</strong>经核实存在影响授权激活或核心功能正常运行的技术缺陷，且我们在收到反馈后 <strong>72 小时内</strong>未能提供有效修复方案。</li>
+            <li><strong>核心功能严重不符：</strong>实际交付的 Pro 核心功能与购买时官方页面明确描述的功能存在重大实质性差异。</li>
+          </ul>
+          <p>本政策不影响您在所在地依法享有的任何强制性消费者保护权利。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article class="clause" id="r2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>Digital Goods Scope &amp; Pre-Purchase Evaluation · 数字商品说明与购前评估</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Because SoloPay &amp; LaunchKit Pro is a digital software product delivered instantaneously via cryptographic license key (<code>SLK1</code>) and local downloadable workflows, we strongly encourage every prospective buyer to evaluate the free <strong>L0 tier</strong>—including the full 8-rail net payout calculator and 24-item launch readiness checklist—before upgrading.</p>
+          <p>Refund requests generally do <strong>not</strong> qualify when:</p>
+          <ul>
+            <li>The request is submitted more than 14 calendar days after the original transaction date (except in cases of confirmed duplicate billing).</li>
+            <li>The issue stems from third-party LLM API charges, exhausted provider quotas, or CORS restrictions on a custom BYOK endpoint outside our control.</li>
+            <li>The account or license key was revoked due to verified violation of our <a href="./terms.html">Terms of Service</a> (such as unauthorized resale or public redistribution).</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>鉴于 SoloPay &amp; LaunchKit Pro 属于付款即刻交付的数字软件商品（通过 <code>SLK1</code> 加密签名授权码解锁），我们真诚建议您在升级前先充分体验免费 <strong>L0 版</strong>的 8 大通道收款测算台与 24 项首发检查单，以确认产品契合您的实际需求。</p>
+          <p>以下情形通常<strong>不在</strong>退款保障范围内：</p>
+          <ul>
+            <li>超出购买之日起 14 个自然日提出的退款申请（经核实的重复扣款除外）。</li>
+            <li>因用户自有第三方大模型 API 账单、额度耗尽或自定义 BYOK 端点的跨域策略（CORS）引发的问题（非本产品控制范围）。</li>
+            <li>因确认违反<a href="./terms.html">服务条款</a>（如未经授权转售、倒卖或公开分发）而被撤销授权码的订单。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article class="clause" id="r3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>How to Request a Refund · 如何发起退款申请</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Email <a href="mailto:support@soloforgelabs.com?subject=Refund%20Request%20-%20Order%20ID">support@soloforgelabs.com</a> with the subject line <code>Refund Request - [Order ID]</code> and include:</p>
+          <ul>
+            <li>Your <strong>Order ID</strong> / transaction receipt number;</li>
+            <li>The <strong>email address</strong> used at checkout;</li>
+            <li>The payment channel (Polar.sh, Creem, Paddle, Mianbaoduo, or WeChat/Alipay);</li>
+            <li>A brief description of the issue (plus screenshots if reporting a technical defect).</li>
+          </ul>
+          <p>We review and reply to all refund emails within <strong>2 business days</strong>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>请发送邮件至 <a href="mailto:support@soloforgelabs.com?subject=Refund%20Request%20-%20Order%20ID">support@soloforgelabs.com</a>，邮件标题注明 <code>Refund Request - [订单号]</code>，并附上以下信息：</p>
+          <ul>
+            <li>您的<strong>订单号</strong>或交易凭证编号；</li>
+            <li>购买时填写的<strong>联系邮箱</strong>；</li>
+            <li>支付通道（Polar.sh / Creem / Paddle / 面包多 / 微信或支付宝）；</li>
+            <li>简要说明退款原因（若涉及激活或功能故障，建议附带截图以便快速定位）。</li>
+          </ul>
+          <p>我们将在收到邮件后的 <strong>2 个工作日内</strong>完成核查并回复。</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Submit Email · 提交邮件</h3>
+          <p>Send Order ID, checkout email &amp; reason to support@soloforgelabs.com.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Review ≤ 2 Days · 2 日内响应</h3>
+          <p>We verify your order and troubleshoot any activation issue promptly.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Original Refund · 原路退回</h3>
+          <p>Approved refunds return 100% via the original MoR or domestic payment rail.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h3>License Deactivation · 授权注销</h3>
+          <p>Once refunded, the associated <code>SLK1</code> Pro key is deactivated cleanly.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article class="clause" id="r4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>Processing Rails &amp; Timelines · 原路退回通道与到账周期</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>All approved refunds are issued strictly to the <strong>original payment method</strong>—we never route refunds to unrelated third-party accounts:</p>
+          <ul>
+            <li><strong>Global Orders (USD):</strong> Processed through the Merchant of Record that handled your checkout (<strong>Polar.sh</strong>, <strong>Creem</strong>, or <strong>Paddle</strong>). Funds typically appear on your statement within <strong>5–10 business days</strong>, depending on your card issuer or bank.</li>
+            <li><strong>China Mainland Orders (CNY):</strong> Refunded directly through <strong>Mianbaoduo</strong>, official ISV direct clearing, or the <strong>official WeChat Pay / Alipay merchant channel</strong> used for your purchase. Funds typically arrive within <strong>1–5 business days</strong>.</li>
+          </ul>
+          <p>Upon refund initiation, the corresponding Pro license key (<code>SLK1</code>) is automatically deactivated.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>所有经审核通过的退款均严格退回至<strong>原支付账户</strong>，不支持转退至无关第三方账户：</p>
+          <ul>
+            <li><strong>出海国际订单（USD）：</strong>由原收款记录商户平台（<strong>Polar.sh</strong>、<strong>Creem</strong> 或 <strong>Paddle</strong>）原路发起退款。依据发卡行与跨境清算时效，通常在 <strong>5–10 个工作日</strong>内到账。</li>
+            <li><strong>中国大陆订单（CNY）：</strong>由原收款通道（<strong>面包多</strong>、官方 ISV 直清或<strong>微信支付/支付宝官方特约商户</strong>）原路退回，通常在 <strong>1–5 个工作日</strong>内到账。</li>
+          </ul>
+          <p>退款发起后，该订单关联的 Pro 授权码（<code>SLK1</code>）将同步失效注销。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article class="clause" id="r5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>Anti-Chargeback Commitment · 反恶意拒付与友好协商承诺</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>We kindly ask that you <strong>contact us directly at <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> before filing a bank chargeback or payment dispute</strong>. Bank disputes trigger automated investigation queues that can freeze funds and delay your resolution by 30–90 days.</p>
+          <p>By emailing us directly first, eligible refund requests are resolved quickly, transparently, and amicably—typically within 48 business hours.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>在您向银行或发卡机构发起拒付（Chargeback）或交易争议之前，<strong>请务必先通过 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> 联系我们</strong>。银行拒付流程会导致款项冻结并进入长达 30–90 天的仲裁排队，显著延长您的问题解决时间。</p>
+          <p>通过邮件直接联系我们，符合条件的退款需求通常可在 2 个工作日内快速、透明、友好地妥善解决。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 6 -->
+    <article class="clause" id="r6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Support Contact &amp; Related Policies · 联系方式与关联条款</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>If you have any questions about a charge, receipt, tax invoice, or refund status, please reach out to our support desk:</p>
+          <p><strong>Merchant:</strong> SoloForge Labs<br />
+             <strong>Email:</strong> <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>如您对订单扣费、电子凭证、税务发票或退款进度有任何疑问，欢迎随时联系我们的支持邮箱：</p>
+          <p><strong>运营主体：</strong>SoloForge Labs<br />
+             <strong>支持邮箱：</strong><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong>Need help with an order? · 需要协助处理订单？</strong>
+          <span>Replies within 2 business days · 2 个工作日内回复</span>
+        </div>
+        <a class="cta-btn" href="mailto:support@soloforgelabs.com?subject=Refund%20Request%20-%20Order%20ID">Email Support · 发送邮件</a>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · SoloPay &amp; LaunchKit. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

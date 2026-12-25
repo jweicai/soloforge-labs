@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy / 隐私政策 — GeoPulse Exporter | SoloForge Labs</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0c1a2e"/>
+          <circle cx="32" cy="32" r="19" stroke="#0ea5e9" stroke-width="2.5"/>
+          <path d="M18 32h7l4-9 6 18 4-9h7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">GeoPulse Exporter</span>
+          <span class="brand-sub">SoloForge Labs · Legal</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn btn-sm btn-ghost">返回工作台 / Back to App</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="legalThemeBtn">Dark / Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <div class="legal-nav">
+      <div class="legal-cross">
+        <a href="./privacy.html" class="current">Privacy / 隐私政策</a>
+        <a href="./terms.html">Terms / 服务条款</a>
+        <a href="./refund.html">Refund / 退款政策</a>
+      </div>
+    </div>
+
+    <article class="legal-card">
+      <h1>隐私政策 / Privacy Policy</h1>
+      <div class="legal-meta">
+        运营主体 / Legal Entity: <strong>SoloForge Labs</strong> ·
+        联系邮箱 / Contact: <a href="mailto:support@soloforgelabs.com" style="color:var(--accent-bright);">support@soloforgelabs.com</a> ·
+        生效日期 / Effective Date: <strong>2026-12-25</strong>
+      </div>
+
+      <h2>1. 本地优先与零外传架构（中文）</h2>
+      <p>GeoPulse Exporter（由 <strong>SoloForge Labs</strong> 运营）采用纯静态、本地优先架构。您在工作台中输入的工厂参数、产品报价、SKU 尺寸、买卖双方商业单证（Quotation / PI / CI / PL）、买家背调资料以及 <code>GEO1.</code> 离线授权码，均仅在您的浏览器本地内存与 <code>localStorage</code> 中处理，不会主动上传至 SoloForge Labs 服务器。</p>
+
+      <h2>2. 支付与订单数据处理</h2>
+      <p>购买软件授权或定制交付服务时，结算由第三方合规平台处理：海外订单经由 <strong>Polar.sh / Creem / Paddle</strong>（Merchant of Record）完成；国内订单经由 <strong>面包多 / 微信商户号 / 支付宝</strong> 完成。我们仅接收完成发码或交付所需的最小化信息（如邮箱与订单号），且不存储您的银行卡或完整支付凭据。</p>
+
+      <h2>3. 离线授权验签</h2>
+      <p>商业授权验证使用浏览器原生 Web Crypto API（<code>ECDSA P-256 + SHA-256</code>）与内置纯公钥在本地离线完成。授权载荷仅包含邮箱的 SHA-256 前 8 位摘要，不含明文隐私数据。</p>
+
+      <h2>4. 您的权利与联系方式</h2>
+      <p>您可以随时通过浏览器清除站点数据以删除本地保存的授权记录与偏好设置。如对人工体检或工厂定制交付过程中提供的邮件资料有任何删除或查询请求，请联系 <a href="mailto:support@soloforgelabs.com" style="color:var(--accent-bright);">support@soloforgelabs.com</a>，我们将在 5 个工作日内响应。</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:28px 0;">
+
+      <h2>1. Local-First &amp; Zero-Telemetry Architecture (English)</h2>
+      <p>GeoPulse Exporter, operated by <strong>SoloForge Labs</strong>, runs as a pure static, client-side application. Factory specifications, product pricing, SKU dimensions, commercial documents (Quotation / PI / CI / PL), buyer outreach inputs, and <code>GEO1.</code> offline license tokens are processed exclusively in your local browser and stored only in local storage when you choose to activate a license or save theme/language preferences. We do not embed third-party analytics trackers, advertising pixels, or external CDN scripts.</p>
+
+      <h2>2. Payment Processing &amp; Order Data</h2>
+      <p>Online purchases are processed by authorized Merchant of Record and domestic payment partners: <strong>Polar.sh, Creem, and Paddle</strong> for international orders, and <strong>Mianbaoduo, WeChat Merchant Pay, and Alipay</strong> for domestic orders. SoloForge Labs receives only the minimum fulfillment details (such as customer email and order ID) and never stores payment card credentials.</p>
+
+      <h2>3. Offline Cryptographic Verification</h2>
+      <p>License verification runs locally via the browser Web Crypto API (<code>ECDSA P-256 + SHA-256</code>) against an embedded public key. License payloads store only an 8-character SHA-256 prefix hash of the buyer email rather than plain-text personal records.</p>
+
+      <h2>4. Data Rights &amp; Contact</h2>
+      <p>You may erase all locally stored workbench data at any time through your browser settings. For inquiries regarding bespoke audit or factory delivery files emailed to us, contact <a href="mailto:support@soloforgelabs.com" style="color:var(--accent-bright);">support@soloforgelabs.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 <strong>SoloForge Labs</strong> · support@soloforgelabs.com</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench / 工作台</a>
+        <a href="./privacy.html">Privacy / 隐私政策</a>
+        <a href="./terms.html">Terms / 服务条款</a>
+        <a href="./refund.html">Refund / 退款政策</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const k = 'geopulse_theme_v1';
+      const apply = (t) => { document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); localStorage.setItem(k, t === 'light' ? 'light' : 'dark'); };
+      apply(localStorage.getItem(k) || 'dark');
+      document.getElementById('legalThemeBtn').addEventListener('click', () => {
+        apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

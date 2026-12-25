@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /refund.html
+Allow: /favicon.svg
+Allow: /og-card.svg
+Allow: /manifest.json
+Disallow: /api/
+Disallow: /webhooks/
+
+# Sitemap: uncomment and set your production domain upon live deployment
+# Sitemap: https://agentos.soloforgelabs.com/sitemap.xml

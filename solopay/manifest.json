@@ -1,0 +1,26 @@
+{
+  "name": "SoloPay & LaunchKit",
+  "short_name": "SoloPay",
+  "description": "2026 Dual-Track Payment Calculator & Launch Workbench by SoloForge Labs. Compare 8 CN & Global payment rails, run launch readiness checks, and generate compliance-ready assets offline with zero server dependency.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#10b981",
+  "lang": "zh-CN",
+  "categories": [
+    "business",
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

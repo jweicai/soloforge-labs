@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 Privacy Policy — ComplianceMark GPSR Studio | SoloForge Labs</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L20 5.8V11.8C20 16.5 16.6 20.3 12 21.8C7.4 20.3 4 16.5 4 11.8V5.8L12 2.5Z" stroke="#3b82f6" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ComplianceMark GPSR</span>
+            <span class="brand-sub">SoloForge Labs</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="./index.html">返回工作台 / Home</a>
+          <button type="button" class="btn btn-icon" id="legalThemeBtn" aria-label="Toggle theme">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <nav class="legal-nav-pills" aria-label="Legal navigation">
+      <a class="btn btn-sm btn-primary" href="./privacy.html">隐私政策 Privacy</a>
+      <a class="btn btn-sm" href="./terms.html">服务条款 Terms</a>
+      <a class="btn btn-sm" href="./refund.html">退款政策 Refund</a>
+    </nav>
+
+    <article class="legal-card">
+      <h1>隐私政策 / Privacy Policy</h1>
+      <div class="legal-meta">
+        <span><strong>运营主体 / Operator：</strong>SoloForge Labs</span>
+        <span><strong>联系邮箱 / Contact：</strong><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></span>
+        <span><strong>生效日期 / Effective Date：</strong>2026-12-25</span>
+      </div>
+
+      <h2>1. 零上传离线架构 / Zero-Upload Offline Architecture</h2>
+      <p>ComplianceMark GPSR Studio 为 100% 浏览器本地运行的纯静态工具。您输入的制造商信息、欧盟责任人（EC REP）地址、SKU 条码、CSV 批量表格以及用于 TRO 风险扫描的 Listing 英文文案<strong>全程仅在您的设备内存中处理，不会上传至 SoloForge Labs 或任何第三方服务器</strong>。</p>
+      <p>ComplianceMark GPSR Studio runs entirely client-side in your browser as a pure static application. Manufacturer details, EU Responsible Person addresses, SKU barcodes, CSV spreadsheets, and Listing copy scanned for TRO risks are processed exclusively in local memory and are never transmitted to SoloForge Labs or any third party.</p>
+
+      <h2>2. 本地存储（localStorage） / Local Storage</h2>
+      <ul>
+        <li><code>gpsr_studio_theme</code>：仅保存您选择的深色 / 浅色主题偏好。</li>
+        <li><code>gpsr_studio_lang</code>：仅保存中文 / 英文界面偏好。</li>
+        <li><code>gpsr_studio_license_v1</code>：仅在您主动激活离线专业版授权时保存您的授权邮箱与 <code>GPS1.</code> 签名授权码，用于本地 Web Crypto ECDSA P-256 验签。您可随时在授权弹窗中点击“退出当前授权”清除。</li>
+      </ul>
+      <p>We do not use advertising trackers, behavioral analytics scripts, third-party CDNs, or cross-site cookies.</p>
+
+      <h2>3. 订单与收款数据处理 / Payment &amp; Order Data</h2>
+      <p>当您通过合作收银通道购买离线专业版授权或人工快出服务时，支付信息由对应持牌收款/名义商户（Merchant of Record）处理。出海美元收款使用 <strong>Polar.sh / Creem / Paddle</strong>；国内人民币收款使用 <strong>面包多 / 微信商户</strong>。SoloForge Labs 仅接收用于签发 <code>GPS1.</code> 授权码所需的订单号与电子邮箱（且授权码载荷内仅保存邮箱的 SHA-256 前 8 位哈希，不写入明文邮箱）。</p>
+      <p>When purchasing a license, payment credentials are processed directly by the authorized payment provider (Polar.sh, Creem, or Paddle for global USD; Mianbaoduo or WeChat Merchant for domestic CNY). SoloForge Labs only receives your order reference and email to issue your license key, whose signed payload embeds only an 8-character SHA-256 email hash.</p>
+
+      <h2>4. 人工快出服务资料 / Express Done-For-You Service</h2>
+      <p>若您通过邮件（<a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>）委托“¥19.9 人工快出救急包”，您提交的产品表格仅用于完成当次标签 PDF 排版与校验交付，交付完成后 30 天内可依您的书面请求删除。</p>
+
+      <h2>5. 您的权利与联系方式 / Your Rights &amp; Contact</h2>
+      <p>依据 GDPR 及适用数据保护法规，您有权请求访问、更正或删除与您订单相关的联系记录。请发送邮件至 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>，我们将在 3 个工作日内回复。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span><strong style="color:var(--text)">SoloForge Labs</strong> · support@soloforgelabs.com · Effective 2026-12-25</span>
+        <div class="footer-links">
+          <a href="./index.html">返回工作台</a>
+          <a href="./privacy.html">隐私政策</a>
+          <a href="./terms.html">服务条款</a>
+          <a href="./refund.html">退款政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gpsr_studio_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('legalThemeBtn').addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('gpsr_studio_theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>

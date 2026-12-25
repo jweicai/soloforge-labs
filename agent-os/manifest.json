@@ -1,0 +1,26 @@
+{
+  "name": "OPC Agent OS",
+  "short_name": "Agent OS",
+  "description": "Multi-Agent Governance Kit for Solo Founders by SoloForge Labs. 6 AI Roles, 7-State DAG validator, conflict lock, local-first CLI & offline configuration portal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#f59e0b",
+  "lang": "zh-CN",
+  "categories": [
+    "developer",
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

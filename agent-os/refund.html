@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy · 退款政策 — OPC Agent OS | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual 14-Day Fair Refund Policy for OPC Agent OS by SoloForge Labs. Clear eligibility criteria, original-method refund timelines for Polar.sh, Creem, Paddle, Mianbaoduo &amp; WeChat Merchant, and license revocation rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Refund Policy · 退款政策 — OPC Agent OS" />
+  <meta property="og:description" content="14-day fair refund guarantee for OPC Agent OS v1.0 with 2-business-day email response." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #050811;
+      --bg-elevated: #0b111d;
+      --surface: #0f1726;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+      --topbar-bg: rgba(5, 8, 17, 0.84);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.82);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --amber: #b45309;
+        --amber-bright: #92400e;
+        --amber-soft: rgba(217, 119, 6, 0.1);
+        --amber-border: rgba(217, 119, 6, 0.32);
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.09);
+        --emerald-border: rgba(5, 150, 105, 0.3);
+        --topbar-bg: rgba(248, 250, 252, 0.9);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(16, 185, 129, 0.11), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--amber-bright); text-decoration: none; transition: opacity 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+    .brand-link img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .back-pill:hover { color: var(--amber-bright); border-color: var(--amber-border); text-decoration: none; }
+
+    .legal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .legal-nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .legal-nav a:hover { background: var(--surface); border-color: var(--border); color: var(--text); text-decoration: none; }
+    .legal-nav a.is-active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .container {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #fbbf24, #f59e0b);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__subtitle {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 76ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .callout {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .callout { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+    .callout p { margin: 0; font-size: 13.5px; color: var(--text); }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--amber-border); color: var(--amber-bright); text-decoration: none; }
+
+    .rail-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+    }
+    .rail-table th, .rail-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rail-table th {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .rail-table .mono { font-family: var(--font-mono); color: var(--emerald-bright); font-weight: 600; }
+
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .clause h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .bilingual { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) {
+      .bilingual { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .col-zh { padding-left: 24px; border-left: 1px solid var(--border); }
+    }
+    .col-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .bilingual p { margin: 0 0 11px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual ul, .bilingual ol { margin: 6px 0 12px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer__links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer__links a { color: var(--text-secondary); }
+    .footer__links a:hover { color: var(--amber-bright); }
+
+    @media (max-width: 600px) {
+      .hero, .clause { padding: 20px 18px; }
+      .container { padding: 22px 0 48px; }
+      .rail-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="OPC Agent OS Home">
+          <img src="./favicon.svg" alt="OPC Agent OS" />
+          <span>OPC Agent OS</span>
+        </a>
+        <a class="back-pill" href="./index.html">← OPC Agent OS</a>
+      </div>
+      <nav class="legal-nav" aria-label="Legal navigation">
+        <a href="./privacy.html">Privacy · 隐私</a>
+        <a href="./terms.html">Terms · 服务条款</a>
+        <a class="is-active" href="./refund.html" aria-current="page">Refund · 退款政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">14-Day Fair Refund Guarantee · 14 天公平退款保障</div>
+      <h1>Refund Policy · 退款政策</h1>
+      <p class="hero__subtitle">
+        SoloForge Labs stands behind <strong>OPC Agent OS v1.0</strong>. If the toolkit does not work as described or does not fit your workflow, you may request a fair refund within <strong>14 calendar days</strong> of purchase.
+      </p>
+      <div class="meta-grid">
+        <div>
+          <span class="meta-label">Product / 产品</span>
+          <span class="meta-value">OPC Agent OS v1.0</span>
+        </div>
+        <div>
+          <span class="meta-label">Entity / 运营主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div>
+          <span class="meta-label">Effective Date / 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div>
+          <span class="meta-label">Refund Desk / 退款邮箱</span>
+          <span class="meta-value"><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout" role="note">
+      <p><strong>Our Promise:</strong> Every legitimate refund request within 14 days receives a human email reply within <strong>2 business days</strong>. Refunds return strictly to your original payment method via the Merchant of Record or domestic settlement rail.</p>
+      <p><strong>我们的承诺：</strong>14 天内的合规退款申请将在 <strong>2 个工作日</strong>内获得人工邮件回复，并通过原记录商户或国内清算渠道原路退回您的原支付账户。</p>
+    </div>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#s1">01. 14-Day Eligibility</a>
+      <a href="#s2">02. Fair Exclusions</a>
+      <a href="#s3">03. Digital Package &amp; Key Revocation</a>
+      <a href="#s4">04. How to Request a Refund</a>
+      <a href="#s5">05. Original-Method Timelines</a>
+      <a href="#s6">06. Friendly Dispute Resolution</a>
+    </nav>
+
+    <article class="clause" id="s1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>14-Day Refund Eligibility · 14 天退款适用条件</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>You are eligible for a full refund within <strong>14 calendar days</strong> from the date of purchase under any of the following fair circumstances:</p>
+          <ul>
+            <li><strong>Technical Failure or Corrupted Archive:</strong> The downloaded bundle fails to unpack, run, or verify on a supported environment (Node 22+ / Python 3.9+ / modern browser) and our team cannot resolve the issue within 2 business days.</li>
+            <li><strong>Duplicate Charge:</strong> You were accidentally billed more than once for the same license tier.</li>
+            <li><strong>Material Mismatch:</strong> The delivered toolkit differs materially from what is explicitly advertised on <code>agentos.soloforgelabs.com</code>.</li>
+            <li><strong>Accidental Purchase / Workflow Mismatch:</strong> You purchased the wrong tier or determined within 14 days that OPC Agent OS does not suit your setup, and have not engaged in abusive redistribution.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>自购买之日起 <strong>14 个自然日</strong>内，如符合以下任一情形，您可申请全额退款：</p>
+          <ul>
+            <li><strong>技术故障或压缩包损坏：</strong>在支持环境（Node 22+ / Python 3.9+ / 现代浏览器）下无法正常解压、运行或验签，且我们在 2 个工作日内未能修复。</li>
+            <li><strong>重复扣款：</strong>同一档位授权因网络或渠道原因发生重复扣费。</li>
+            <li><strong>描述严重不符：</strong>实际交付的工具包与 <code>agentos.soloforgelabs.com</code> 明确展示的核心能力存在重大差异。</li>
+            <li><strong>误购或工作流不匹配：</strong>误选档位或 14 天内评估发现不适配自身流程，且不存在恶意传播或滥用行为。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>Fair Exclusions · 不适用退款的情形</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Because OPC Agent OS delivers downloadable source templates and local CLI tooling immediately upon checkout, refunds may be declined only in the following fair-use cases:</p>
+          <ul>
+            <li>Requests submitted more than <strong>14 calendar days</strong> after the purchase date (except verified duplicate charges or statutory rights).</li>
+            <li>Confirmed leakage, resale, public upload, or unauthorized sharing of the digital archive or your <code>AOS1.</code> license key.</li>
+            <li><strong>Completed Asynchronous Advisory Work:</strong> For Team / Advisory orders where bespoke written architecture diagnosis has already been delivered in full.</li>
+            <li>Repeated "buy-and-refund" abuse patterns across multiple orders.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>鉴于 OPC Agent OS 属于付款后即时交付的数字源代码模板与本地 CLI 工具包，仅在以下明确情形下可能拒绝退款：</p>
+          <ul>
+            <li>超过购买日期 <strong>14 个自然日</strong>后的申请（经核实的重复扣款或法定消费者权利除外）。</li>
+            <li>经核实存在泄露、转售、公开上传或违规共享数字安装包及 <code>AOS1.</code> 授权码的行为。</li>
+            <li><strong>已完成的异步诊断交付：</strong>涉及定制化书面商业架构诊断的团队/诊断订单，一旦完整书面报告已交付完毕。</li>
+            <li>跨多笔订单的恶意“购买—下载—退款”套利模式。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>Digital Delivery &amp; AOS1. License Termination · 数字交付与授权回收</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Once a refund is approved and processed, the associated commercial license is <strong>immediately terminated</strong>. You agree to cease using the refunded <code>AOS1.</code> license key and delete copies of the commercial digital archive (excluding your own independently created project data and outputs).</p>
+          <p>Annual update renewals can be canceled prior to the next billing cycle directly through your MoR receipt portal or by emailing us.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>退款获批并处理后，对应的商业使用许可即<strong>立即终止</strong>。您同意停止使用该笔订单签发的 <code>AOS1.</code> 授权码，并删除商业安装包副本（您独立创建的项目数据与业务产出不受影响）。</p>
+          <p>年度更新包续费可在下一计费周期前通过对应 MoR 账单门户或发送邮件随时取消。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>How to Request a Refund · 退款申请流程</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <ol>
+            <li>Email <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> using the <strong>same email address</strong> used at checkout.</li>
+            <li>Include your <strong>Order ID</strong>, <strong>payment channel</strong> (e.g., Polar.sh, Creem, Paddle, Mianbaoduo, WeChat Merchant), and a brief reason.</li>
+            <li>Our team responds within <strong>2 business days</strong> with confirmation or troubleshooting support, and initiates approved refunds immediately.</li>
+          </ol>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <ol>
+            <li>使用下单时的<strong>购买邮箱</strong>发送邮件至 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>。</li>
+            <li>在邮件中注明<strong>订单号</strong>、<strong>支付渠道</strong>（如 Polar.sh、Creem、Paddle、面包多、微信商户）及简要原因。</li>
+            <li>我们将在 <strong>2 个工作日</strong>内回复确认或协助排查，获批后立即发起原路退款。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>Original-Method Refund Timelines · 原路退回到账时效</h2>
+      </div>
+      <table class="rail-table" aria-label="Refund timelines by payment rail">
+        <thead>
+          <tr>
+            <th>Payment Rail · 支付渠道</th>
+            <th>Refund Method · 退回方式</th>
+            <th>Estimated Arrival · 预计到账</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Polar.sh / Creem / Paddle (MoR)</strong></td>
+            <td>Original card / wallet / PayPal</td>
+            <td class="mono">5–10 business days</td>
+          </tr>
+          <tr>
+            <td><strong>Mianbaoduo · 面包多</strong></td>
+            <td>Original Alipay / WeChat Pay account</td>
+            <td class="mono">1–5 business days</td>
+          </tr>
+          <tr>
+            <td><strong>WeChat Merchant · 微信官方特约商户</strong></td>
+            <td>Original WeChat Pay / bank card</td>
+            <td class="mono">1–3 business days</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="clause" id="s6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Friendly Dispute Resolution · 友好争议解决</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Before opening a card chargeback or payment dispute, please reach out to <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> first. Direct email resolution is far faster than bank dispute arbitration, and we are committed to resolving valid issues promptly and fairly.</p>
+          <p>For questions about licensing or privacy, see our <a href="./terms.html">Terms of Service</a> and <a href="./privacy.html">Privacy Policy</a>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>在向银行或支付平台发起拒付（Chargeback）或争议申诉前，请优先通过 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> 与我们联系。直接沟通处理远比渠道仲裁更高效，我们承诺以公平务实的态度快速解决合理诉求。</p>
+          <p>关于许可范围或隐私保护细则，请参阅我们的 <a href="./terms.html">服务条款</a> 与 <a href="./privacy.html">隐私政策</a>。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · OPC Agent OS v1.0 · Effective 2026-12-25</div>
+      <div class="footer__links">
+        <a href="./index.html">← OPC Agent OS</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

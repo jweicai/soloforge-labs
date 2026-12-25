@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="52%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070a0f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#070a0f"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="52" y="52" width="1096" height="526" rx="28" fill="rgba(14,19,27,0.72)" stroke="rgba(255,214,153,0.22)" stroke-width="2"/>
+  <text x="112" y="160" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" letter-spacing="4">LUMINASIGN STUDIO</text>
+  <text x="112" y="295" fill="#fff7ed" font-family="Georgia, Didot, serif" font-size="88" font-weight="700" letter-spacing="2">Commercial LED</text>
+  <text x="112" y="390" fill="#ffd699" font-family="Georgia, Didot, serif" font-size="88" font-weight="700" letter-spacing="2">&amp; Backlit Signage</text>
+  <text x="112" y="468" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="28">Custom wall preview · UL/CE power · 7–10 business days door-to-door</text>
+  <text x="112" y="528" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="600">$169 – $589 · Save 50%+ vs. Local Sign Shops · 2-Year Warranty</text>
+</svg>

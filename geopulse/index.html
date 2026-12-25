@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoPulse Exporter — 外贸 AI GEO 检测、6 件套生成与专业单证工作台</title>
+  <meta name="description" content="SoloForge Labs 出品的外贸 B2B AI GEO 优化与单证联动工作台：12 项 AI 搜索可见度评分、llms.txt/JSON-LD/FAQ 一键生成、多币种 Quotation/PI/CI/PL 打印与英文开发信助手。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#geo" class="brand" aria-label="GeoPulse Exporter">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0c1a2e"/>
+          <rect x="2" y="2" width="60" height="60" rx="14" stroke="#0ea5e9" stroke-opacity="0.55" stroke-width="2"/>
+          <circle cx="32" cy="32" r="19" stroke="#0ea5e9" stroke-width="2.5"/>
+          <ellipse cx="32" cy="32" rx="10" ry="19" stroke="#38bdf8" stroke-width="1.75"/>
+          <path d="M13 32h38" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M18 32h7l4-9 6 18 4-9h7" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">GeoPulse Exporter</span>
+          <span class="brand-sub" data-i18n="brandSub">外贸 AI GEO 与专业单证工作台</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="license-pill" id="licenseBadgeBtn" aria-label="激活商业授权">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="licenseBadgeText" data-i18n="licenseFree">未激活 · 激活 Pro</span>
+        </button>
+
+        <button type="button" class="btn btn-sm btn-ghost" id="langToggleBtn" aria-label="切换语言">EN / 中文</button>
+
+        <button type="button" class="btn btn-sm btn-icon btn-ghost" id="themeToggleBtn" aria-label="切换深浅主题" title="Dark / Light">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="主工作区导航">
+    <div class="tab-bar-inner">
+      <button type="button" class="tab-btn active" data-tab="geo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3.6 9h16.8M3.6 15h16.8"/>
+        </svg>
+        <span data-i18n="tabGeo">AI GEO 检测与 6 件套</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="docs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/>
+        </svg>
+        <span data-i18n="tabDocs">外贸单证联动 (PI/CI/PL)</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="outreach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2z"/>
+          <path d="m22 6-10 7L2 6"/>
+        </svg>
+        <span data-i18n="tabOutreach">买家背调与开发信</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="pricing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span data-i18n="tabPricing">服务与授权定价</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: #geo -->
+    <section id="panel-geo" class="tab-panel active" aria-labelledby="geo-heading">
+      <div class="panel-hero">
+        <div>
+          <div class="eyebrow" data-i18n="geoEyebrow">12-Point Generative Engine Readiness</div>
+          <h1 id="geo-heading" data-i18n="geoTitle">外贸站 AI GEO 就绪度检测与 6 件套生成器</h1>
+          <p data-i18n="geoDesc">录入工厂与核心出口参数，实时评估 ChatGPT / Claude / Perplexity 可见度得分，并生成可直接上线的 llms.txt、JSON-LD 与 robots.txt 补丁。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="geoLoadSampleBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span data-i18n="loadSample">载入示范工厂参数</span>
+        </button>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Form Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h6"/>
+              </svg>
+              <span data-i18n="geoFormTitle">工厂 6 项核心采集信息</span>
+            </h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="geoCompany" data-i18n="lblCompany">公司英文全称</label>
+              <input id="geoCompany" type="text" value="Shenzhen NovaPack Packaging Co., Ltd.">
+            </div>
+            <div class="field">
+              <label for="geoDomain" data-i18n="lblDomain">官网域名（无 https://）</label>
+              <input id="geoDomain" type="text" value="novapack-export.com">
+            </div>
+            <div class="field">
+              <label for="geoCity" data-i18n="lblCity">工厂所在城市 / 省份</label>
+              <input id="geoCity" type="text" value="Shenzhen, Guangdong, China">
+            </div>
+            <div class="field span-2">
+              <label for="geoTagline" data-i18n="lblTagline">一句话定位（英文）</label>
+              <input id="geoTagline" type="text" value="FSC-Certified Custom Rigid Boxes & Sustainable Folding Cartons for Global Brands">
+            </div>
+            <div class="field span-2">
+              <label for="geoProducts" data-i18n="lblProducts">主打出口产品（每行一个，可含简述）</label>
+              <textarea id="geoProducts" rows="3">Custom Magnetic Rigid Gift Box | 1200-1500 gsm FSC greyboard luxury packaging
+Eco-Friendly Corrugated Mailer Box | E-flute recyclable DTC shipping mailer
+Cosmetic Folding Carton | 350-400 gsm SBS ivory board with foil stamping</textarea>
+            </div>
+            <div class="field span-2">
+              <label for="geoMarkets" data-i18n="lblMarkets">目标出口国家 / 地区</label>
+              <input id="geoMarkets" type="text" value="United States, Germany, United Kingdom, Canada, Australia">
+            </div>
+            <div class="field">
+              <label for="geoMoq" data-i18n="lblMoq">最小起订量（MOQ）</label>
+              <input id="geoMoq" type="text" value="500 pcs (rigid boxes) / 1,000 pcs (mailers)">
+            </div>
+            <div class="field">
+              <label for="geoSampleTime" data-i18n="lblSampleTime">打样周期</label>
+              <input id="geoSampleTime" type="text" value="3-5 working days (white) / 5-7 days (printed)">
+            </div>
+            <div class="field">
+              <label for="geoLeadTime" data-i18n="lblLeadTime">大货交期</label>
+              <input id="geoLeadTime" type="text" value="10-15 working days after proof approval">
+            </div>
+            <div class="field">
+              <label for="geoIncoterms" data-i18n="lblIncoterms">支持贸易术语（Incoterms）</label>
+              <input id="geoIncoterms" type="text" value="EXW, FOB Shenzhen, CIF, DDP">
+            </div>
+            <div class="field span-2">
+              <label for="geoCerts" data-i18n="lblCerts">已有权威认证（逗号分隔）</label>
+              <input id="geoCerts" type="text" value="ISO 9001:2015, ISO 14001:2015, FSC Mix Credit, SGS RoHS, BSCI">
+            </div>
+            <div class="field span-2">
+              <label for="geoPayment" data-i18n="lblPayment">付款条款</label>
+              <input id="geoPayment" type="text" value="T/T 30% deposit, 70% balance before shipment against inspection report">
+            </div>
+            <div class="field">
+              <label for="geoEmail" data-i18n="lblEmail">询盘邮箱</label>
+              <input id="geoEmail" type="email" value="sales@novapack-export.com">
+            </div>
+            <div class="field">
+              <label for="geoWhatsapp" data-i18n="lblWhatsapp">WhatsApp 号码</label>
+              <input id="geoWhatsapp" type="text" value="+86 138 0013 8866">
+            </div>
+            <div class="field span-2">
+              <label for="geoLanguages" data-i18n="lblLanguages">站点语种（hreflang）</label>
+              <input id="geoLanguages" type="text" value="en, de, es">
+            </div>
+          </div>
+        </div>
+
+        <!-- Score & Generator Card -->
+        <div class="card">
+          <div class="score-banner">
+            <div class="gauge-box">
+              <svg width="92" height="92" viewBox="0 0 100 100" aria-label="GEO Readiness Score">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="8"/>
+                <circle id="geoGaugeArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="gauge-center tabular">
+                <span class="gauge-num" id="geoScoreNum">100</span>
+                <span class="gauge-sub">/ 100</span>
+              </div>
+            </div>
+            <div class="score-meta">
+              <span class="grade-badge grade-a" id="geoGradeBadge">Grade A · AI-Ready Leader</span>
+              <h3 style="font-size:14px;margin-bottom:4px;" data-i18n="geoScoreTitle">AI 搜索引擎准备度实时评分</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--muted);" id="geoScoreHint">已完整覆盖 12 项外贸 B2B 机器可读信号。</p>
+            </div>
+          </div>
+
+          <div class="check-pills" id="geoCheckPills"></div>
+
+          <div class="subtab-row" role="tablist" aria-label="生成文件预览">
+            <button type="button" class="subtab active" data-file="llms.txt">llms.txt</button>
+            <button type="button" class="subtab" data-file="llms-full.txt">llms-full.txt</button>
+            <button type="button" class="subtab" data-file="schema-b2b-manufacturer.jsonld">schema.jsonld</button>
+            <button type="button" class="subtab" data-file="buyer-faq-section.html">buyer-faq.html</button>
+            <button type="button" class="subtab" data-file="robots-geo-patch.txt">robots.txt</button>
+            <button type="button" class="subtab" data-file="IMPLEMENTATION-GUIDE.md">GUIDE.md</button>
+          </div>
+
+          <pre class="code-viewer" id="geoCodeViewer"></pre>
+
+          <div class="export-bar">
+            <span class="pro-lock-note" id="geoExportNote">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span data-i18n="exportNote">预览与复制免费开放；Pro (GEO1.) 解锁 6 件套一键导出下载。</span>
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="geoCopyCurrentBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-i18n="copyCurrent">复制当前文件</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-primary" id="geoDownloadAllBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <path d="m7 10 5 5 5-5M12 15V3"/>
+                </svg>
+                <span data-i18n="exportAllSix">一键导出全部 6 件套</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: #docs -->
+    <section id="panel-docs" class="tab-panel" aria-labelledby="docs-heading">
+      <div class="panel-hero no-print">
+        <div>
+          <div class="eyebrow" data-i18n="docsEyebrow">Multi-Currency Export Documentation</div>
+          <h1 id="docs-heading" data-i18n="docsTitle">外贸 B2B 专业单证联动工作台</h1>
+          <p data-i18n="docsDesc">一次录入 SKU、单价与外箱尺寸，实时联动 Quotation / PI / CI / PL 四类国际单证，精准自动合计箱数、CBM、毛重、净重与总金额。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="doc-type-switch" role="group" aria-label="单据类型">
+            <button type="button" class="doc-type-btn active" data-doctype="QUOTATION">Quotation</button>
+            <button type="button" class="doc-type-btn" data-doctype="PI">PI</button>
+            <button type="button" class="doc-type-btn" data-doctype="CI">CI</button>
+            <button type="button" class="doc-type-btn" data-doctype="PL">PL</button>
+          </div>
+          <button type="button" class="btn btn-emerald" id="printDocBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V2h12v7"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span data-i18n="printPdf">打印 / 导出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M3 10h18M8 14h4"/>
+            </svg>
+            <span data-i18n="docsHeaderMeta">交易抬头与条款配置</span>
+          </h2>
+          <button type="button" class="btn btn-sm btn-primary" id="addSkuRowBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span data-i18n="addSku">添加 SKU 行</span>
+          </button>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+          <div class="field">
+            <label for="docNumber" data-i18n="lblDocNo">单据编号 (Doc No.)</label>
+            <input id="docNumber" type="text" value="NP-PI-20261225-01">
+          </div>
+          <div class="field">
+            <label for="docDate" data-i18n="lblDocDate">日期 (Date)</label>
+            <input id="docDate" type="date" value="2026-12-25">
+          </div>
+          <div class="field">
+            <label for="docCurrency" data-i18n="lblCurrency">结算币种</label>
+            <select id="docCurrency">
+              <option value="USD" selected>USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="CNY">CNY (¥)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docIncoterm" data-i18n="lblIncotermSel">Incoterms</label>
+            <select id="docIncoterm">
+              <option value="EXW">EXW</option>
+              <option value="FOB" selected>FOB</option>
+              <option value="CIF">CIF</option>
+              <option value="DDP">DDP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docPortLoad" data-i18n="lblPOL">起运港 (Port of Loading)</label>
+            <input id="docPortLoad" type="text" value="Shenzhen, China">
+          </div>
+          <div class="field">
+            <label for="docPortDest" data-i18n="lblPOD">目的港 (Port of Discharge)</label>
+            <input id="docPortDest" type="text" value="Los Angeles, USA">
+          </div>
+          <div class="field">
+            <label for="docFreight" data-i18n="lblFreight">运费 / 保险附加费</label>
+            <input id="docFreight" type="number" step="0.01" min="0" value="0">
+          </div>
+          <div class="field">
+            <label for="docValidity" data-i18n="lblValidity">报价有效期 / 备注</label>
+            <input id="docValidity" type="text" value="15 Days · Lead Time 12-15 Working Days">
+          </div>
+          <div class="field span-2">
+            <label for="docPaymentTerms" data-i18n="lblPayTerms">付款条款 (Payment Terms)</label>
+            <input id="docPaymentTerms" type="text" value="T/T 30% Deposit + 70% Before Shipment">
+          </div>
+          <div class="field span-2">
+            <label for="docSeller" data-i18n="lblSeller">卖方信息 (Seller / Exporter)</label>
+            <textarea id="docSeller" rows="2">Shenzhen NovaPack Packaging Co., Ltd.
+Block B, Bantian Industrial Park, Longgang, Shenzhen, China | sales@novapack-export.com | +86 138 0013 8866</textarea>
+          </div>
+          <div class="field span-2">
+            <label for="docBuyer" data-i18n="lblBuyer">买方信息 (Buyer / Consignee)</label>
+            <textarea id="docBuyer" rows="2">Pacific Coast Botanics LLC
+420 Harbor Blvd, Suite 310, Long Beach, CA 90802, USA | purchasing@pcbotanics.com</textarea>
+          </div>
+        </div>
+
+        <div class="kpi-strip tabular">
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiQty">Total Qty (pcs)</div><div class="kpi-value" id="kpiQty">0</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiCartons">Cartons (CTNS)</div><div class="kpi-value" id="kpiCartons">0</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiCbm">Total Volume (CBM)</div><div class="kpi-value accent" id="kpiCbm">0.000</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiGw">Gross Weight (kg)</div><div class="kpi-value" id="kpiGw">0.00</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiNw">Net Weight (kg)</div><div class="kpi-value" id="kpiNw">0.00</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="kpiGrand">Grand Total</div><div class="kpi-value emerald" id="kpiGrand">$0.00</div></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="sku-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Description</th>
+                <th>HS Code</th>
+                <th>Qty (pcs)</th>
+                <th>Unit Price</th>
+                <th>Pcs/Ctn</th>
+                <th>L×W×H (cm)</th>
+                <th>G.W./Ctn (kg)</th>
+                <th>N.W./Ctn (kg)</th>
+                <th>Ctns / CBM / Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="skuTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- High-Res Print Preview Sheet -->
+      <article class="print-doc-wrap" id="printDocSheet" aria-label="国际标准英文商业单证预览"></article>
+    </section>
+
+    <!-- TAB 3: #outreach -->
+    <section id="panel-outreach" class="tab-panel" aria-labelledby="outreach-heading">
+      <div class="panel-hero">
+        <div>
+          <div class="eyebrow" data-i18n="outreachEyebrow">High-Reply B2B Prospecting Engine</div>
+          <h1 id="outreach-heading" data-i18n="outreachTitle">买家官网 AI 背调提示词 & 英文开发信 / WhatsApp 破冰生成器</h1>
+          <p data-i18n="outreachDesc">输入目标买家国家、官网与产品痛点，秒出千人千面英文 Cold Email、24h 跟进信、合规 WhatsApp 短句及深度 AI 背调 Prompt。</p>
+        </div>
+      </div>
+
+      <div class="grid-outreach">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <span data-i18n="outreachInputTitle">目标买家画像参数</span>
+            </h2>
+          </div>
+
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="field">
+              <label for="orBuyerCompany" data-i18n="lblBuyerCo">买家公司名</label>
+              <input id="orBuyerCompany" type="text" value="Nordic Brew Roasters">
+            </div>
+            <div class="field">
+              <label for="orContact" data-i18n="lblBuyerContact">联系人姓名（留空默认 Team）</label>
+              <input id="orContact" type="text" value="Maja Lindqvist">
+            </div>
+            <div class="field">
+              <label for="orCountry" data-i18n="lblBuyerCountry">所在国家 / 市场</label>
+              <input id="orCountry" type="text" value="Sweden">
+            </div>
+            <div class="field">
+              <label for="orBuyerUrl" data-i18n="lblBuyerUrl">买家官网 URL</label>
+              <input id="orBuyerUrl" type="url" value="https://nordicbrew-roasters.se">
+            </div>
+            <div class="field">
+              <label for="orOurProduct" data-i18n="lblOurProduct">我方主打产品与差异化优势</label>
+              <textarea id="orOurProduct" rows="2">FSC-certified custom corrugated coffee mailer boxes with low MOQ 1,000 pcs and 10-day factory turnaround</textarea>
+            </div>
+            <div class="field">
+              <label for="orPainPoint" data-i18n="lblPainPoint">买家切入痛点 / 观察钩子</label>
+              <textarea id="orPainPoint" rows="2">expanding quarterly specialty coffee subscription boxes across the EU while keeping packaging fully recyclable and unit cost lean</textarea>
+            </div>
+            <div class="field">
+              <label for="orSender" data-i18n="lblSender">我方署名与公司</label>
+              <input id="orSender" type="text" value="Alex Chen · Shenzhen NovaPack">
+            </div>
+            <div class="field">
+              <label for="orSenderContact" data-i18n="lblSenderContact">我方邮箱 / WhatsApp</label>
+              <input id="orSenderContact" type="text" value="sales@novapack-export.com | +86 138 0013 8866">
+            </div>
+          </div>
+        </div>
+
+        <div class="outreach-stack">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2z"/>
+                  <path d="m22 6-10 7L2 6"/>
+                </svg>
+                <span>1. Personalized Cold Email</span>
+              </h3>
+              <button type="button" class="btn btn-sm" data-copy-target="outColdEmail" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre class="output-pre" id="outColdEmail"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 3"/>
+                </svg>
+                <span>2. 24h Follow-Up Email</span>
+              </h3>
+              <button type="button" class="btn btn-sm" data-copy-target="outFollowUp" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre class="output-pre" id="outFollowUp"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>3. Compliant WhatsApp First-Touch</span>
+              </h3>
+              <button type="button" class="btn btn-sm" data-copy-target="outWhatsapp" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre class="output-pre" id="outWhatsapp"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+                  <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                </svg>
+                <span>4. Deep AI Buyer Research Prompt</span>
+              </h3>
+              <button type="button" class="btn btn-sm" data-copy-target="outPrompt" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre class="output-pre mono" id="outPrompt"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: #pricing -->
+    <section id="panel-pricing" class="tab-panel" aria-labelledby="pricing-heading">
+      <div class="panel-hero">
+        <div>
+          <div class="eyebrow" data-i18n="pricingEyebrow">Transparent Commercial Tiers</div>
+          <h1 id="pricing-heading" data-i18n="pricingTitle">商业服务梯队与 GEO1. 离线授权定价</h1>
+          <p data-i18n="pricingDesc">从低门槛体检切入到全套工厂代改造，国内与出海双轨合规收银，软件永久买断零订阅捆绑。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="openLicenseModalBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span data-i18n="activateLicense">输入 GEO1. 授权码激活</span>
+        </button>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card price-card">
+          <span class="price-tag-top">引流快诊 · Audit</span>
+          <h2 style="font-size:18px;">人工辅助 AI GEO 体检</h2>
+          <div class="price-amount tabular">¥29.9</div>
+          <div class="price-alt">一次性交付 · 2 小时内出报告</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>12 项外贸站 AI GEO 硬指标实测评分</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>可视化 HTML / PDF + Markdown 体检单</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>3 个可立即修复的致命收录短板清单</li>
+          </ul>
+          <a href="mailto:support@soloforgelabs.com?subject=GeoPulse%20Audit%2029.9" class="btn">预约体检诊断</a>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="price-tag-top emerald">SOHO 主推 · Pro</span>
+          <h2 style="font-size:18px;">自助工具永久买断</h2>
+          <div class="price-amount tabular">¥199 <span style="font-size:16px;color:var(--muted);font-weight:600;">/ $39</span></div>
+          <div class="price-alt">一次付费永久使用 · 独立 GEO1. 离线授权</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>解锁 6 件套全部部署文件一键导出下载</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>无限次 Quotation / PI / CI / PL 单证打印</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>买家背调 Prompt + 英文开发信 / WhatsApp</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>ECDSA P-256 断网验签，数据 100% 本地处理</li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="pricingActivateBtn">激活 Pro 授权码</button>
+        </div>
+
+        <div class="card price-card">
+          <span class="price-tag-top">标准交付 · Factory</span>
+          <h2 style="font-size:18px;">工厂全套 GEO 代改造包</h2>
+          <div class="price-amount tabular">¥1,980</div>
+          <div class="price-alt">1 个工作日内交付 ZIP + 1 次精修</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>定制 llms.txt / llms-full.txt 与合法 JSON-LD</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>15 组海外采购商英文扇出 FAQ 可嵌入组件</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>robots-geo-patch.txt + 前后对比验收报告</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>赠送 1 枚 GEO1. Pro 自助工具授权码</li>
+          </ul>
+          <a href="mailto:support@soloforgelabs.com?subject=GeoPulse%20Factory%20Pack%201980" class="btn">获取工厂改造方案</a>
+        </div>
+
+        <div class="card price-card">
+          <span class="price-tag-top">极速出海 · Turnkey</span>
+          <h2 style="font-size:18px;">轻量双语极速独立站包</h2>
+          <div class="price-amount tabular">¥3,980</div>
+          <div class="price-alt">48 小时交付 · 零服务器月费架构</div>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>英/西或英/德双语静态响应式外贸独立站</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Cloudflare Pages 托管 + 询盘直达邮箱/WA</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>内置完整 ¥1,980 AI GEO 6 件套与 hreflang</li>
+          </ul>
+          <a href="mailto:support@soloforgelabs.com?subject=GeoPulse%20Turnkey%20Site%203980" class="btn">咨询双语快建</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <path d="M2 10h20"/>
+            </svg>
+            <span data-i18n="railsTitle">2026 合规双轨收银通道</span>
+          </h2>
+        </div>
+        <div class="rails-grid">
+          <div class="rail-box">
+            <strong style="font-size:13.5px;">Global Checkout (MoR)</strong>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">海外客户与 USD 结算统一经由以下合规 Merchant of Record 平台完成税务代扣与收单：</p>
+            <div class="rail-chips">
+              <span class="rail-chip">Polar.sh</span>
+              <span class="rail-chip">Creem</span>
+              <span class="rail-chip">Paddle</span>
+            </div>
+          </div>
+          <div class="rail-box">
+            <strong style="font-size:13.5px;">国内人民币直收</strong>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">国内工厂、外贸 SOHO 与定制服务支持对公/个体合规渠道收款：</p>
+            <div class="rail-chips">
+              <span class="rail-chip">面包多</span>
+              <span class="rail-chip">微信商户号</span>
+              <span class="rail-chip">支付宝</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 <strong>SoloForge Labs</strong> · GeoPulse Exporter v1.0 · <a href="mailto:support@soloforgelabs.com" style="color:var(--accent-bright);text-decoration:none;">support@soloforgelabs.com</a></div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy / 隐私政策</a>
+        <a href="./terms.html">Terms / 服务条款</a>
+        <a href="./refund.html">Refund / 退款政策</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GEO1 License Activation Modal -->
+  <div class="modal-backdrop" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 class="card-title" id="licenseModalTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span data-i18n="modalTitle">GEO1. 离线授权激活</span>
+        </h2>
+        <button type="button" class="btn btn-sm btn-icon btn-ghost" id="closeLicenseModalBtn" aria-label="关闭弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);" data-i18n="modalDesc">使用浏览器原生 Web Crypto (ECDSA P-256) 在本地完成离线验签，不会向任何外部服务器上传邮箱或授权码。</p>
+
+      <div class="field" style="margin-bottom:12px;">
+        <label for="licEmail" data-i18n="modalEmailLbl">购买邮箱</label>
+        <input id="licEmail" type="email" placeholder="name@company.com">
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="licToken" data-i18n="modalTokenLbl">授权码（以 GEO1. 开头）</label>
+        <textarea id="licToken" rows="3" placeholder="GEO1.xxx.yyy" style="font-family:var(--font-mono);font-size:12px;"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" id="clearLicenseBtn" style="display:none;" data-i18n="clearLic">清除授权</button>
+        <button type="button" class="btn btn-primary" id="verifyLicenseBtn" data-i18n="verifyBtn">本地验签并激活</button>
+      </div>
+      <div class="status-banner" id="licenseStatusBanner"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service · 服务条款 — OPC Agent OS | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual Terms of Service for OPC Agent OS by SoloForge Labs. Covers Core Pro, Annual Updates, and Team/Advisory commercial licenses, digital package delivery, AOS1. license restrictions, and liability limits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Terms of Service · 服务条款 — OPC Agent OS" />
+  <meta property="og:description" content="Commercial license grants, digital delivery terms, anti-resale restrictions, and warranties for OPC Agent OS v1.0." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #050811;
+      --bg-elevated: #0b111d;
+      --surface: #0f1726;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+      --topbar-bg: rgba(5, 8, 17, 0.84);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.82);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --amber: #b45309;
+        --amber-bright: #92400e;
+        --amber-soft: rgba(217, 119, 6, 0.1);
+        --amber-border: rgba(217, 119, 6, 0.32);
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.09);
+        --emerald-border: rgba(5, 150, 105, 0.3);
+        --topbar-bg: rgba(248, 250, 252, 0.9);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(16, 185, 129, 0.11), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--amber-bright); text-decoration: none; transition: opacity 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+    .brand-link img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .back-pill:hover { color: var(--amber-bright); border-color: var(--amber-border); text-decoration: none; }
+
+    .legal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .legal-nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .legal-nav a:hover { background: var(--surface); border-color: var(--border); color: var(--text); text-decoration: none; }
+    .legal-nav a.is-active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .container {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__subtitle {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 76ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--amber-border); color: var(--amber-bright); text-decoration: none; }
+
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px;
+      font-size: 13.5px;
+    }
+    .tier-table th, .tier-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-table th {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .tier-table td strong { color: var(--text); }
+    .tier-table .price { font-family: var(--font-mono); color: var(--emerald-bright); font-weight: 600; }
+
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .clause h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .warning-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .bilingual { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) {
+      .bilingual { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .col-zh { padding-left: 24px; border-left: 1px solid var(--border); }
+    }
+    .col-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .bilingual p { margin: 0 0 11px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual ul { margin: 6px 0 12px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer__links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer__links a { color: var(--text-secondary); }
+    .footer__links a:hover { color: var(--amber-bright); }
+
+    @media (max-width: 600px) {
+      .hero, .clause { padding: 20px 18px; }
+      .container { padding: 22px 0 48px; }
+      .tier-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="OPC Agent OS Home">
+          <img src="./favicon.svg" alt="OPC Agent OS" />
+          <span>OPC Agent OS</span>
+        </a>
+        <a class="back-pill" href="./index.html">← OPC Agent OS</a>
+      </div>
+      <nav class="legal-nav" aria-label="Legal navigation">
+        <a href="./privacy.html">Privacy · 隐私</a>
+        <a class="is-active" href="./terms.html" aria-current="page">Terms · 服务条款</a>
+        <a href="./refund.html">Refund · 退款政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SoloForge Labs · Commercial License Agreement</div>
+      <h1>Terms of Service · 服务条款</h1>
+      <p class="hero__subtitle">
+        These Terms govern your purchase, download, and commercial use of <strong>OPC Agent OS</strong>—a local CLI governance toolkit, multi-agent role specification kit, and optional browser configuration portal provided by <strong>SoloForge Labs</strong>.
+      </p>
+      <div class="meta-grid">
+        <div>
+          <span class="meta-label">Product / 产品</span>
+          <span class="meta-value">OPC Agent OS v1.0</span>
+        </div>
+        <div>
+          <span class="meta-label">Entity / 运营主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div>
+          <span class="meta-label">Effective Date / 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div>
+          <span class="meta-label">Support / 客服邮箱</span>
+          <span class="meta-value"><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#s1">01. Acceptance &amp; Product Scope</a>
+      <a href="#s2">02. License Tiers &amp; Commercial Grant</a>
+      <a href="#s3">03. Digital Package Delivery</a>
+      <a href="#s4">04. License Restrictions &amp; AOS1. Rules</a>
+      <a href="#s5">05. Intellectual Property</a>
+      <a href="#s6">06. Disclaimers &amp; Agent Responsibility</a>
+      <a href="#s7">07. Liability Limits &amp; Termination</a>
+      <a href="#s8">08. Refunds, Law &amp; Contact</a>
+    </nav>
+
+    <article class="clause" id="s1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>Acceptance &amp; Product Scope · 协议接受与产品范围</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>By purchasing, downloading, activating, or using <strong>OPC Agent OS</strong> (the "Software"), you agree to be bound by these Terms of Service, our <a href="./privacy.html">Privacy Policy</a>, and our <a href="./refund.html">Refund Policy</a>.</p>
+          <p>OPC Agent OS consists of a local-first command-line governance suite (7-state DAG validator, conflict lock, task scaffolding, and 6 AI role governance templates) plus an optional browser-based configuration portal. It does <strong>not</strong> include hosted LLM inference credits or real-time 1v1 consulting calls.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>购买、下载、激活或使用 <strong>OPC Agent OS</strong>（下称“本软件”），即表示您同意受本服务条款、<a href="./privacy.html">隐私政策</a>及<a href="./refund.html">退款政策</a>的约束。</p>
+          <p>本软件包含本地优先 CLI 治理工具集（7 态 DAG 校验器、冲突锁、任务脚手架及 6 大 AI 岗位治理模板）与可选浏览器端配置门户。本产品<strong>不包含</strong>云端大模型算力 Token 代付，亦不包含实时一对一会议陪跑。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>License Tiers &amp; Commercial Grant · 授权档位与商业使用许可</h2>
+      </div>
+      <table class="tier-table" aria-label="OPC Agent OS pricing and license tiers">
+        <thead>
+          <tr>
+            <th>Tier · 档位</th>
+            <th>CNY / USD</th>
+            <th>License Type · 许可类型</th>
+            <th>Permitted Use · 允许范围</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Pro (<code>pro</code>)</strong></td>
+            <td class="price">¥299 / $99</td>
+            <td>One-time perpetual (v1.x) · 单次买断</td>
+            <td>Commercial use by 1 solo founder across your own projects &amp; devices</td>
+          </tr>
+          <tr>
+            <td><strong>Annual Updates (<code>annual</code>)</strong></td>
+            <td class="price">¥99/yr / $39/yr</td>
+            <td>Optional yearly maintenance · 可选年更</td>
+            <td>Ongoing updates, new role templates &amp; minor-version packs for 12 months</td>
+          </tr>
+          <tr>
+            <td><strong>Team / Advisory (<code>team</code>)</strong></td>
+            <td class="price">¥1,999 / $499</td>
+            <td>Small-team commercial · 团队授权/异步诊断</td>
+            <td>Internal commercial use for up to 10 seats or 1 async written architecture pack</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Subject to timely payment and compliance with these Terms, SoloForge Labs grants you a <strong>non-exclusive, non-transferable, revocable commercial license</strong> to install, execute, and customize OPC Agent OS for your internal business operations and commercial software projects.</p>
+          <p>You may adapt the task templates, agent prompts, and DAG schemas freely for your own products, including client products you build and ship—provided you do not resell the raw OPC Agent OS kit itself.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>在足额付款且遵守本条款的前提下，SoloForge Labs 授予您一项<strong>非独占、不可转让、可依法撤销的商业使用许可</strong>，允许您在自身业务及商业软件项目中安装、运行与定制 OPC Agent OS。</p>
+          <p>您可为自有项目或客户交付项目自由修改任务模板、岗位 Prompt 与 DAG 结构，但不得将 OPC Agent OS 原始工具包本身转售或二次分发。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>Digital Package Delivery · 数字安装包交付说明</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>All purchases are fulfilled electronically as digital software downloads. Upon payment confirmation by our Merchant of Record (Polar.sh, Creem, Paddle) or domestic payment rail (Mianbaoduo, WeChat Merchant), you receive:</p>
+          <ul>
+            <li>Access to the signed digital archive package (<code>opc-agent-os-v1.0.0.zip</code>) via the authorized download link or receipt page.</li>
+            <li>Your unique cryptographically signed <code>AOS1.</code> license key bound to your purchase email hash.</li>
+          </ul>
+          <p>Please retain your order confirmation email and store a secure backup of your downloaded bundle. If you lose your download link or need key re-delivery, email <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> with your order ID.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>本产品全部通过数字电子方式交付，无实体寄送。经海外记录商户（Polar.sh / Creem / Paddle）或国内收款渠道（面包多 / 微信官方特约商户）确认支付成功后，您将获得：</p>
+          <ul>
+            <li>通过授权下载链接或订单回执页获取数字安装包（<code>opc-agent-os-v1.0.0.zip</code>）。</li>
+            <li>与您的购买邮箱哈希绑定的专属加密签名 <code>AOS1.</code> 授权码。</li>
+          </ul>
+          <p>请妥善保存订单确认邮件并备份已下载的安装包。如需重新获取下载链接或补发授权码，请附订单号发送邮件至 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>License Restrictions &amp; AOS1. Protection · 授权限制与禁止行为</h2>
+      </div>
+      <div class="warning-box">
+        <strong>Strict Notice · 重要红线：</strong> Reselling, sublicensing, redistributing, publicly uploading, or sharing <code>AOS1.</code> license keys or the raw commercial bundle is strictly prohibited and triggers immediate license termination without refund. / 严禁转售、分许可、公开上传或与他人共享 <code>AOS1.</code> 授权码及原始商业安装包；一经核实，立即终止授权且不予退款。
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>You agree <strong>NOT</strong> to:</p>
+          <ul>
+            <li><strong>Share, leak, rent, lease, or resell</strong> your <code>AOS1.</code> license key on public repositories, forums, group buys, marketplaces, or torrent/cloud-drive mirrors.</li>
+            <li><strong>Repackage or redistribute</strong> the commercial <code>OPC Agent OS</code> kit, prompt templates, or CLI binaries as a competing template pack, boilerplate, course bundle, or SaaS starter kit.</li>
+            <li><strong>Bypass or forge</strong> the ECDSA P-256 license verification mechanism, or misrepresent affiliation with SoloForge Labs.</li>
+            <li>Use the Software in violation of applicable laws, payment network rules, or third-party AI provider terms.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>您承诺<strong>不得</strong>从事以下行为：</p>
+          <ul>
+            <li><strong>共享、泄露、出租或转售</strong>您的 <code>AOS1.</code> 授权码至公开代码仓库、论坛、拼团平台、二手市场或网盘镜像。</li>
+            <li><strong>重新打包或二次分发</strong>商业版 <code>OPC Agent OS</code> 套件、Prompt 模板或 CLI 文件，用于制作竞品模板包、付费课程赠品或同类 SaaS 脚手架。</li>
+            <li><strong>绕过或伪造</strong> ECDSA P-256 授权校验机制，或冒用 SoloForge Labs 名义进行推广。</li>
+            <li>违反适用法律法规、支付网络规则或第三方 AI 服务商条款使用本软件。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>Intellectual Property · 知识产权归属</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>SoloForge Labs retains all right, title, and interest in and to OPC Agent OS, including its brand assets, trademarks, CLI codebase, governance architecture, documentation, and template designs. Purchase grants a license, not a transfer of ownership.</p>
+          <p><strong>You own 100% of your outputs:</strong> all project task records, business plans, source code, documents, and artifacts created with OPC Agent OS belong solely to you.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloForge Labs 保留 OPC Agent OS 及其品牌资产、商标、CLI 源代码、治理架构、文档与模板设计的全部知识产权。购买仅代表获得授权许可，不构成软件所有权转让。</p>
+          <p><strong>您的业务产出 100% 归您所有：</strong>您使用 OPC Agent OS 创建的项目任务数据、商业方案、源代码、文档及最终交付物完全归您个人或企业所有。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Disclaimers &amp; Agent Runtime Responsibility · 免责声明与 AI 运行责任</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>The Software is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of uninterrupted operation, commercial profitability, or fitness for a particular regulatory purpose.</p>
+          <p>Multi-agent workflows and AI-generated outputs can produce inaccurate or destructive actions if granted unrestricted shell, deployment, or financial permissions. <strong>You are solely responsible</strong> for reviewing generated outputs, enforcing L3 human approvals before irreversible production actions, securing API credentials, and maintaining backups.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>本软件按<strong>“现状（AS IS）”</strong>与<strong>“可用状态（AS AVAILABLE）”</strong>提供，不保证零中断运行、商业盈利结果或适用于特定监管审批目的。</p>
+          <p>若赋予 AI Agent 无限制的终端、部署或资金权限，多 Agent 工作流及模型输出可能产生错误或不可逆操作。<strong>您须自行负责</strong>人工审阅生成结果、在高风险不可逆操作前执行人工授权确认、妥善保管 API 密钥并做好数据备份。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s7">
+      <div class="clause__head">
+        <h2><span class="clause__num">07</span>Limitation of Liability &amp; Termination · 责任限制与条款终止</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>To the maximum extent permitted by law, SoloForge Labs shall not be liable for any indirect, incidental, consequential, punitive, or lost-profit damages arising from your use of the Software or third-party AI runtimes. Total cumulative liability under these Terms shall not exceed the <strong>amount you actually paid</strong> to SoloForge Labs for the affected OPC Agent OS license during the preceding 12 months.</p>
+          <p>Your license terminates automatically upon material breach of Section 4 (such as piracy or key sharing) or upon completion of a processed refund.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>在法律允许的最大范围内，SoloForge Labs 不对因使用本软件或第三方 AI 运行环境产生的任何间接、附带、衍生、惩罚性损害或利润损失承担责任。本条款项下的累计赔偿责任总额不超过您在过去 12 个月内为涉事 OPC Agent OS 授权<strong>实际支付的金额</strong>。</p>
+          <p>若您实质性违反第 04 条（如盗版分发或共享授权码）或已完成订单退款，您的授权许可将自动终止。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s8">
+      <div class="clause__head">
+        <h2><span class="clause__num">08</span>Refunds, Governing Law &amp; Contact · 退款、适用法律与联系</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Eligible purchases are covered by our <a href="./refund.html">14-Day Fair Refund Policy</a>. Orders processed through Polar.sh, Creem, or Paddle are also subject to the applicable Merchant of Record buyer terms.</p>
+          <p>These Terms are governed by applicable international commercial principles without prejudice to mandatory consumer protection laws in your jurisdiction. Questions? Email <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>符合条件的订单适用我们的 <a href="./refund.html">14 天公平退款政策</a>。通过 Polar.sh、Creem 或 Paddle 结账的订单同时受相应记录商户买方条款约束。</p>
+          <p>本条款受适用商业法律原则管辖，且不减损您所在司法辖区强制性消费者权益保护法的规定。如有疑问，请联系 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · OPC Agent OS v1.0 · Effective 2026-12-25</div>
+      <div class="footer__links">
+        <a href="./index.html">← OPC Agent OS</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

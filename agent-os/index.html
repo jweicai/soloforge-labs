@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPC Agent OS v1.0 — 一人公司多 Agent 治理操作系统 | SoloForge Labs</title>
+  <meta name="description" content="SoloForge Labs 出品：OPC Agent OS v1.0 零依赖本地优先多 Agent 治理操作系统。含 6 大专职 AI 员工编制、v2 七态 DAG 状态机、并发边界冲突锁、opc.py 核心 CLI 与 2026 八通道财务测算引擎。" />
+  <meta name="keywords" content="OPC Agent OS, SoloForge Labs, 一人公司, Multi-Agent 治理, Claude Code, Codex, Cursor, Antigravity, DAG 任务调度, 本地优先 CLI" />
+  <meta name="author" content="SoloForge Labs" />
+  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Brand & PWA -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="canonical" href="https://agentos.soloforgelabs.com/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SoloForge Labs" />
+  <meta property="og:title" content="OPC Agent OS v1.0 — 一人公司多 Agent 治理操作系统" />
+  <meta property="og:description" content="6 大 AI 员工编制、v2 七态 DAG 校验器、并发边界冲突检测锁与零依赖 Python CLI。让单兵创始人每天 <=90 分钟掌控全公司 AI 研发、增长、运营与合规。" />
+  <meta property="og:url" content="https://agentos.soloforgelabs.com/" />
+  <meta property="og:image" content="https://agentos.soloforgelabs.com/og-card.svg" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OPC Agent OS v1.0 — Multi-Agent Governance OS for Solo Founders" />
+  <meta name="twitter:description" content="6 AI Roles, 7-State DAG validator, parallel boundary conflict lock, and zero-dependency Python CLI by SoloForge Labs." />
+  <meta name="twitter:image" content="https://agentos.soloforgelabs.com/og-card.svg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OPC Agent OS",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows (Python 3.9+ / Static Web Portal)",
+    "softwareVersion": "1.0.0",
+    "description": "Zero-dependency local-first multi-agent company governance operating system with 6 parameterized AI roles, v2 7-state DAG validator, parallel boundary conflict lock, and 2026 8-channel unit economics CLI.",
+    "url": "https://agentos.soloforgelabs.com/",
+    "image": "https://agentos.soloforgelabs.com/og-card.svg",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SoloForge Labs",
+      "email": "support@soloforgelabs.com",
+      "url": "https://agentos.soloforgelabs.com/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Solo Core (CN)",
+        "price": "299",
+        "priceCurrency": "CNY"
+      },
+      {
+        "@type": "Offer",
+        "name": "Solo Core (Global)",
+        "price": "99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Annual Pass (CN)",
+        "price": "99",
+        "priceCurrency": "CNY"
+      },
+      {
+        "@type": "Offer",
+        "name": "Annual Pass (Global)",
+        "price": "39",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Micro-Team / Advisory (CN)",
+        "price": "1999",
+        "priceCurrency": "CNY"
+      },
+      {
+        "@type": "Offer",
+        "name": "Micro-Team / Advisory (Global)",
+        "price": "499",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('opc_agentos_theme_v1');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090d16');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_main">跳转到主内容</a>
+
+  <!-- Inline Vector Icon Sprite (zero emoji, uniform stroke 1.85) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <symbol id="ic-layers" viewBox="0 0 24 24">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+      <polyline points="2 17 12 22 22 17"/>
+      <polyline points="2 12 12 17 22 12"/>
+    </symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24">
+      <polyline points="4 17 10 11 4 5"/>
+      <line x1="12" y1="19" x2="20" y2="19"/>
+    </symbol>
+    <symbol id="ic-credit" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2"/>
+      <line x1="2" y1="10" x2="22" y2="10"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="18" height="11" rx="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="ic-unlock" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="18" height="11" rx="2"/>
+      <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+    </symbol>
+    <symbol id="ic-key" viewBox="0 0 24 24">
+      <circle cx="7.5" cy="15.5" r="5.5"/>
+      <path d="m21 2-9.6 9.6"/>
+      <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="13" height="13" rx="2"/>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24">
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <polyline points="12 5 19 12 12 19"/>
+    </symbol>
+    <symbol id="ic-ext" viewBox="0 0 24 24">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+    <symbol id="ic-chevron-down" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="ic-cpu" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="2"/>
+      <rect x="9" y="9" width="6" height="6"/>
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+    </symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24">
+      <path d="M16.5 9.4 7.55 4.24"/>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+    <symbol id="ic-git" viewBox="0 0 24 24">
+      <line x1="6" y1="3" x2="6" y2="15"/>
+      <circle cx="18" cy="6" r="3"/>
+      <circle cx="6" cy="18" r="3"/>
+      <path d="M18 9a9 9 0 0 1-9 9"/>
+    </symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </symbol>
+  </svg>
+
+  <!-- Sticky Global Topbar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar__inner">
+        <a class="brand" href="#architect" aria-label="OPC Agent OS Home">
+          <img class="brand__logo" src="./favicon.svg" alt="OPC Agent OS Logo" width="32" height="32" />
+          <span class="brand__text">
+            <span class="brand__name-row">
+              <span class="brand__name">OPC Agent OS</span>
+              <span class="brand__ver">v1.0.0</span>
+            </span>
+            <span class="brand__sub">by SoloForge Labs</span>
+          </span>
+        </a>
+
+        <nav class="nav-pills nav-pills--desktop" aria-label="Primary navigation">
+          <button type="button" class="nav-pill is-active" data-route="architect" aria-current="page">
+            <svg class="icon icon-sm"><use href="#ic-layers"/></svg>
+            <span data-i18n="nav_architect">组织配置</span>
+          </button>
+          <button type="button" class="nav-pill" data-route="agents">
+            <svg class="icon icon-sm"><use href="#ic-users"/></svg>
+            <span data-i18n="nav_agents">AI 员工与沙盘</span>
+          </button>
+          <button type="button" class="nav-pill" data-route="cli">
+            <svg class="icon icon-sm"><use href="#ic-terminal"/></svg>
+            <span data-i18n="nav_cli">CLI 与交付包</span>
+          </button>
+          <button type="button" class="nav-pill" data-route="pricing">
+            <svg class="icon icon-sm"><use href="#ic-credit"/></svg>
+            <span data-i18n="nav_pricing">商业授权</span>
+          </button>
+        </nav>
+
+        <div class="topbar__actions">
+          <button type="button" class="ctrl-btn ctrl-btn--license" id="btn-open-license" aria-haspopup="dialog">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="license-btn-label" data-i18n="btn_license_activate">激活授权</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-lang-toggle" aria-label="Switch language and currency">
+            <svg class="icon icon-sm"><use href="#ic-globe"/></svg>
+            <span id="lang-btn-label">中文 (¥)</span>
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn--icon" id="btn-theme-toggle" aria-label="Toggle color theme">
+            <svg class="icon" id="theme-icon"><use href="#ic-sun"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Scrollable Nav -->
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button type="button" class="nav-pill is-active" data-route="architect">
+          <svg class="icon icon-sm"><use href="#ic-layers"/></svg>
+          <span data-i18n="nav_architect_short">配置</span>
+        </button>
+        <button type="button" class="nav-pill" data-route="agents">
+          <svg class="icon icon-sm"><use href="#ic-users"/></svg>
+          <span data-i18n="nav_agents_short">员工</span>
+        </button>
+        <button type="button" class="nav-pill" data-route="cli">
+          <svg class="icon icon-sm"><use href="#ic-terminal"/></svg>
+          <span data-i18n="nav_cli_short">CLI</span>
+        </button>
+        <button type="button" class="nav-pill" data-route="pricing">
+          <svg class="icon icon-sm"><use href="#ic-credit"/></svg>
+          <span data-i18n="nav_pricing_short">定价</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-wrap">
+    <!-- 2026 Industry Compliance Warning Strip -->
+    <div class="notice-strip" role="note" aria-label="2026 payment compliance notice">
+      <div class="notice-strip__main">
+        <span class="notice-strip__icon" aria-hidden="true">
+          <svg class="icon"><use href="#ic-alert"/></svg>
+        </span>
+        <span data-i18n-html="notice_ls_html"><strong>2026 行业避坑警示：</strong>Lemon Squeezy 已于 <code>2026-11-16</code> 停止新卖家注册，并将于 <code>2027-03-31</code> 彻底停服清退；出海建议使用 <strong>Polar.sh / Creem / Paddle</strong>。</span>
+      </div>
+      <a class="notice-strip__link" id="link-launchkit-top" href="../../launchkit-mvp/index.html">
+        <span data-i18n="notice_launchkit_cta">SoloPay 8 通道免费测算</span>
+        <svg class="icon icon-sm"><use href="#ic-ext"/></svg>
+      </a>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 1: #architect — Interactive Org & 90-Min Cockpit Configurator
+         ==================================================================== -->
+    <section class="view-panel is-active" id="view-architect" aria-labelledby="hero-heading">
+      <div class="hero">
+        <div class="hero__grid">
+          <div>
+            <div class="hero__eyebrow">
+              <svg class="icon icon-sm"><use href="#ic-cpu"/></svg>
+              <span data-i18n="hero_eyebrow">SoloForge Labs · 本地优先多 Agent 治理 OS</span>
+            </div>
+            <h1 id="hero-heading" data-i18n-html="hero_title_html">让一人公司拥有<span class="hero__accent">可审计的确定性 AI 组织</span></h1>
+            <p class="hero__lead" data-i18n="hero_lead">
+              告别多窗口散聊失控与并发改坏代码。用 6 大物理隔离 AI 员工、v2 七态 DAG 状态机、并发边界冲突锁与纯 Python 零依赖 CLI，将董事长每日拍板压缩进 90 分钟以内。
+            </p>
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href="#architect-studio" id="btn-hero-configure">
+                <svg class="icon"><use href="#ic-layers"/></svg>
+                <span data-i18n="hero_cta_config">免费配置组织拓扑</span>
+              </a>
+              <button type="button" class="btn btn--secondary" id="btn-hero-buy">
+                <svg class="icon"><use href="#ic-key"/></svg>
+                <span data-i18n="hero_cta_license">获取商业授权</span>
+              </button>
+              <button type="button" class="btn btn--ghost" data-route-jump="cli">
+                <svg class="icon"><use href="#ic-terminal"/></svg>
+                <span data-i18n="hero_cta_cli">检视 CLI 与校验哈希</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__spec-grid" aria-label="Release specifications">
+            <div class="spec-tile">
+              <div class="spec-tile__val spec-tile__val--amber tabular">v1.0.0</div>
+              <div class="spec-tile__label" data-i18n="spec_ver_label">商业发行版 (15 文件 · 57.5 KB)</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-tile__val spec-tile__val--emerald tabular">6 AI Roles</div>
+              <div class="spec-tile__label" data-i18n="spec_roles_label">参数化岗位卡与目录白名单</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-tile__val spec-tile__val--sky tabular">7-State DAG</div>
+              <div class="spec-tile__label" data-i18n="spec_dag_label">含 L3 门禁与并发冲突硬锁</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-tile__val tabular">0 Deps</div>
+              <div class="spec-tile__label" data-i18n="spec_deps_label">纯 Python 3.9+ 标准库运行</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="architect-studio" class="studio-grid">
+        <!-- Left Config Panel -->
+        <aside class="card card--elevated studio-controls" aria-label="Organization configuration">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">
+                <svg class="icon"><use href="#ic-cpu"/></svg>
+                <span data-i18n="cfg_panel_title">实时组织参数面板</span>
+              </h2>
+              <p class="card__sub" data-i18n="cfg_panel_sub">修改后右侧拓扑、时间切片与 CLI 命令实时联动</p>
+            </div>
+            <span class="badge badge--emerald" id="cfg-sync-badge" data-i18n="badge_synced">实时联动</span>
+          </div>
+
+          <div class="form-stack">
+            <div class="field">
+              <label class="field__label" for="cfg-company">
+                <span data-i18n="cfg_company_label">公司 / 工作室名称</span>
+              </label>
+              <input id="cfg-company" class="input" type="text" maxlength="48" value="Acme Indie Studio" autocomplete="organization" />
+            </div>
+
+            <div class="field__row">
+              <div class="field">
+                <label class="field__label" for="cfg-prefix">
+                  <span data-i18n="cfg_prefix_label">任务前缀</span>
+                  <span class="mono field__hint" id="cfg-prefix-state">OK</span>
+                </label>
+                <input id="cfg-prefix" class="input mono" type="text" maxlength="8" value="ACME" spellcheck="false" autocomplete="off" />
+                <span class="field__error hidden" id="cfg-prefix-error" data-i18n="cfg_prefix_err">须符合 ^[A-Z][A-Z0-9]{1,7}$</span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cfg-budget">
+                  <span data-i18n="cfg_budget_label">月固定成本上限 (¥)</span>
+                </label>
+                <input id="cfg-budget" class="input mono tabular" type="number" min="0" max="50000" step="10" value="120" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="cfg-preset">
+                <span data-i18n="cfg_preset_label">行业赛道预设</span>
+              </label>
+              <select id="cfg-preset" class="select">
+                <option value="micro-saas">micro-saas — AI 微产品 / Micro-SaaS</option>
+                <option value="creator-product">creator-product — 数字知识产品 / Creator</option>
+                <option value="async-advisory">async-advisory — 纯异步专家服务 / Advisory</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="field__label" data-i18n="cfg_market_label">目标市场范围</span>
+              <div class="seg-group" role="group" aria-label="Target market scope">
+                <button type="button" class="seg-btn is-active" data-market="dual" data-i18n="market_dual">双轨并行</button>
+                <button type="button" class="seg-btn" data-market="global" data-i18n="market_global">出海 USD</button>
+                <button type="button" class="seg-btn" data-market="cn" data-i18n="market_cn">国内 CNY</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label" data-i18n="cfg_tools_label">主力 AI 工具栈（多选）</span>
+              <div class="chip-grid" id="cfg-tools-group">
+                <label class="chip-check is-checked">
+                  <input type="checkbox" value="Claude Code" checked />
+                  <span class="chip-check__box" aria-hidden="true"><svg class="icon icon-sm"><use href="#ic-check"/></svg></span>
+                  <span>Claude Code</span>
+                </label>
+                <label class="chip-check is-checked">
+                  <input type="checkbox" value="Codex" checked />
+                  <span class="chip-check__box" aria-hidden="true"><svg class="icon icon-sm"><use href="#ic-check"/></svg></span>
+                  <span>Codex</span>
+                </label>
+                <label class="chip-check is-checked">
+                  <input type="checkbox" value="Cursor" checked />
+                  <span class="chip-check__box" aria-hidden="true"><svg class="icon icon-sm"><use href="#ic-check"/></svg></span>
+                  <span>Cursor</span>
+                </label>
+                <label class="chip-check is-checked">
+                  <input type="checkbox" value="Antigravity" checked />
+                  <span class="chip-check__box" aria-hidden="true"><svg class="icon icon-sm"><use href="#ic-check"/></svg></span>
+                  <span>Antigravity</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label">
+                <span data-i18n="cfg_mins_label">董事长每日投入上限</span>
+                <span class="badge badge--amber tabular" id="cfg-mins-display">90 min</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Daily human budget">
+                <button type="button" class="seg-btn" data-mins="60">60 min</button>
+                <button type="button" class="seg-btn is-active" data-mins="90">90 min</button>
+                <button type="button" class="seg-btn" data-mins="120">120 min</button>
+              </div>
+              <div class="range-wrap">
+                <input id="cfg-mins-range" class="range-input" type="range" min="60" max="120" step="30" value="90" aria-label="Daily human minutes slider" />
+              </div>
+            </div>
+
+            <div class="field__row">
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-jump-agents">
+                <svg class="icon icon-sm"><use href="#ic-users"/></svg>
+                <span data-i18n="cfg_btn_agents">检视 6 角色</span>
+              </button>
+              <button type="button" class="btn btn--primary btn--sm" id="btn-jump-cli">
+                <svg class="icon icon-sm"><use href="#ic-download"/></svg>
+                <span data-i18n="cfg_btn_export">生成定制包</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Dynamic Outputs -->
+        <div class="studio-outputs">
+          <!-- 1. Native SVG Org Governance Topology -->
+          <div class="card card--elevated">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">
+                  <svg class="icon"><use href="#ic-git"/></svg>
+                  <span data-i18n="topo_title">三层权责与 6 员工物理隔离拓扑图</span>
+                </h2>
+                <p class="card__sub" data-i18n="topo_sub">实时渲染：董事长决策层 -> AI CEO 控制中枢 -> 6 大隔离员工节点 -> L3 硬件审批门禁</p>
+              </div>
+              <span class="badge badge--amber mono" id="topo-prefix-badge">PREFIX: ACME</span>
+            </div>
+            <div class="svg-stage" id="org-svg-container" aria-live="polite">
+              <!-- Dynamically rendered crisp native SVG -->
+            </div>
+          </div>
+
+          <!-- 2. Daily Time-Slice Progress Bar -->
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">
+                  <svg class="icon"><use href="#ic-clock"/></svg>
+                  <span data-i18n="slice_title">董事长每日审批时间切片</span>
+                </h2>
+                <p class="card__sub" data-i18n="slice_sub">基于选定每日时间上限动态缩放的四象限投入预算</p>
+              </div>
+              <span class="badge badge--sky tabular" id="slice-total-badge">90 min / day</span>
+            </div>
+            <div class="slice-bar" id="slice-bar" role="img" aria-label="Daily time allocation chart">
+              <div class="slice-seg slice-seg--gate" id="seg-gate" style="width:22%"></div>
+              <div class="slice-seg slice-seg--audit" id="seg-audit" style="width:28%"></div>
+              <div class="slice-seg slice-seg--publish" id="seg-publish" style="width:33%"></div>
+              <div class="slice-seg slice-seg--retro" id="seg-retro" style="width:17%"></div>
+            </div>
+            <div class="slice-legend" id="slice-legend">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- 3. Before vs After Comparison -->
+          <div class="card">
+            <div class="card__head">
+              <h2 class="card__title">
+                <svg class="icon"><use href="#ic-shield"/></svg>
+                <span data-i18n="cmp_title">治理前后效能与风险对比</span>
+              </h2>
+              <span class="badge" data-i18n="cmp_badge">L1 / L2 / L3 硬分级</span>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--chaos">
+                <div class="compare-box__title" style="color: var(--danger-text);">
+                  <svg class="icon icon-sm"><use href="#ic-x"/></svg>
+                  <span data-i18n="cmp_chaos_title">无治理散聊模式</span>
+                </div>
+                <ul class="compare-list">
+                  <li><svg class="icon icon-sm" style="color:var(--danger-text)"><use href="#ic-x"/></svg><span data-i18n="cmp_chaos_1">多会话并发改写同一目录，频繁覆盖回滚与口径漂移</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--danger-text)"><use href="#ic-x"/></svg><span data-i18n="cmp_chaos_2">AI 口头声称“已测试完成”，缺少真实命令日志与证据路径</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--danger-text)"><use href="#ic-x"/></svg><span data-i18n="cmp_chaos_3">总控文档与聊天记录无限膨胀，上下文 token 急速浪费</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--danger-text)"><use href="#ic-x"/></svg><span data-i18n="cmp_chaos_4">缺少 L3 签字门禁，误部署/误发帖/误推过期支付渠道风险高</span></li>
+                </ul>
+              </div>
+              <div class="compare-box compare-box--os">
+                <div class="compare-box__title" style="color: var(--emerald-text);">
+                  <svg class="icon icon-sm"><use href="#ic-check"/></svg>
+                  <span data-i18n="cmp_os_title">OPC Agent OS 文件状态机</span>
+                </div>
+                <ul class="compare-list">
+                  <li><svg class="icon icon-sm" style="color:var(--emerald-text)"><use href="#ic-check"/></svg><span data-i18n="cmp_os_1">validate --strict 物理拦截重叠 change_boundary，并行零踩踏</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--emerald-text)"><use href="#ic-check"/></svg><span data-i18n="cmp_os_2">反口头完成硬锁：缺 evidence / verified_at / review_note 直接阻断</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--emerald-text)"><use href="#ic-check"/></svg><span data-i18n="cmp_os_3">总控 <=200 行、progress <=25 KB，archive 按月幂等滚存</span></li>
+                  <li><svg class="icon icon-sm" style="color:var(--emerald-text)"><use href="#ic-check"/></svg><span data-i18n="cmp_os_4">task new --risk L3 自动生成含回退预案与人工签字栏 change-plan.md</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: #agents — 6 AI Roles & v2 7-State DAG Governance Sandbox
+         ==================================================================== -->
+    <section class="view-panel" id="view-agents" aria-labelledby="agents-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-head__eyebrow">
+            <svg class="icon icon-sm"><use href="#ic-users"/></svg>
+            <span data-i18n="agents_eyebrow">Parameterized Workforce · 6 Isolated Roles</span>
+          </div>
+          <h2 id="agents-heading" data-i18n="agents_title">6 大专职 AI 员工编制与七态治理沙盘</h2>
+          <p data-i18n="agents_desc">检视每个岗位的风险上限、目录读写白名单、标准 JSON 回执契约与不可妥协红线。免费版完整开放 01 AI CEO 制度摘要。</p>
+        </div>
+      </div>
+
+      <!-- Pro Export Banner -->
+      <div class="export-strip" id="agents-export-strip">
+        <div>
+          <div style="font-weight:750;font-size:14px;" id="agents-export-title" data-i18n="agents_export_locked_title">解锁 Pro 一键导出全套参数化 agents/01..06 Markdown 提示词包</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);" id="agents-export-sub" data-i18n="agents_export_locked_sub">自动注入你当前配置的公司名、前缀、市场范围、每日时间上限与预算红线。</div>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-export-agents-pack">
+          <svg class="icon icon-sm"><use href="#ic-lock"/></svg>
+          <span id="btn-export-agents-label" data-i18n="btn_unlock_agents">激活授权解锁导出</span>
+        </button>
+      </div>
+
+      <!-- Role Selector Tabs -->
+      <div class="role-tabs" id="role-tabs" role="tablist" aria-label="6 AI Roles">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Role Dossier Card -->
+      <div class="dossier-grid" id="role-dossier">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- 7-State DAG & Boundary Conflict Lock Sandbox -->
+      <div class="sandbox-grid">
+        <div class="card card--elevated">
+          <div class="card__head">
+            <div>
+              <h3 class="card__title">
+                <svg class="icon"><use href="#ic-git"/></svg>
+                <span data-i18n="dag_title">v2 七态流转状态机</span>
+              </h3>
+              <p class="card__sub" data-i18n="dag_sub">点击任意状态查看准入条件、硬锁校验与角色权限</p>
+            </div>
+            <span class="badge badge--emerald">7 States</span>
+          </div>
+          <div class="state-flow" id="state-flow" role="group" aria-label="7-state task lifecycle">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="state-detail" id="state-detail">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="card card--elevated">
+          <div class="card__head">
+            <div>
+              <h3 class="card__title">
+                <svg class="icon"><use href="#ic-shield"/></svg>
+                <span data-i18n="conflict_title">并发边界冲突锁模拟器</span>
+              </h3>
+              <p class="card__sub" data-i18n="conflict_sub">复刻 opc.py 前缀感知规范化检测算法，拦截并行目录踩踏</p>
+            </div>
+            <span class="badge badge--amber mono">validate --strict</span>
+          </div>
+
+          <div class="conflict-presets" aria-label="Conflict test presets">
+            <button type="button" class="preset-pill" data-pair="site/|site/app.js">site/ vs site/app.js</button>
+            <button type="button" class="preset-pill" data-pair="site/|docs/">site/ vs docs/</button>
+            <button type="button" class="preset-pill" data-pair="site/|site-docs/">site/ vs site-docs/</button>
+            <button type="button" class="preset-pill" data-pair="marketing/cn/|marketing/global/">cn/ vs global/</button>
+          </div>
+
+          <div class="field__row">
+            <div class="field">
+              <label class="field__label" for="conflict-a" data-i18n="conflict_task_a">并行任务 A 边界</label>
+              <select id="conflict-a" class="select mono">
+                <option value="site/">site/</option>
+                <option value="site/app.js">site/app.js</option>
+                <option value="site-docs/">site-docs/</option>
+                <option value="docs/">docs/</option>
+                <option value="marketing/cn/">marketing/cn/</option>
+                <option value="marketing/global/">marketing/global/</option>
+                <option value="finance/unit_economics.py">finance/unit_economics.py</option>
+                <option value="worker/">worker/</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="conflict-b" data-i18n="conflict_task_b">并行任务 B 边界</label>
+              <select id="conflict-b" class="select mono">
+                <option value="site/app.js" selected>site/app.js</option>
+                <option value="site/">site/</option>
+                <option value="site-docs/">site-docs/</option>
+                <option value="docs/">docs/</option>
+                <option value="marketing/cn/">marketing/cn/</option>
+                <option value="marketing/global/">marketing/global/</option>
+                <option value="finance/unit_economics.py">finance/unit_economics.py</option>
+                <option value="worker/">worker/</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="conflict-result" id="conflict-result" aria-live="polite">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: #cli — opc.py Command Workbench & Pro Custom Pack Generator
+         ==================================================================== -->
+    <section class="view-panel" id="view-cli" aria-labelledby="cli-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-head__eyebrow">
+            <svg class="icon icon-sm"><use href="#ic-terminal"/></svg>
+            <span data-i18n="cli_eyebrow">Zero-Dependency Python 3.9+ Engine</span>
+          </div>
+          <h2 id="cli-heading" data-i18n="cli_title">opc.py 命令工作台与定制初始化包生成器</h2>
+          <p data-i18n="cli_desc">全部命令参数已实时同步你在「组织配置」中的公司名、任务前缀、行业预设与每日时间上限，复制即可在本地执行。</p>
+        </div>
+      </div>
+
+      <div class="cli-grid">
+        <!-- Interactive Terminal -->
+        <div>
+          <div class="cli-tabs" id="cli-tabs" role="tablist" aria-label="opc.py subcommands">
+            <button type="button" class="cli-tab is-active" data-cmd="init">init</button>
+            <button type="button" class="cli-tab" data-cmd="task">task new</button>
+            <button type="button" class="cli-tab" data-cmd="validate">validate --strict</button>
+            <button type="button" class="cli-tab" data-cmd="brief">brief</button>
+            <button type="button" class="cli-tab" data-cmd="finance">finance</button>
+            <button type="button" class="cli-tab" data-cmd="archive">archive</button>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="terminal-dot terminal-dot--r"></span>
+                <span class="terminal-dot terminal-dot--y"></span>
+                <span class="terminal-dot terminal-dot--g"></span>
+              </div>
+              <span class="terminal-title" id="terminal-title">opc.py init — macOS / Linux / Windows</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-cli" style="min-height:30px;padding:0 10px;color:#e2e8f0;border-color:rgba(148,163,184,0.28);">
+                <svg class="icon icon-sm"><use href="#ic-copy"/></svg>
+                <span data-i18n="btn_copy_cmd">复制命令</span>
+              </button>
+            </div>
+            <div class="terminal-body" id="terminal-body" aria-live="polite">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Release Bundle Integrity Card -->
+        <aside class="card card--elevated" aria-label="Release package checksum">
+          <div class="card__head">
+            <div>
+              <h3 class="card__title">
+                <svg class="icon"><use href="#ic-package"/></svg>
+                <span data-i18n="pkg_title">官方发行包完整性校验</span>
+              </h3>
+              <p class="card__sub" data-i18n="pkg_sub">确定性构建 · 固定目录与时间戳 · 零私钥泄露</p>
+            </div>
+            <span class="badge badge--emerald">SHA-256</span>
+          </div>
+
+          <div class="field__row" style="margin-bottom:12px;">
+            <div class="spec-tile" style="padding:11px;">
+              <div class="spec-tile__val mono tabular" style="font-size:15px;">58,876 B</div>
+              <div class="spec-tile__label" data-i18n="pkg_size_label">压缩包体积 (57.5 KB)</div>
+            </div>
+            <div class="spec-tile" style="padding:11px;">
+              <div class="spec-tile__val mono tabular" style="font-size:15px;">15 files</div>
+              <div class="spec-tile__label" data-i18n="pkg_files_label">核心文件总数</div>
+            </div>
+          </div>
+
+          <div class="field__label">
+            <span data-i18n="pkg_filename_label">发行包文件名</span>
+          </div>
+          <div class="hash-box" style="color:#fbbf24;">opc-agent-os-v1.0.0.zip</div>
+
+          <div class="field__label">
+            <span>SHA-256</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-sha" style="min-height:28px;padding:0 8px;">
+              <svg class="icon icon-sm"><use href="#ic-copy"/></svg>
+              <span data-i18n="btn_copy">复制</span>
+            </button>
+          </div>
+          <div class="hash-box" id="release-sha256">dba8ff832026fde419f1be7bb486e4eaaa091dec2f01cab5ffd45d9da188f0d0</div>
+
+          <div class="field__label">
+            <span data-i18n="pkg_verify_cmd_label">本地校验命令</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-verify-cmd" style="min-height:28px;padding:0 8px;">
+              <svg class="icon icon-sm"><use href="#ic-copy"/></svg>
+              <span data-i18n="btn_copy">复制</span>
+            </button>
+          </div>
+          <div class="hash-box" style="color:#7dd3fc;">shasum -a 256 -c SHA256SUMS.txt</div>
+
+          <details class="manifest-details">
+            <summary>
+              <span data-i18n="pkg_contents_label">查看发行包内 15 个文件清单</span>
+              <svg class="icon icon-sm"><use href="#ic-chevron-down"/></svg>
+            </summary>
+            <ul class="manifest-list" id="manifest-list">
+              <!-- Populated by app.js -->
+            </ul>
+          </details>
+        </aside>
+      </div>
+
+      <!-- Pro Custom Delivery Workbench -->
+      <div class="card card--elevated pro-pack-card" id="pro-pack-card">
+        <div class="card__head">
+          <div>
+            <h3 class="card__title">
+              <svg class="icon"><use href="#ic-key"/></svg>
+              <span data-i18n="pack_title">Pro 专属定制初始化包生成器</span>
+            </h3>
+            <p class="card__sub" data-i18n="pack_sub">依据当前「组织配置」一键生成公司专属配置文件、多工具规则与 bootstrap.sh 启动脚本</p>
+          </div>
+          <span class="badge badge--amber" id="pack-status-badge" data-i18n="badge_pro_locked">需 AOS1. 授权解锁</span>
+        </div>
+
+        <!-- Locked State -->
+        <div class="pro-pack-lock" id="pro-pack-locked">
+          <svg class="icon icon-lg" style="color:var(--accent-text);"><use href="#ic-lock"/></svg>
+          <div style="font-size:15.5px;font-weight:750;" data-i18n="pack_locked_head">激活 AOS1. 商业授权即可离线生成并下载全套定制资产</div>
+          <div class="pro-deliverables">
+            <span class="badge mono">company.json</span>
+            <span class="badge mono">AGENTS.md</span>
+            <span class="badge mono">CLAUDE.md</span>
+            <span class="badge mono">opc-governance.mdc</span>
+            <span class="badge mono">bootstrap.sh</span>
+            <span class="badge mono">bundle-all.json</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);max-width:58ch;" data-i18n="pack_locked_desc">
+            采用浏览器本地 Web Crypto ECDSA P-256 公钥验签，无需上传你的公司名称或项目配置至任何远端服务器。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn btn--primary" id="btn-pack-unlock">
+              <svg class="icon"><use href="#ic-key"/></svg>
+              <span data-i18n="btn_activate_or_buy">输入授权码 / 购买授权</span>
+            </button>
+            <button type="button" class="btn btn--secondary" data-route-jump="pricing">
+              <span data-i18n="btn_view_pricing">查看定价方案</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unlocked State -->
+        <div id="pro-pack-unlocked" class="hidden">
+          <div class="pack-tabs" id="pack-tabs" role="tablist" aria-label="Generated configuration files">
+            <button type="button" class="cli-tab is-active" data-file="company.json">company.json</button>
+            <button type="button" class="cli-tab" data-file="AGENTS.md">AGENTS.md</button>
+            <button type="button" class="cli-tab" data-file="CLAUDE.md">CLAUDE.md</button>
+            <button type="button" class="cli-tab" data-file="opc-governance.mdc">opc-governance.mdc</button>
+            <button type="button" class="cli-tab" data-file="bootstrap.sh">bootstrap.sh</button>
+          </div>
+          <div class="pack-actions">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-dl-current-file">
+              <svg class="icon icon-sm"><use href="#ic-download"/></svg>
+              <span id="dl-current-label">下载 company.json</span>
+            </button>
+            <button type="button" class="btn btn--emerald btn--sm" id="btn-dl-bundle-json">
+              <svg class="icon icon-sm"><use href="#ic-package"/></svg>
+              <span data-i18n="btn_dl_bundle">一键下载完整 Bundle (.json)</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-copy-current-file">
+              <svg class="icon icon-sm"><use href="#ic-copy"/></svg>
+              <span data-i18n="btn_copy_content">复制当前内容</span>
+            </button>
+          </div>
+          <pre class="code-block" id="pack-preview" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: #pricing — Commercial Licensing & FAQ
+         ==================================================================== -->
+    <section class="view-panel" id="view-pricing" aria-labelledby="pricing-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-head__eyebrow">
+            <svg class="icon icon-sm"><use href="#ic-credit"/></svg>
+            <span data-i18n="pricing_eyebrow">Commercial Licensing · Offline Forever</span>
+          </div>
+          <h2 id="pricing-heading" data-i18n="pricing_title">清晰透明的商业授权方案</h2>
+          <p data-i18n="pricing_desc">一次性买断或按年持续更新，零按席位抽成、零云端订阅锁死。支持国内人民币与出海美元双轨合规收款。</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1: Solo Core -->
+        <article class="price-card price-card--featured">
+          <div class="price-card__badge-row">
+            <span class="badge badge--amber" data-i18n="tier_core_tag">推荐 · 主力买断</span>
+            <span class="badge mono">tier: pro</span>
+          </div>
+          <div>
+            <h3 class="price-card__name" data-i18n="tier_core_name">Solo Core 买断版</h3>
+            <p class="price-card__desc" data-i18n="tier_core_desc">适合独立开发者与一人公司创始人开箱即用、永久离线运行。</p>
+          </div>
+          <div class="price-card__amount-row">
+            <span class="price-card__amount tabular" id="price-core-amount">¥299</span>
+            <span class="price-card__cadence" id="price-core-cadence" data-i18n="cadence_onetime">一次性买断</span>
+          </div>
+          <ul class="feature-list">
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_core_f1">完整 opc-agent-os-v1.0.0.zip（15 文件，纯标准库零依赖）</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_core_f2">6 大参数化 AI 员工岗位卡（01 CEO ~ 06 CFO）全套导出</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_core_f3">AOS1. 离线授权码，解锁定制配置与 bootstrap.sh 生成器</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_core_f4">多工具原生规则（AGENTS.md / CLAUDE.md / Cursor .mdc）</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_core_f5">永久使用 v1.x 全系列补丁更新与 14 天公平退款保障</span></li>
+          </ul>
+          <button type="button" class="btn btn--primary btn--block" data-buy-tier="core">
+            <svg class="icon"><use href="#ic-key"/></svg>
+            <span data-i18n="btn_buy_core">购买 Solo Core 买断版</span>
+          </button>
+        </article>
+
+        <!-- Tier 2: Annual Pass -->
+        <article class="price-card">
+          <div class="price-card__badge-row">
+            <span class="badge badge--sky" data-i18n="tier_annual_tag">持续演进</span>
+            <span class="badge mono">tier: annual</span>
+          </div>
+          <div>
+            <h3 class="price-card__name" data-i18n="tier_annual_name">Annual Pass 年度更新包</h3>
+            <p class="price-card__desc" data-i18n="tier_annual_desc">覆盖未来 12 个月的支付通道费率同步、新行业预设与治理升级。</p>
+          </div>
+          <div class="price-card__amount-row">
+            <span class="price-card__amount tabular" id="price-annual-amount">¥99</span>
+            <span class="price-card__cadence" id="price-annual-cadence" data-i18n="cadence_yearly">/ 年（可随时取消）</span>
+          </div>
+          <ul class="feature-list">
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_annual_f1">含 Solo Core 全部本地 CLI 与门户 Pro 定制导出能力</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_annual_f2">2026–2027 国内外收款通道费率与法规变动季更</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_annual_f3">新增行业 presets 模板与新 AI Coding 工具规则适配</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_annual_f4">优先邮件技术支持通道（异步 24–48h 响应）</span></li>
+          </ul>
+          <button type="button" class="btn btn--secondary btn--block" data-buy-tier="annual">
+            <span data-i18n="btn_buy_annual">选择 Annual Pass 更新包</span>
+          </button>
+        </article>
+
+        <!-- Tier 3: Micro-Team / Advisory -->
+        <article class="price-card">
+          <div class="price-card__badge-row">
+            <span class="badge badge--emerald" data-i18n="tier_team_tag">L3 限流 &lt;=2 单/月</span>
+            <span class="badge mono">tier: team</span>
+          </div>
+          <div>
+            <h3 class="price-card__name" data-i18n="tier_team_name">Micro-Team / Advisory</h3>
+            <p class="price-card__desc" data-i18n="tier_team_desc">≤5 人微型团队商业授权，或纯异步架构书面诊断包（无实时会议陪跑）。</p>
+          </div>
+          <div class="price-card__amount-row">
+            <span class="price-card__amount tabular" id="price-team-amount">¥1,999</span>
+            <span class="price-card__cadence" id="price-team-cadence" data-i18n="cadence_team">单次授权 / 诊断</span>
+          </div>
+          <ul class="feature-list">
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_team_f1">最多 5 名内部成员共享同一商业工作区授权</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_team_f2">1 份基于问卷的纯异步书面架构与 DAG 边界诊断报告</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_team_f3">含定制风险分级（L1/L2/L3）矩阵与收款通道升级路线</span></li>
+            <li><svg class="icon icon-sm"><use href="#ic-check"/></svg><span data-i18n="tier_team_f4">严格硬限流每月 &lt;=2 单，保护创始人每日 &lt;=90min 红线</span></li>
+          </ul>
+          <button type="button" class="btn btn--emerald btn--block" data-buy-tier="team">
+            <span data-i18n="btn_buy_team">申请团队授权 / 诊断名额</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Cross-Product Upgrade Banner -->
+      <div class="upgrade-strip">
+        <div>
+          <div style="font-weight:750;font-size:14.5px;color:var(--text);" data-i18n="upgrade_title">L1 SoloPay &amp; LaunchKit Pro 老客户升级通道</div>
+          <div style="font-size:13px;color:var(--text-secondary);" data-i18n="upgrade_desc">已购产品一号 SoloPay &amp; LaunchKit Pro？凭原订单号联系 support@soloforgelabs.com 可核验享受升级抵扣礼遇，并可继续免费使用 8 通道收款测算器。</div>
+        </div>
+        <a class="btn btn--secondary btn--sm" id="link-launchkit-pricing" href="../../launchkit-mvp/index.html">
+          <span data-i18n="upgrade_cta">打开 SoloPay &amp; LaunchKit</span>
+          <svg class="icon icon-sm"><use href="#ic-ext"/></svg>
+        </a>
+      </div>
+
+      <!-- 3 Trust Pillars -->
+      <div class="trust-grid">
+        <div class="trust-card">
+          <span class="trust-card__icon"><svg class="icon"><use href="#ic-cpu"/></svg></span>
+          <div>
+            <h3 data-i18n="trust_1_title">零服务器依赖</h3>
+            <p data-i18n="trust_1_desc">纯 Python 标准库与离线静态门户，无需 Docker、数据库或持续 API 月费，任务数据永不出本机。</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-card__icon"><svg class="icon"><use href="#ic-shield"/></svg></span>
+          <div>
+            <h3 data-i18n="trust_2_title">ECDSA P-256 离线永久有效</h3>
+            <p data-i18n="trust_2_desc">独立非对称公钥本地验签，即使未来服务端维护或断网飞行，你的 AOS1. 授权与工作区依然正常可用。</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-card__icon"><svg class="icon"><use href="#ic-clock"/></svg></span>
+          <div>
+            <h3 data-i18n="trust_3_title">14 天公平退款保障</h3>
+            <p data-i18n="trust_3_desc">符合退款政策情形可于购后 14 个自然日内邮件申请核验处理，条款透明无隐形门槛。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Collapsible FAQs -->
+      <div class="section-head" style="margin-bottom:14px;">
+        <div>
+          <h3 style="margin:0;font-size:20px;letter-spacing:-0.02em;" data-i18n="faq_heading">常见问题解答</h3>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span data-i18n="faq_1_q">支持哪些 AI 编程工具和操作系统？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_1_a">支持 macOS、Linux 与 Windows（仅需 Python 3.9+）。init 命令会一次生成 AGENTS.md（Codex / Antigravity）、CLAUDE.md（Claude Code）与 .cursor/rules/opc-governance.mdc（Cursor），可直接在多工具间无缝协同。</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq_2_q">AOS1. 授权码如何验证？会上传我的配置吗？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_2_a">门户默认使用浏览器原生 Web Crypto ECDSA P-256 公钥在本地离线验签，令牌内仅包含邮箱 SHA-256 前 8 位不可逆哈希。你的公司名、任务前缀与定制文件全部在浏览器内存生成并导出，绝不上传服务器。</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq_3_q">为什么提示不要再使用 Lemon Squeezy？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_3_a">Lemon Squeezy 已于 2026-11-16 关闭新卖家注册，并将于 2027-03-31 彻底停服清退。OPC Agent OS 的财务与合规官岗位卡及 opc.py finance 引擎均已内建警示，推荐出海使用 Polar.sh、Creem 或 Paddle。</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq_4_q">买断版和年度更新包的核心区别是什么？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_4_a">Solo Core（¥299 / $99）一次性买断永久拥有 v1.x 软件与全部定制导出能力；Annual Pass（¥99/年 / $39/yr）额外覆盖未来 12 个月的支付通道费率同步、新赛道预设及新 AI 工具规则持续更新。</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq_5_q">Micro-Team / Advisory 包含实时视频会议陪跑吗？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_5_a">不包含实时视频会议或即时通讯陪跑。该档位采用“客户填报问卷 + 纯异步书面诊断报告”交付模型，并严格限流每月不超过 2 单，以确保每份报告具备高质量工程深度。</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq_6_q">如果我在 SoloPay &amp; LaunchKit 已经购买过授权怎么办？</span>
+            <svg class="icon icon-sm faq-item__chev"><use href="#ic-chevron-down"/></svg>
+          </summary>
+          <div class="faq-item__body" data-i18n="faq_6_a">两款产品采用物理隔离的独立密钥体系（OPC Agent OS 仅识别 AOS1. 前缀），确保安全边界互不影响。已购产品一号 Pro 的老客户可将原订单号发至 support@soloforgelabs.com 申请专属升级抵扣码。</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <strong>OPC Agent OS v1.0.0 · Published by SoloForge Labs</strong>
+          <span>SHA-256: <code class="mono" style="font-size:11px;">dba8ff832026...88f0d0</code> · © 2026 SoloForge Labs</span>
+        </div>
+        <div class="footer__links">
+          <a id="link-launchkit-footer" href="../../launchkit-mvp/index.html">SoloPay &amp; LaunchKit</a>
+          <a href="./privacy.html" data-i18n="foot_privacy">隐私政策</a>
+          <a href="./terms.html" data-i18n="foot_terms">服务条款</a>
+          <a href="./refund.html" data-i18n="foot_refund">退款政策</a>
+          <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Checkout & AOS1. License Activation Modal -->
+  <div class="modal-backdrop hidden" id="license-modal" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+    <div class="modal">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__title" id="license-modal-title" data-i18n="modal_title">商业授权与 AOS1. 离线激活</h2>
+          <p class="modal__sub" data-i18n="modal_sub">选择合规收款通道开通订单，或粘贴已签发的 AOS1. 授权码即时解锁全部定制交付能力。</p>
+        </div>
+        <button type="button" class="ctrl-btn ctrl-btn--icon" id="btn-close-modal" aria-label="Close modal">
+          <svg class="icon"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+
+      <!-- Section 1: Purchase / Checkout Guide -->
+      <div class="modal__section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="font-size:13.5px;" data-i18n="modal_buy_heading">步骤 1：选择档位与合规支付通道</strong>
+          <span class="badge badge--amber mono" id="modal-tier-summary">Solo Core · ¥299</span>
+        </div>
+
+        <div class="seg-group" id="modal-tier-group" role="group" aria-label="Select license tier">
+          <button type="button" class="seg-btn is-active" data-modal-tier="core">Solo Core</button>
+          <button type="button" class="seg-btn" data-modal-tier="annual">Annual Pass</button>
+          <button type="button" class="seg-btn" data-modal-tier="team">Team / Advisory</button>
+        </div>
+
+        <div class="route-pills" id="modal-route-pills" role="group" aria-label="Select payment rail">
+          <button type="button" class="route-pill is-active" data-route-pay="mianbaoduo" data-i18n="rail_mianbaoduo">国内 · 面包多</button>
+          <button type="button" class="route-pill" data-route-pay="wechat_merchant" data-i18n="rail_wechat">国内 · 微信特约商户</button>
+          <button type="button" class="route-pill" data-route-pay="polar">Global · Polar.sh</button>
+          <button type="button" class="route-pill" data-route-pay="creem">Global · Creem</button>
+          <button type="button" class="route-pill" data-route-pay="paddle">Global · Paddle</button>
+        </div>
+
+        <div id="modal-checkout-action">
+          <!-- Dynamically switched between direct external checkout URL vs order registration guide -->
+        </div>
+      </div>
+
+      <!-- Section 2: AOS1. Cryptographic Verification -->
+      <div class="modal__section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <strong style="font-size:13.5px;" data-i18n="modal_act_heading">步骤 2：输入 AOS1. 授权码验证激活</strong>
+          <span class="badge badge--emerald mono">ECDSA P-256</span>
+        </div>
+
+        <!-- Activation Form (shown when locked) -->
+        <form id="license-form" class="form-stack">
+          <div class="field">
+            <label class="field__label" for="input-license-token" data-i18n="modal_token_label">商业授权码（以 AOS1. 开头）</label>
+            <textarea id="input-license-token" class="textarea" placeholder="AOS1.&lt;payload&gt;.&lt;signature&gt;" spellcheck="false" autocomplete="off" required></textarea>
+          </div>
+          <div class="field">
+            <label class="field__label" for="input-license-email">
+              <span data-i18n="modal_email_label">购买邮箱（可选，用于核验哈希绑定）</span>
+            </label>
+            <input id="input-license-email" class="input" type="email" placeholder="founder@example.com" autocomplete="email" />
+          </div>
+          <button type="submit" class="btn btn--emerald btn--block" id="btn-verify-license">
+            <svg class="icon"><use href="#ic-shield"/></svg>
+            <span data-i18n="btn_verify_activate">执行 Web Crypto 验签并激活</span>
+          </button>
+          <div id="license-feedback" class="inline-feedback hidden" role="status" aria-live="polite"></div>
+        </form>
+
+        <!-- Verified Certificate (shown when unlocked) -->
+        <div id="license-cert-view" class="cert-card hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--emerald-text);font-size:14px;">
+              <svg class="icon"><use href="#ic-unlock"/></svg>
+              <span data-i18n="cert_heading">授权证书已通过 ECDSA P-256 校验</span>
+            </span>
+            <span class="badge badge--emerald mono" id="cert-mode-badge">offline</span>
+          </div>
+          <div class="cert-grid">
+            <div>
+              <span class="cert-cell__label" data-i18n="cert_tier">授权档位 (t)</span>
+              <span class="cert-cell__val" id="cert-tier">—</span>
+            </div>
+            <div>
+              <span class="cert-cell__label" data-i18n="cert_order">订单编号 (o)</span>
+              <span class="cert-cell__val" id="cert-order">—</span>
+            </div>
+            <div>
+              <span class="cert-cell__label" data-i18n="cert_channel">签发渠道 (c)</span>
+              <span class="cert-cell__val" id="cert-channel">—</span>
+            </div>
+            <div>
+              <span class="cert-cell__label" data-i18n="cert_issued">签发日期 (iat)</span>
+              <span class="cert-cell__val" id="cert-issued">—</span>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <span class="cert-cell__label" data-i18n="cert_hash">邮箱哈希指纹 (h)</span>
+              <span class="cert-cell__val" id="cert-hash">—</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-cert-goto-pack">
+              <svg class="icon icon-sm"><use href="#ic-download"/></svg>
+              <span data-i18n="cert_goto_pack">前往定制交付工作台</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-deactivate-license" style="color:var(--danger-text);border-color:var(--danger-border);">
+              <span data-i18n="btn_deactivate">解除本机绑定</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- STRICT SCRIPT ORDER: config.js MUST load before app.js -->
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

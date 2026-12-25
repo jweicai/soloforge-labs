@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service · 服务条款 — SoloPay &amp; LaunchKit | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual Terms of Service for SoloPay &amp; LaunchKit by SoloForge Labs. Covers Free vs. Pro one-time license grants, SLK1 license restrictions, 2026 rate estimation disclaimers, BYOK responsibilities, and liability limits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Terms of Service · 服务条款 — SoloPay &amp; LaunchKit" />
+  <meta property="og:description" content="Commercial license terms, restrictions, and compliance disclaimers for SoloPay &amp; LaunchKit." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #060a11;
+      --bg-elevated: #0b1220;
+      --surface: #0f1726;
+      --surface-soft: rgba(15, 23, 38, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.32);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --topbar-bg: rgba(6, 10, 17, 0.82);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.78);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: rgba(255, 255, 255, 0.88);
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.1);
+        --emerald-border: rgba(5, 150, 105, 0.32);
+        --sky: #0284c7;
+        --sky-soft: rgba(2, 132, 199, 0.08);
+        --sky-border: rgba(2, 132, 199, 0.28);
+        --amber: #b45309;
+        --amber-soft: rgba(217, 119, 6, 0.1);
+        --amber-border: rgba(217, 119, 6, 0.32);
+        --topbar-bg: rgba(248, 250, 252, 0.88);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(56, 189, 248, 0.1), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--sky); text-decoration: none; transition: opacity 160ms ease, color 160ms ease; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .brand-back:hover { text-decoration: none; opacity: 0.88; }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .legal-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .legal-nav a:hover { color: var(--text); text-decoration: none; }
+    .legal-nav a[aria-current="page"] {
+      color: var(--text);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .nav-sep { color: var(--border-strong); font-size: 12px; user-select: none; }
+
+    .container { width: min(1060px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 64px; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald-border);
+    }
+    .pill--neutral { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
+
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.22; letter-spacing: -0.025em; }
+    .hero__subtitle { margin: 0 0 22px; color: var(--text-muted); font-size: 15px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border); }
+    .meta-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+    .meta-value { font-size: 13.5px; font-weight: 600; color: var(--text); font-family: var(--font-mono); }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--emerald-border); color: var(--emerald-bright); text-decoration: none; }
+
+    .tier-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+    }
+    table.tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    table.tier-table th, table.tier-table td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.tier-table tr:last-child td { border-bottom: none; }
+    table.tier-table th {
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 820px) { .callout-warn { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .callout-warn p { margin: 0; font-size: 13.5px; color: var(--text); }
+
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .clause h2 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; display: flex; align-items: center; flex-wrap: wrap; }
+
+    .bilingual { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) {
+      .bilingual { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .col-zh { padding-left: 24px; border-left: 1px solid var(--border); }
+    }
+    .col-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .bilingual p { margin: 0 0 11px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual ul { margin: 8px 0 11px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); font-weight: 500; }
+
+    @media (max-width: 640px) { .hero { padding: 22px; } .clause { padding: 20px; } .topbar__inner { gap: 10px; } }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --bg-elevated: #f8fafc; --text: #0f172a; --text-secondary: #1e293b; --text-muted: #475569; --border: #cbd5e1; }
+      .topbar, .toc { display: none; }
+      body { background: #fff; }
+      .hero, .clause { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="SoloPay &amp; LaunchKit">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f1726" stroke="#10b981" stroke-width="2.5"/>
+            <path d="M15 39.5L26.5 22L35.5 34.5L46.5 19.5" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="47" cy="41.5" r="5" fill="#38bdf8"/>
+          </svg>
+          <span>SoloForge Labs</span>
+        </a>
+        <a class="brand-back" href="./index.html">← SoloPay &amp; LaunchKit</a>
+      </div>
+
+      <nav class="legal-nav" aria-label="Legal documents">
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./terms.html" aria-current="page">Terms</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./refund.html">Refund</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill">Commercial Agreement · 商业服务协议</span>
+        <span class="pill pill--neutral">One-Time Purchase · ¥69 / $29</span>
+      </div>
+      <h1>Terms of Service · 服务条款</h1>
+      <p class="hero__subtitle">License grant, usage restrictions, estimation disclaimers, and liability terms governing SoloPay &amp; LaunchKit.</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Provider · 提供方主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Effective Date · 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Pro License · 买断定价</span>
+          <span class="meta-value">¥69 CNY / $29 USD</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Support · 联系邮箱</span>
+          <span class="meta-value">support@soloforgelabs.com</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#t1">1. Acceptance</a>
+      <a href="#t2">2. Scope &amp; License Grant</a>
+      <a href="#t3">3. Restrictions</a>
+      <a href="#t4">4. Rate &amp; Legal Disclaimer</a>
+      <a href="#t5">5. BYOK Disclaimer</a>
+      <a href="#t6">6. Intellectual Property</a>
+      <a href="#t7">7. Refunds</a>
+      <a href="#t8">8. Liability Limit</a>
+      <a href="#t9">9. Governing Law &amp; Contact</a>
+    </nav>
+
+    <div class="callout-warn">
+      <p><strong>Important Notice (EN):</strong> Payment fee comparisons and tax projections inside SoloPay &amp; LaunchKit use 2026 published rate baselines and an indicative FX ratio of <code>1 USD = 7.20 CNY</code>. They are planning estimates only and do not constitute legal, tax, or financial advice.</p>
+      <p><strong>重要提示（中文）：</strong>SoloPay &amp; LaunchKit 内置费率测算与净到手结果基于 2026 年公开费率基准及参考汇率 <code>1 USD = 7.20 CNY</code> 生成，仅供商业测算参考，不构成税务、法律或财务意见，最终金额以支付通道实时账单为准。</p>
+    </div>
+
+    <!-- Section 1 -->
+    <article class="clause" id="t1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>Acceptance of Terms · 条款接受</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>By accessing, evaluating, purchasing, or activating <strong>SoloPay &amp; LaunchKit</strong> (provided by <strong>SoloForge Labs</strong>), you agree to be bound by these Terms of Service, our <a href="./privacy.html">Privacy Policy</a>, and our <a href="./refund.html">Refund Policy</a>. If you accept these terms on behalf of a business entity, you represent that you have authority to bind that entity.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>您访问、评估、购买或激活由 <strong>SoloForge Labs</strong> 提供的 <strong>SoloPay &amp; LaunchKit</strong>，即表示您同意受本服务条款以及<a href="./privacy.html">隐私政策</a>、<a href="./refund.html">退款政策</a>约束。如您代表商业实体使用，即表示您有权代表该实体接受本条款。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article class="clause" id="t2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>Scope of Service &amp; License Grant · 服务范围与授权许可</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>SoloPay &amp; LaunchKit is a web-based, offline-capable software workbench offered in two tiers:</p>
+          <ul>
+            <li><strong>Free Edition (L0):</strong> Provides complimentary access to the 2026 8-rail CN &amp; Global payment fee calculator and the 24-item launch readiness checklist for evaluation and personal planning.</li>
+            <li><strong>Pro Edition (L1 — One-Time Purchase):</strong> Sold as a single non-recurring payment of <strong>¥69 CNY</strong> (China Mainland) or <strong>$29 USD</strong> (Global). Upon verified payment, SoloForge Labs grants you a <strong>non-exclusive, non-transferable, single-operator commercial license</strong> (individual or single-owner business entity) to access and use all Pro modules, templates, exports, and BYOK enhancements across a reasonable number of personal and work devices operated by you.</li>
+            <li><strong>Updates:</strong> A Pro license includes ongoing maintenance fixes and minor updates within the purchased major version (v1.x) without recurring subscription fees.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloPay &amp; LaunchKit 是一款支持离线运行的浏览器端商业工作台，分为两个档位：</p>
+          <ul>
+            <li><strong>免费版（L0）：</strong>免费提供 2026 国内外 8 大收款通道净到手测算台与 24 项双轨首发准备度自检清单，供用户评估与日常规划使用。</li>
+            <li><strong>Pro 版（L1 — 一次性买断）：</strong>采用单次非订阅制买断定价，中国大陆为 <strong>¥69 CNY</strong>，海外市场为 <strong>$29 USD</strong>。付款确认后，SoloForge Labs 授予您一项<strong>非独占、不可转让、面向个人或单人商业实体的商业使用许可</strong>，允许您在本人名下合理数量的多台个人/办公设备上使用全部 Pro 功能模块、模板导出与 BYOK 增强能力。</li>
+            <li><strong>版本维护：</strong>Pro 买断授权包含所购大版本（v1.x）范围内的日常修复与小版本更新，无隐形续费。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tier-table-wrap">
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>Tier · 档位</th>
+              <th>Pricing · 价格</th>
+              <th>License Scope · 授权范围</th>
+              <th>Billing · 计费周期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Free (L0)</strong></td>
+              <td>¥0 / $0</td>
+              <td>8-rail net payout calculator &amp; 24-item launch checklist</td>
+              <td>Free · 免费</td>
+            </tr>
+            <tr>
+              <td><strong>Pro (L1)</strong></td>
+              <td><strong>¥69 CNY / $29 USD</strong></td>
+              <td>Multi-platform copy engine, MoR compliance drafts, exports, BYOK AI &amp; <code>SLK1</code> key</td>
+              <td>One-time · 一次性买断</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article class="clause" id="t3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>License Restrictions · 使用限制与禁止行为</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>To protect software integrity and fair pricing for all builders, you agree <strong>not</strong> to:</p>
+          <ul>
+            <li>Resell, sublicense, rent, lease, redistribute, mirror, or publicly republish the SoloPay &amp; LaunchKit source bundle, Pro templates, or packaged license assets as a competing product or free download.</li>
+            <li>Share, publish, trade, reverse-engineer, bypass, tamper with, or forge <code>SLK1</code> cryptographically signed license keys or verification mechanisms.</li>
+            <li>Use the Service for fraudulent commerce, money laundering, spam generation, unlawful activity, or any action that violates third-party platform or payment network rules.</li>
+          </ul>
+          <p>Verified material breaches may result in immediate revocation of the associated Pro license key without refund.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>为维护软件完整性与所有买断用户的公平权益，您承诺<strong>不得</strong>从事以下行为：</p>
+          <ul>
+            <li>转售、分许可、出租、公开分发、镜像搬运或倒卖 SoloPay &amp; LaunchKit 源码包、Pro 模板资产或授权安装包，亦不得将其包装为竞品或免费资源站传播。</li>
+            <li>公开共享、倒卖、逆向工程、绕过、篡改或伪造 <code>SLK1</code> 加密签名授权码及其核验机制。</li>
+            <li>将本服务用于欺诈交易、洗钱、垃圾信息分发或任何违反法律法规及第三方支付/内容平台规则的用途。</li>
+          </ul>
+          <p>经核实存在严重违约行为的，SoloForge Labs 有权立即撤销对应 Pro 授权码且不予退款。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article class="clause" id="t4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>Estimation &amp; Compliance Disclaimer · 测算基准与合规免责声明</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <ul>
+            <li><strong>2026 Fee Baselines &amp; Reference FX:</strong> All channel calculations are modeled on publicly available 2026 fee schedules across domestic and global rails using a standardized reference rate of <code>1 USD = 7.20 CNY</code> for cross-market comparison.</li>
+            <li><strong>Final Statement Governs:</strong> Actual processing fees, cross-border card surcharges, VAT/Sales Tax, FX spreads, withholding, payout schedules, and account reserves fluctuate and are determined exclusively by your selected payment processor’s live contract and settlement statement.</li>
+            <li><strong>No Legal, Tax, or Financial Advice:</strong> Calculators, checklists, and generated compliance drafts are productivity aids only. They do not constitute legal counsel, tax advice, accounting certification, or regulatory compliance guarantees. Consult a qualified professional for entity registration, taxation, or cross-border filing decisions.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <ul>
+            <li><strong>2026 费率基准与参考汇率：</strong>测算台所有数据基于国内外主流通道 2026 年公开费率参数建模，并统一采用 <code>1 USD = 7.20 CNY</code> 作为双轨对比参考汇率。</li>
+            <li><strong>以通道实时账单为准：</strong>实际交易扣率、国际卡附加费、增值税/销售税（VAT / Sales Tax）、汇兑点差、代扣税项、结算周期及风控保证金均可能动态调整，最终一律以各支付通道实时合同与结算账单为准。</li>
+            <li><strong>不构成税务或法律意见：</strong>本站测算结果、检查单及生成的合规文稿仅为效率辅助工具，不构成法律意见、税务筹划建议、会计审计结论或合规担保。涉及主体设立、税务申报与跨境结汇事项，请咨询持牌专业人士。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article class="clause" id="t5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>BYOK Third-Party API Disclaimer · BYOK 第三方接口免责</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Optional AI enhancement features operate strictly on a Bring-Your-Own-Key (BYOK) basis. SoloForge Labs is not affiliated with your chosen LLM provider and does not supply, resell, or subsidize API tokens. You are solely responsible for securing your API keys, managing usage quotas and provider invoices, configuring compatible CORS endpoints, and reviewing AI-generated outputs for factual accuracy and legal compliance prior to publication.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>可选的 AI 增强功能完全基于 BYOK（自带 API Key）模式运行。SoloForge Labs 与您选用的大模型服务商无隶属关系，亦不代售或补贴 Token 额度。您应自行保管 API Key、承担服务商账单与配额限制、确认目标端点的 CORS 可用性，并在对外发布前独立复核 AI 生成内容的准确性与合规性。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 6 -->
+    <article class="clause" id="t6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Intellectual Property · 知识产权归属</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>All trademarks, brand marks, visual assets, source code, algorithms, structured checklists, copywriting frameworks, and documentation in SoloPay &amp; LaunchKit are the intellectual property of <strong>SoloForge Labs</strong>. No ownership rights are transferred through a license purchase.</p>
+          <p>You retain <strong>100% ownership</strong> of your own business inputs, custom product parameters, and the final campaign copy or documents you export for your own commercial projects.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloPay &amp; LaunchKit 所涉全部商标、品牌标识、视觉资产、源代码、测算逻辑、结构化清单、文案框架与文档的知识产权均归 <strong>SoloForge Labs</strong> 所有；购买授权不构成任何所有权转让。</p>
+          <p>您对自行输入的业务参数、产品信息以及基于本工具导出的专属营销文案与合规文档保留 <strong>100% 的所有权</strong>。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 7 -->
+    <article class="clause" id="t7">
+      <div class="clause__head">
+        <h2><span class="clause__num">07</span>Payments, Taxes &amp; Refunds · 支付、税费与退款</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Global USD orders are processed by authorized Merchant of Record platforms (<strong>Polar.sh</strong>, <strong>Creem</strong>, or <strong>Paddle</strong>), which calculate and remit applicable indirect taxes (such as VAT or Sales Tax). China Mainland CNY orders are processed via compliant domestic channels (Mianbaoduo, official ISV direct clearing, or official WeChat Pay/Alipay merchant accounts).</p>
+          <p>Refund eligibility, windows, and procedures are governed by our <a href="./refund.html">14-Day Fair Refund Policy</a>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>海外 USD 订单由经授权的记录商户平台（<strong>Polar.sh</strong>、<strong>Creem</strong> 或 <strong>Paddle</strong>）负责结算并代征代缴适用的 VAT / 销售税；中国大陆 CNY 订单由合规国内通道（面包多、官方 ISV 直清或微信支付/支付宝官方特约商户）处理。</p>
+          <p>退款适用条件、期限与申请流程详见我们的<a href="./refund.html">14 天公平退款政策</a>。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 8 -->
+    <article class="clause" id="t8">
+      <div class="clause__head">
+        <h2><span class="clause__num">08</span>Warranties &amp; Limitation of Liability · 担保与责任限制</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Except as expressly stated in these Terms or required by mandatory consumer law, the Service is provided <strong>“as is”</strong> and <strong>“as available”</strong> without implied warranties of uninterrupted availability, merchant approval outcomes, or revenue performance.</p>
+          <p>To the maximum extent permitted by applicable law, SoloForge Labs shall not be liable for indirect, incidental, consequential, or lost-profit damages, including payment account suspensions, tax penalties, or third-party API downtime. Our total cumulative liability for any claim arising out of or relating to the Service shall not exceed the amount you actually paid to SoloForge Labs for the product during the preceding twelve (12) months.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>除本条款明确约定或适用消费者强制性法规另有规定外，本服务按<strong>“现状”与“可用”</strong>状态提供，不作任何关于绝对不中断、商户审核必过或营收收益保证的默示担保。</p>
+          <p>在适用法律允许的最大范围内，SoloForge Labs 不对任何间接、附带、衍生损害或利润损失承担责任（包括支付账户风控冻结、税务罚金或第三方 API 故障）。就本服务引发的任何索赔，我们的累计赔偿上限不超过您此前 12 个月内为本产品实际支付的费用总额。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 9 -->
+    <article class="clause" id="t9">
+      <div class="clause__head">
+        <h2><span class="clause__num">09</span>Governing Law, Amendments &amp; Contact · 适用法律、变更与联系</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>These Terms are governed by applicable commercial contract principles, without depriving consumers of mandatory statutory protections available in their country of residence. Any dispute shall first be addressed through good-faith written negotiation by contacting <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>.</p>
+          <p>We may revise these Terms periodically as the product evolves; material updates will be indicated by updating the Effective / Last Updated date at the top of this page.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>本条款受适用商业合同法律原则约束，且不剥夺您根据常住地强制性消费者保护法所享有的法定权利。双方就本条款产生任何争议时，应优先通过 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> 进行诚意书面协商解决。</p>
+          <p>我们可能随产品演进不定期修订本条款；实质性更新将在页面顶部标明新的生效/更新日期。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · SoloPay &amp; LaunchKit. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · 隐私政策 — OPC Agent OS | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual Privacy Policy for OPC Agent OS by SoloForge Labs. Local-first CLI architecture, zero-server configuration portal, minimal email-hash license verification, MoR payment privacy, and GDPR/CCPA/PIPL rights." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy · 隐私政策 — OPC Agent OS" />
+  <meta property="og:description" content="Local-first multi-agent governance privacy policy with zero ad trackers and email-hash-only offline license verification." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #050811;
+      --bg-elevated: #0b111d;
+      --surface: #0f1726;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+      --topbar-bg: rgba(5, 8, 17, 0.84);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.82);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --amber: #b45309;
+        --amber-bright: #92400e;
+        --amber-soft: rgba(217, 119, 6, 0.1);
+        --amber-border: rgba(217, 119, 6, 0.32);
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.09);
+        --emerald-border: rgba(5, 150, 105, 0.3);
+        --topbar-bg: rgba(248, 250, 252, 0.9);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(16, 185, 129, 0.11), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--amber-bright); text-decoration: none; transition: opacity 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+    .brand-link img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .back-pill:hover { color: var(--amber-bright); border-color: var(--amber-border); text-decoration: none; }
+
+    .legal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .legal-nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .legal-nav a:hover { background: var(--surface); border-color: var(--border); color: var(--text); text-decoration: none; }
+    .legal-nav a.is-active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .container {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__subtitle {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 76ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--amber-border); color: var(--amber-bright); text-decoration: none; }
+
+    .callout {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .callout { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+    .callout p { margin: 0; font-size: 13.5px; color: var(--text); }
+
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .clause h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .bilingual { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) {
+      .bilingual { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .col-zh { padding-left: 24px; border-left: 1px solid var(--border); }
+    }
+    .col-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .bilingual p { margin: 0 0 11px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual ul { margin: 6px 0 12px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer__links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer__links a { color: var(--text-secondary); }
+    .footer__links a:hover { color: var(--amber-bright); }
+
+    @media (max-width: 600px) {
+      .hero, .clause { padding: 20px 18px; }
+      .container { padding: 22px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="OPC Agent OS Home">
+          <img src="./favicon.svg" alt="OPC Agent OS" />
+          <span>OPC Agent OS</span>
+        </a>
+        <a class="back-pill" href="./index.html">← OPC Agent OS</a>
+      </div>
+      <nav class="legal-nav" aria-label="Legal navigation">
+        <a class="is-active" href="./privacy.html" aria-current="page">Privacy · 隐私</a>
+        <a href="./terms.html">Terms · 服务条款</a>
+        <a href="./refund.html">Refund · 退款政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SoloForge Labs · Legal &amp; Compliance</div>
+      <h1>Privacy Policy · 隐私政策</h1>
+      <p class="hero__subtitle">
+        OPC Agent OS is engineered as a local-first CLI and optional static configuration portal. Your task cards, DAG state, prompts, scripts, and project repositories remain exclusively on your own machine.
+      </p>
+      <div class="meta-grid">
+        <div>
+          <span class="meta-label">Product / 产品</span>
+          <span class="meta-value">OPC Agent OS v1.0</span>
+        </div>
+        <div>
+          <span class="meta-label">Entity / 运营主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div>
+          <span class="meta-label">Effective Date / 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div>
+          <span class="meta-label">Contact / 联系邮箱</span>
+          <span class="meta-value"><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout" role="note">
+      <p><strong>Plain-English Summary:</strong> We do not run behavioral ad trackers, do not upload your local CLI task graphs or source code, and verify commercial <code>AOS1.</code> licenses locally using public-key cryptography and an 8-character SHA-256 email hash prefix.</p>
+      <p><strong>中文核心摘要：</strong>本产品无广告追踪脚本，不会上传您的本地 CLI 任务看板、DAG 状态或源代码；商业授权码（<code>AOS1.</code>）默认在本地基于 ECDSA P-256 公钥与邮箱 SHA-256 前 8 位哈希完成离线校验。</p>
+    </div>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#s1">01. Scope &amp; Architecture</a>
+      <a href="#s2">02. Data We Do Not Collect</a>
+      <a href="#s3">03. License &amp; Order Data</a>
+      <a href="#s4">04. Payment Processors (MoR &amp; CN)</a>
+      <a href="#s5">05. Local Storage &amp; PWA Cache</a>
+      <a href="#s6">06. Data Retention &amp; Security</a>
+      <a href="#s7">07. Your Privacy Rights</a>
+      <a href="#s8">08. Updates &amp; Contact</a>
+    </nav>
+
+    <article class="clause" id="s1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>Scope &amp; Local-First Architecture · 适用范围与本地优先架构</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>This Privacy Policy governs the <strong>OPC Agent OS</strong> software kit (local CLI tools, multi-agent governance templates, 7-state DAG validator, and conflict-lock scripts), the optional static configuration portal hosted at <code>agentos.soloforgelabs.com</code>, and the license verification service operated by <strong>SoloForge Labs</strong>.</p>
+          <p>The core software executes completely locally inside your own filesystem and terminal environment without requiring a persistent cloud account or remote database.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>本隐私政策适用于 <strong>SoloForge Labs</strong> 提供的 <strong>OPC Agent OS</strong> 商业软件套装（本地 CLI 工具、多 Agent 治理模板、7 态 DAG 校验器与冲突锁脚本）、托管于 <code>agentos.soloforgelabs.com</code> 的可选静态配置门户以及配套授权验证服务。</p>
+          <p>核心软件完全在您本地文件系统与终端环境中运行，无需创建云端常驻账户，亦不依赖远端业务数据库。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>Data We Do Not Collect · 我们不收集的数据</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <ul>
+            <li><strong>No Project Telemetry:</strong> Your local task cards, <code>task.json</code> manifests, ADR records, prompt libraries, and code repositories never leave your device.</li>
+            <li><strong>No Third-Party Ad Trackers:</strong> The configuration portal loads zero external CDNs, advertising pixels, session-replay scripts, or cross-site tracking cookies.</li>
+            <li><strong>No Payment Card Data:</strong> SoloForge Labs never sees, processes, or stores your raw credit card numbers, CVV codes, bank account numbers, or payment passwords.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <ul>
+            <li><strong>不采集项目遥测：</strong>您的本地任务卡、<code>task.json</code> 清单、ADR 决策记录、Prompt 库及业务代码仓库均仅保存在您的设备本地。</li>
+            <li><strong>无第三方广告追踪：</strong>配置门户零外部 CDN、零广告像素、零会话录屏脚本、零跨站追踪 Cookie。</li>
+            <li><strong>不接触支付敏感信息：</strong>SoloForge Labs 绝不读取、处理或存储您的银行卡号、CVV 安全码、银行账号或支付密码。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>License Verification &amp; Email Minimization · 授权校验与邮箱最小化设计</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>When you purchase a commercial license, we receive only the minimum metadata necessary to issue your <code>AOS1.</code> license token and deliver your download bundle: <strong>purchase email address</strong>, <strong>order ID</strong>, <strong>selected tier</strong>, and <strong>sales channel</strong>.</p>
+          <p>Inside the signed <code>AOS1.</code> token itself, your email is represented solely by an irreversible 8-character lowercase SHA-256 hex prefix (<code>h</code>) rather than your plaintext email address. When our optional Cloudflare Worker processes a payment webhook, structured audit logs record only the order ID, tier, channel, and 8-character email hash—never your raw license key or signing secrets.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>购买商业授权时，我们仅接收签发 <code>AOS1.</code> 授权码及交付安装包所必需的最小元数据：<strong>购买邮箱</strong>、<strong>订单号</strong>、<strong>所购档位</strong>与<strong>销售渠道</strong>。</p>
+          <p>在已签名的 <code>AOS1.</code> 令牌载荷中，仅包含不可逆的邮箱 SHA-256 前 8 位十六进制哈希（<code>h</code>），不包含明文邮箱。可选的 Cloudflare Worker 处理支付 Webhook 时，结构化审计日志仅记录订单号、档位、渠道与前 8 位哈希，绝不记录原始授权码或签名私钥。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>Payment Processors (MoR &amp; Domestic Rails) · 支付处理方说明</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Checkout transactions are processed directly by independent payment platforms acting as Merchant of Record (MoR) or authorized domestic settlement providers:</p>
+          <ul>
+            <li><strong>Global (USD):</strong> Polar.sh, Creem, and Paddle act as Merchant of Record and handle global VAT/Sales Tax compliance, invoicing, and fraud screening under their respective privacy policies.</li>
+            <li><strong>China (CNY):</strong> Mianbaoduo and authorized WeChat Merchant channels process RMB payments and receipts under their applicable privacy terms and PRC regulations.</li>
+            <li><strong>Transactional Email:</strong> When automated email delivery is enabled, license keys and bundle download instructions are transmitted solely via an encrypted email relay (e.g., Resend).</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>所有结账交易均由独立合规的记录商户（MoR）或国内授权清算渠道直接处理：</p>
+          <ul>
+            <li><strong>出海市场（USD）：</strong>Polar.sh、Creem、Paddle 作为记录商户负责全球增值税/销售税申报、发票及风控，具体以各平台隐私政策为准。</li>
+            <li><strong>国内市场（CNY）：</strong>面包多及微信官方特约商户依据其隐私条款与中国法律法规处理人民币收款与凭证。</li>
+            <li><strong>事务性邮件：</strong>开启自动发码后，授权码与安装包下载指引仅通过加密邮件中继服务（如 Resend）发送。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>Browser Storage, PWA Cache &amp; Security Headers · 浏览器存储与离线缓存</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>The optional configuration portal uses browser <code>localStorage</code> solely to save your UI preferences (theme, language, draft generator settings) and your local activation state. It also registers an offline-first Service Worker (<code>agentos-v1.0.0</code>) that caches static portal files on your device and skips all cross-origin requests, POST calls, and <code>/api/</code> or <code>/webhooks/</code> routes.</p>
+          <p>You may clear this data at any time through your browser settings without affecting your local CLI installation or purchased license key.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>可选配置门户仅使用浏览器 <code>localStorage</code> 保存您的界面偏好（主题、语言、配置草稿）与本地激活状态，并注册离线优先 Service Worker（<code>agentos-v1.0.0</code>）缓存同源静态资源。该 Service Worker 严格跳过所有跨域请求、POST 请求以及 <code>/api/</code>、<code>/webhooks/</code> 接口。</p>
+          <p>您可随时在浏览器设置中清空上述本地存储，这不会影响您的本地 CLI 工具或已购授权码。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Data Retention &amp; Security Controls · 数据保留期限与安全措施</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Order and support correspondence records are retained only as long as required for license re-delivery, refund processing, tax/accounting compliance, and fraud prevention (generally up to 5 years for financial records or until deletion is lawfully requested). Signing keys are strictly isolated from client code and other SoloForge Labs products using dedicated ECDSA P-256 keypairs.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>订单凭证与客服沟通记录仅在授权补发、退款处理、财税合规及防欺诈所必需的期限内保留（财务记录一般不超过 5 年，或在法律允许范围内依您的申请删除）。签名私钥与客户端代码及 SoloForge Labs 其他产品物理隔离，使用专属独立的 ECDSA P-256 密钥对。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s7">
+      <div class="clause__head">
+        <h2><span class="clause__num">07</span>Your Privacy Rights (GDPR / CCPA / PIPL) · 您的隐私权利</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>Depending on your jurisdiction, you have the right to access, rectify, export, restrict, or request deletion of personal data held by SoloForge Labs (such as support emails or order correspondence). To exercise these rights, write to <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> from your purchase email. We respond within <strong>2 business days</strong> and fulfill verified requests within <strong>30 calendar days</strong>.</p>
+          <p>We do not sell or share personal data for cross-context behavioral advertising.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>依据您所在司法辖区的适用法律（包括 GDPR、CCPA 及《个人信息保护法》PIPL），您有权申请查阅、更正、导出、限制处理或删除 SoloForge Labs 持有的与您相关的个人数据（如客服邮件与订单沟通记录）。请使用购买邮箱发送邮件至 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>，我们将在 <strong>2 个工作日</strong>内响应，并在 <strong>30 个自然日</strong>内完成核实与处理。</p>
+          <p>我们绝不出售或出于跨站广告目的共享您的个人信息。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="clause" id="s8">
+      <div class="clause__head">
+        <h2><span class="clause__num">08</span>Policy Updates &amp; Contact · 政策更新与联系方式</h2>
+      </div>
+      <div class="bilingual">
+        <div>
+          <span class="col-label">English</span>
+          <p>We may update this Privacy Policy to reflect new product capabilities or regulatory requirements. Material changes will be reflected by updating the Effective Date above and published on <code>agentos.soloforgelabs.com/privacy.html</code>.</p>
+          <p><strong>Data Controller:</strong> SoloForge Labs<br /><strong>Email:</strong> <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>随着产品演进或法规更新，我们可能会修订本隐私政策。重大变更将在页面顶部更新生效日期，并发布于 <code>agentos.soloforgelabs.com/privacy.html</code>。</p>
+          <p><strong>数据处理方：</strong>SoloForge Labs<br /><strong>联系邮箱：</strong><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · OPC Agent OS v1.0 · Effective 2026-12-25</div>
+      <div class="footer__links">
+        <a href="./index.html">← OPC Agent OS</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

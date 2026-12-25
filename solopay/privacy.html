@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · 隐私政策 — SoloPay &amp; LaunchKit | SoloForge Labs</title>
+  <meta name="description" content="Official bilingual Privacy Policy for SoloPay &amp; LaunchKit by SoloForge Labs. Local-first architecture, BYOK zero-server API key guarantee, Merchant of Record payment privacy, and GDPR/CCPA rights." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy · 隐私政策 — SoloPay &amp; LaunchKit" />
+  <meta property="og:description" content="Local-first privacy policy with zero third-party ad trackers and zero-server BYOK API key handling." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #060a11;
+      --bg-elevated: #0b1220;
+      --surface: #0f1726;
+      --surface-soft: rgba(15, 23, 38, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.32);
+      --topbar-bg: rgba(6, 10, 17, 0.82);
+      --shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.78);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: rgba(255, 255, 255, 0.88);
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.1);
+        --emerald-border: rgba(5, 150, 105, 0.32);
+        --sky: #0284c7;
+        --sky-soft: rgba(2, 132, 199, 0.08);
+        --sky-border: rgba(2, 132, 199, 0.28);
+        --topbar-bg: rgba(248, 250, 252, 0.88);
+        --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 38% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 55% 34% at 88% 0%, rgba(56, 189, 248, 0.1), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--sky);
+      text-decoration: none;
+      transition: opacity 160ms ease, color 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.9; }
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .brand-back:hover { text-decoration: none; opacity: 0.88; }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .legal-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .legal-nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .legal-nav a[aria-current="page"] {
+      color: var(--text);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .nav-sep {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Main Container */
+    .container {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill--neutral {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-color: var(--sky-border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.6vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .hero__subtitle {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    /* Quick TOC */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .toc a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .toc a:hover {
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+      text-decoration: none;
+    }
+
+    /* Summary Highlight Callout */
+    .callout {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .callout { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+    .callout p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* Bilingual Section Cards */
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .clause__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clause__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+
+    .clause h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .bilingual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .bilingual {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .col-zh {
+        padding-left: 24px;
+        border-left: 1px solid var(--border);
+      }
+    }
+
+    .col-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .bilingual p {
+      margin: 0 0 11px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .bilingual p:last-child { margin-bottom: 0; }
+
+    .bilingual ul {
+      margin: 8px 0 11px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .bilingual li { margin-bottom: 6px; }
+    .bilingual strong { color: var(--text); }
+
+    /* Footer */
+    .footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px; }
+      .clause { padding: 20px; }
+      .topbar__inner { gap: 10px; }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --bg-elevated: #f8fafc;
+        --text: #0f172a;
+        --text-secondary: #1e293b;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+      }
+      .topbar, .toc { display: none; }
+      body { background: #fff; }
+      .hero, .clause { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html" aria-label="SoloPay &amp; LaunchKit">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f1726" stroke="#10b981" stroke-width="2.5"/>
+            <path d="M15 39.5L26.5 22L35.5 34.5L46.5 19.5" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="47" cy="41.5" r="5" fill="#38bdf8"/>
+          </svg>
+          <span>SoloForge Labs</span>
+        </a>
+        <a class="brand-back" href="./index.html">← SoloPay &amp; LaunchKit</a>
+      </div>
+
+      <nav class="legal-nav" aria-label="Legal documents">
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./terms.html">Terms</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="./refund.html">Refund</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill">Legal Compliance · 合规声明</span>
+        <span class="pill pill--neutral">Local-First &amp; Zero-Server BYOK</span>
+      </div>
+      <h1>Privacy Policy · 隐私政策</h1>
+      <p class="hero__subtitle">How SoloForge Labs collects, minimizes, and protects data across SoloPay &amp; LaunchKit (Free &amp; Pro Editions).</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Operating Entity · 运营主体</span>
+          <span class="meta-value">SoloForge Labs</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Effective Date · 生效日期</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Last Updated · 最近更新</span>
+          <span class="meta-value">2026-12-25</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Privacy Contact · 联系邮箱</span>
+          <span class="meta-value">support@soloforgelabs.com</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#s1">1. Controller &amp; Scope</a>
+      <a href="#s2">2. Local-First Data</a>
+      <a href="#s3">3. BYOK Zero-Server</a>
+      <a href="#s4">4. Payment Processors (MoR)</a>
+      <a href="#s5">5. Cookies &amp; Analytics</a>
+      <a href="#s6">6. Security &amp; Retention</a>
+      <a href="#s7">7. GDPR &amp; CCPA Rights</a>
+      <a href="#s8">8. Children's Privacy</a>
+      <a href="#s9">9. Updates &amp; Contact</a>
+    </nav>
+
+    <div class="callout">
+      <p><strong>Plain-Language Summary (EN):</strong> SoloPay &amp; LaunchKit runs locally in your browser. Your calculator inputs, checklist states, and BYOK API keys stay on your device. We deploy zero third-party ad trackers and never store full payment card numbers.</p>
+      <p><strong>核心承诺摘要（中文）：</strong>SoloPay &amp; LaunchKit 采用纯本地优先架构，您的测算参数、检查单进度与自有 API Key 均仅保存在本地浏览器。本站零广告追踪像素，且绝不接触或存储完整银行卡号。</p>
+    </div>
+
+    <!-- Section 1 -->
+    <article class="clause" id="s1">
+      <div class="clause__head">
+        <h2><span class="clause__num">01</span>Overview &amp; Data Controller · 适用范围与数据控制者</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>This Privacy Policy explains how <strong>SoloForge Labs</strong> (“we”, “us”, or “our”) handles personal and technical data when you visit or use <strong>SoloPay &amp; LaunchKit</strong> (Free and Pro editions), our documentation, and related license activation services (collectively, the “Service”).</p>
+          <p>For questions regarding data protection, SoloForge Labs acts as the data controller for direct website and customer support interactions and can be reached at <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>本隐私政策说明 <strong>SoloForge Labs</strong>（下称“我们”）在您访问或使用 <strong>SoloPay &amp; LaunchKit</strong>（免费版与 Pro 版）、相关文档及授权激活服务（合称“本服务”）期间，如何以最小化原则处理个人与技术数据。</p>
+          <p>就本站及客服沟通场景而言，SoloForge Labs 为数据控制者。如有任何隐私保护疑问，请通过 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> 联系我们。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article class="clause" id="s2">
+      <div class="clause__head">
+        <h2><span class="clause__num">02</span>Data Minimization &amp; Local-First Architecture · 数据最小化与本地优先架构</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>SoloPay &amp; LaunchKit is engineered around a <strong>local-first, static-first architecture</strong>. We do not require account registration to use the core calculator or launch readiness checklist.</p>
+          <ul>
+            <li><strong>Browser <code>localStorage</code>:</strong> Pricing assumptions, selected currency/language, theme preference, checklist completion states, draft copywriting inputs, and locally cached license verification records (such as your activated <code>SLK1</code> signed token) are stored exclusively inside your browser on your device.</li>
+            <li><strong>User Control:</strong> Local workbench data is not automatically synced to SoloForge Labs servers. You may export or permanently clear this data at any time through your browser settings or in-app reset controls.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloPay &amp; LaunchKit 基于<strong>本地优先、静态优先架构</strong>构建。使用核心收款测算台与首发准备度检查单无需注册账号。</p>
+          <ul>
+            <li><strong>浏览器本地存储（<code>localStorage</code>）：</strong>您的定价参数、币种/语言偏好、明暗主题、检查单勾选进度、文案工作区输入以及已激活的本地授权验签记录（例如 <code>SLK1</code> 签名令牌），均仅保存在您设备上的浏览器本地存储中。</li>
+            <li><strong>完全自主控制：</strong>上述工作区数据不会自动上传至 SoloForge Labs 服务器。您可随时通过应用内重置功能或浏览器设置一键导出或彻底清除。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article class="clause" id="s3">
+      <div class="clause__head">
+        <h2><span class="clause__num">03</span>BYOK API Key Zero-Server Guarantee · 自带 API Key（BYOK）零服务器保证</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>When you opt to use Bring-Your-Own-Key (BYOK) AI enhancement features with an OpenAI-compatible provider or custom endpoint:</p>
+          <ul>
+            <li><strong>Direct Client Transmission:</strong> API requests are dispatched directly from your browser over HTTPS to the upstream endpoint you explicitly configure.</li>
+            <li><strong>No Proxy &amp; No Logging:</strong> Your API keys, prompts, and model responses <strong>never transit through SoloForge Labs proxy servers</strong>, are never written to server-side logs, and are never sold, inspected, or used to train any model by us.</li>
+            <li><strong>Upstream Policies Apply:</strong> Data transmitted to your selected AI provider is governed solely by that provider’s privacy policy and API terms.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>当您自主启用 BYOK（自带 API Key）功能连接 OpenAI 兼容服务商或自定义 HTTPS 端点时：</p>
+          <ul>
+            <li><strong>客户端直连：</strong>所有 API 请求均由您的浏览器通过 HTTPS 直接发送至您自行填写的目标服务商端点。</li>
+            <li><strong>不经我方代理、不落日志：</strong>您的 API Key、输入提示词及模型返回结果<strong>绝不经过 SoloForge Labs 服务器中转</strong>，不写入任何服务端日志，我们亦绝不会查看、出售或用于模型训练。</li>
+            <li><strong>第三方政策适用：</strong>发送至您所选 AI 服务商的数据仅受该服务商自身隐私政策与 API 条款约束。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article class="clause" id="s4">
+      <div class="clause__head">
+        <h2><span class="clause__num">04</span>Payment Processing &amp; Merchant of Record · 支付处理与记录商户（MoR）</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>SoloForge Labs does <strong>not</strong> collect, process, or store full credit/debit card numbers, CVV security codes, or bank account credentials on our infrastructure.</p>
+          <ul>
+            <li><strong>Global Transactions (USD):</strong> Handled by authorized Merchant of Record (MoR) platforms including <strong>Polar.sh</strong>, <strong>Creem</strong>, or <strong>Paddle</strong>, which manage checkout, fraud prevention, billing records, and applicable VAT / Sales Tax collection and remittance as the legal seller of record.</li>
+            <li><strong>China Mainland Transactions (CNY):</strong> Handled by compliant domestic digital-commerce and licensed payment channels such as <strong>Mianbaoduo</strong>, compliant official ISV direct-clearing gateways, or <strong>WeChat Pay / Alipay official authorized merchant</strong> accounts.</li>
+            <li><strong>Minimal Fulfillment Metadata:</strong> Depending on the processor, we receive only limited transaction metadata (order reference ID, purchase timestamp, product tier, currency/amount, tax region, and customer email) strictly to issue or verify your Pro license, respond to refund requests, and provide support.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloForge Labs 的任何系统均<strong>不收集、不处理、不存储</strong>您的完整银行卡号、CVV 安全码或银行账户敏感凭据。</p>
+          <ul>
+            <li><strong>出海国际交易（USD）：</strong>由经授权的记录商户（Merchant of Record, MoR）平台处理，包括 <strong>Polar.sh</strong>、<strong>Creem</strong> 或 <strong>Paddle</strong>。上述平台负责收银结算、风控防欺诈、账单开具及全球适用的 VAT / 销售税代征代缴。</li>
+            <li><strong>中国大陆交易（CNY）：</strong>由国内合规数字商品及持牌支付通道处理，包括<strong>面包多</strong>、合规官方 ISV 直清通道或<strong>微信支付/支付宝官方特约商户</strong>。</li>
+            <li><strong>最小履约元数据：</strong>根据具体支付通道，我们仅接收完成订单履约所需的最小信息（订单号、购买时间、商品档位、币种金额、税务地区及购方邮箱），严格用于 Pro 授权发放/核验、退款处理与客户支持。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article class="clause" id="s5">
+      <div class="clause__head">
+        <h2><span class="clause__num">05</span>Analytics, Cookies &amp; Trackers · 统计分析、Cookies 与追踪声明</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>We respect your attention and browser privacy:</p>
+          <ul>
+            <li><strong>Zero Third-Party Ad Trackers:</strong> The Service contains <strong>no advertising pixels</strong>, no cross-site behavioral tracking cookies, no retargeting scripts, and no data-broker SDKs.</li>
+            <li><strong>Strictly Necessary Local State &amp; Offline Cache:</strong> We use browser <code>localStorage</code> and a same-origin Service Worker cache (<code>solopay-v1.0.0</code>) strictly to deliver offline availability, preserve your preferences, and retain local license verification state.</li>
+            <li><strong>Standard Hosting Logs:</strong> Our static hosting CDN (such as Cloudflare Pages) may transiently process standard network metadata (IP address, request timestamp, user-agent, HTTP status) solely for DDoS mitigation, TLS delivery, and service reliability.</li>
+          </ul>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>我们高度尊重您的浏览隐私：</p>
+          <ul>
+            <li><strong>零第三方广告追踪：</strong>本服务<strong>不包含任何广告追踪像素</strong>、跨站行为追踪 Cookie、重定向营销脚本或第三方数据经纪 SDK。</li>
+            <li><strong>必要本地状态与离线缓存：</strong>仅使用浏览器 <code>localStorage</code> 与同源 Service Worker 离线缓存（<code>solopay-v1.0.0</code>），用于保障离线可用性、保存界面偏好及保留本地授权状态。</li>
+            <li><strong>基础托管网络日志：</strong>静态内容分发网络（如 Cloudflare Pages）可能为防御 DDoS 攻击、保障 TLS 安全传输与服务可用性，短暂处理常规网络请求信息（如 IP、时间戳、User-Agent 与状态码）。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 6 -->
+    <article class="clause" id="s6">
+      <div class="clause__head">
+        <h2><span class="clause__num">06</span>Security &amp; Data Retention · 安全措施与数据留存</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>We enforce HTTPS/TLS encryption in transit, strict security response headers (<code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, and <code>Referrer-Policy</code>), and asymmetric cryptography (<code>ECDSA P-256</code>) for offline license verification so no private signing keys ever ship to the browser.</p>
+          <p>Local browser data remains on your device until you delete it. Support emails and minimal order/license metadata are retained only as long as necessary to honor your license, deliver support, prevent fraud, and satisfy mandatory tax or accounting retention obligations.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>我们通过全站 HTTPS/TLS 加密传输、严格的安全响应头（<code>Content-Security-Policy</code>、<code>X-Content-Type-Options: nosniff</code>、<code>X-Frame-Options: DENY</code> 与 <code>Referrer-Policy</code>）以及非对称加密（<code>ECDSA P-256</code>）实现离线授权校验，客户端绝不包含任何签名私钥。</p>
+          <p>本地浏览器数据仅留存于您的设备直至您主动清除。客服往来邮件及最小订单/授权记录仅在履行授权服务、响应售后、防范欺诈及履行法定财税留存义务所需的合理期限内保留。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 7 -->
+    <article class="clause" id="s7">
+      <div class="clause__head">
+        <h2><span class="clause__num">07</span>User Rights (GDPR / UK GDPR / CCPA) · 用户隐私权利</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>Depending on your jurisdiction (including the EEA, UK, California, and other regions with privacy statutes), you have the right to:</p>
+          <ul>
+            <li><strong>Access &amp; Export (Portability):</strong> Request a copy of any personal data we hold about you (typically limited to support correspondence and order/license references).</li>
+            <li><strong>Rectification &amp; Erasure (Deletion):</strong> Request correction of inaccurate records or deletion of personal data where not subject to legal tax retention.</li>
+            <li><strong>Restriction, Objection &amp; Non-Discrimination:</strong> Object to or restrict specific processing where applicable. We do <strong>not sell or share</strong> personal information for cross-context behavioral advertising and will never discriminate against you for exercising your rights.</li>
+          </ul>
+          <p>To exercise any right, email <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> with your purchase email or order reference. We respond within <strong>15 business days</strong>.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>根据您所在司法辖区适用法律（包括欧盟 GDPR、英国 UK GDPR、美国加州 CCPA/CPRA 及其他地区隐私法规），您享有以下权利：</p>
+          <ul>
+            <li><strong>查阅与导出权：</strong>申请获取我们所保存的与您相关的个人数据副本（通常仅限客服邮件及订单/授权索引）。</li>
+            <li><strong>更正与删除权：</strong>申请更正不准确信息，或在不受法定财税留存义务约束的前提下申请删除个人数据。</li>
+            <li><strong>限制处理、反对与无歧视权：</strong>依法要求限制或反对特定处理行为。我们<strong>绝不出售或共享</strong>个人信息用于跨站行为广告，且不会因您行使隐私权利而区别对待。</li>
+          </ul>
+          <p>如需行使上述权利，请发送邮件至 <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> 并附购方邮箱或订单号，我们将在 <strong>15 个工作日内</strong>回复处理。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 8 -->
+    <article class="clause" id="s8">
+      <div class="clause__head">
+        <h2><span class="clause__num">08</span>Children's Privacy · 未成年人隐私保护</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>SoloPay &amp; LaunchKit is a commercial software workbench intended for independent builders, founders, and businesses. It is not directed at children under 16 years of age (or the applicable statutory age of consent in your country). We do not knowingly collect personal information from minors. If you believe a minor has provided personal data to us, please contact us for prompt deletion.</p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>SoloPay &amp; LaunchKit 是一款面向独立开发者、创业者与商业实体的专业效率工具，不面向 16 周岁以下（或您所在地区法定最低年龄以下）的未成年人。我们不会明知而收集未成年人个人信息；如您发现相关情况，请联系我们以便及时删除。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 9 -->
+    <article class="clause" id="s9">
+      <div class="clause__head">
+        <h2><span class="clause__num">09</span>Policy Updates &amp; Contact · 政策更新与联系方式</h2>
+      </div>
+      <div class="bilingual">
+        <div class="col-en">
+          <span class="col-label">English</span>
+          <p>We may update this Privacy Policy from time to time to reflect regulatory developments, new payment processors, or architectural improvements. Material updates will be reflected by updating the “Last Updated” date at the top of this page.</p>
+          <p><strong>Data Controller:</strong> SoloForge Labs<br />
+             <strong>Email:</strong> <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+        <div class="col-zh">
+          <span class="col-label">中文</span>
+          <p>我们可能随法规变化、支付通道调整或产品架构演进适时更新本政策。任何实质性变更均会在页面顶部更新“最近更新”日期并即时生效。</p>
+          <p><strong>运营主体：</strong>SoloForge Labs<br />
+             <strong>联系邮箱：</strong><a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© 2026 SoloForge Labs · SoloPay &amp; LaunchKit. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

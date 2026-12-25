@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ComplianceMark GPSR Studio by SoloForge Labs — 100% offline EU GPSR (Regulation EU 2023/988) 6-language vector label generator with ISO Code-128B barcodes, batch CSV pipeline, and cross-border TRO trademark scanner.">
+  <meta name="theme-color" content="#0b1120">
+  <title>ComplianceMark GPSR Studio — 欧盟 GPSR 六语种矢量标签与 TRO 扫描工作台</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="#label" aria-label="ComplianceMark GPSR Studio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L20 5.8V11.8C20 16.5 16.6 20.3 12 21.8C7.4 20.3 4 16.5 4 11.8V5.8L12 2.5Z" stroke="#3b82f6" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ComplianceMark GPSR</span>
+            <span class="brand-sub" data-i18n="brandSub">SoloForge Labs · 欧盟合规精密引擎</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link active" href="#label" data-nav="label">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <span data-i18n="navLabel">6语种标签</span>
+          </a>
+          <a class="nav-link" href="#batch" data-nav="batch">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span data-i18n="navBatch">CSV 批量出标</span>
+          </a>
+          <a class="nav-link" href="#tro" data-nav="tro">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-i18n="navTro">TRO 词库扫描</span>
+          </a>
+          <a class="nav-link" href="#pricing" data-nav="pricing">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-i18n="navPricing">定价与授权</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="license-pill" id="licenseStatusBtn" data-action="open-license">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="licenseStatusText" data-i18n="statusFree">免费版</span>
+          </button>
+          <button type="button" class="btn btn-sm" id="langToggleBtn" aria-label="Switch language">EN</button>
+          <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle theme" title="切换深浅色主题">
+            <svg class="icon icon-sm" id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon icon-sm" id="themeIconMoon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-nav-strip" aria-label="Mobile section navigation">
+      <a class="nav-link active" href="#label" data-nav="label" data-i18n="navLabel">6语种标签</a>
+      <a class="nav-link" href="#batch" data-nav="batch" data-i18n="navBatch">CSV 批量出标</a>
+      <a class="nav-link" href="#tro" data-nav="tro" data-i18n="navTro">TRO 词库扫描</a>
+      <a class="nav-link" href="#pricing" data-nav="pricing" data-i18n="navPricing">定价与授权</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="heroEyebrow">Regulation (EU) 2023/988 · 100% 离线浏览器本地处理</span>
+            </span>
+            <h1 data-i18n="heroTitle">欧盟 GPSR 六语种矢量标签 &amp; TRO 违规词合规工作台</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              纯原生数学绘制 ISO/IEC 15417 可扫描 Code-128B 矢量条码、标准 CE/UKCA/WEEE/ISO 警告符号与热敏/A4 毫米级打印排版；内置 6 国法定字段、6 大品类警示语与 80+ 高危 TRO 律所商标词库，数据永不上传第三方服务器。
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#label">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span data-i18n="heroCtaLabel">立即生成矢量标签</span>
+              </a>
+              <a class="btn" href="#batch">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span data-i18n="heroCtaBatch">CSV 批量导标</span>
+              </a>
+              <a class="btn" href="#tro">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span data-i18n="heroCtaTro">扫描 Listing TRO 风险</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-tile">
+              <div class="metric-val accent-blue">6</div>
+              <div class="metric-lbl" data-i18n="metricLangs">欧盟法定语种 (EN/DE/FR/IT/ES/NL)</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val accent-green">107</div>
+              <div class="metric-lbl" data-i18n="metricCode">Code-128B 官方全码值校验位</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val accent-amber" id="heroTroCount">84</div>
+              <div class="metric-lbl" data-i18n="metricTro">高危 TRO / 平台违规词条</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val">0 KB</div>
+              <div class="metric-lbl" data-i18n="metricCloud">SKU / 欧代信息上传流量</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine 1: Single Label Vector Studio -->
+    <section class="workspace-section" id="label">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span data-i18n="e1Kicker">引擎 01 · 欧盟 GPSR 矢量标签生成器</span>
+            </div>
+            <h2 class="section-title" data-i18n="e1Title">6 国语种合规标签与 ISO Code-128B 条码工作台</h2>
+            <p class="section-desc" data-i18n="e1Desc">勾选目标销售国语言组合与法定警示语品类，实时生成无损放大矢量 SVG 与热敏/A4 毫米级打印稿。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn" id="downloadSingleSvgBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="btnDownloadSvg">下载单张 SVG</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="printSingleBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="btnPrintSingle">打印 / 导出矢量 PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Controls -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                <span data-i18n="labelParamsTitle">标签参数与法定信息</span>
+              </span>
+              <button type="button" class="btn btn-sm btn-ghost" id="resetSampleLabelBtn" data-i18n="btnResetSample">重置标准示例</button>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="fProductName" data-i18n="lblProductName">产品名称 (Product Name)</label>
+                  <input class="input" id="fProductName" type="text" value="Magnetic Silicone Cable Organizer (4-Pack)">
+                </div>
+                <div class="field">
+                  <label for="fSku" data-i18n="lblSku">条码 / SKU (Code-128B ASCII)</label>
+                  <input class="input mono" id="fSku" type="text" value="SF-EU-2026-001">
+                </div>
+                <div class="field">
+                  <label for="fModel" data-i18n="lblModel">型号 (Model / Type)</label>
+                  <input class="input mono" id="fModel" type="text" value="CBO-M4-BLK">
+                </div>
+                <div class="field">
+                  <label for="fBatch" data-i18n="lblBatch">批次号 (Batch / Lot)</label>
+                  <input class="input mono" id="fBatch" type="text" value="LOT-2026W52">
+                </div>
+                <div class="field">
+                  <label for="fOrigin" data-i18n="lblOrigin">原产国 (Origin)</label>
+                  <input class="input" id="fOrigin" type="text" value="Made in China">
+                </div>
+                <div class="field span-2">
+                  <label for="fManufacturer" data-i18n="lblManufacturer">制造商名称、邮政地址及电子邮箱 (Manufacturer)</label>
+                  <input class="input" id="fManufacturer" type="text" value="Shenzhen Apex Smart Co., Ltd. | Bldg B, Nanshan Tech Park, Shenzhen 518057, CN | support@apexsmart.example">
+                </div>
+                <div class="field span-2">
+                  <label for="fEcRep" data-i18n="lblEcRep">欧盟责任人 / 欧代信息 (EU Responsible Person · EC REP)</label>
+                  <input class="input" id="fEcRep" type="text" value="EuroTrust Compliance GmbH | Friedrichstrasse 123, 10117 Berlin, DE | eurep@eurotrust-example.eu">
+                </div>
+                <div class="field span-2">
+                  <label for="fCategory" data-i18n="lblCategory">法定安全警示语品类 (6 大类官方多语种词库)</label>
+                  <select class="select" id="fCategory">
+                    <option value="general">通用消费品 · General Consumer Goods</option>
+                    <option value="toy">玩具小零件防窒息 · Toys Small Parts (0-3)</option>
+                    <option value="polybag">包装塑料袋防窒息 · Plastic Bag Suffocation</option>
+                    <option value="electronics">带电 / 锂电池 3C · Electronics &amp; Lithium Battery</option>
+                    <option value="cosmetics">美妆日化 · Cosmetics &amp; Personal Care</option>
+                    <option value="textile">纺织服饰 · Textiles &amp; Apparel</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="fCustomWarning" data-i18n="lblCustomWarning">补充警示或规格备注（可选，留空自动使用多语种法定词库）</label>
+                  <input class="input" id="fCustomWarning" type="text" placeholder="e.g. Max input: 5V/2A | Keep away from moisture">
+                </div>
+              </div>
+
+              <!-- Language Selection -->
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span data-i18n="lblLangSelect">打印语种组合 (EN / DE / FR / IT / ES / NL)</span>
+                  <button type="button" class="btn btn-sm btn-ghost" id="toggleAllLangsBtn" data-i18n="btnSelectAllLangs">全选 6 语</button>
+                </div>
+                <div class="chip-group" id="langCheckGroup">
+                  <label class="chip-check is-active"><input type="checkbox" value="en" checked> EN · English</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="de" checked> DE · Deutsch</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="fr" checked> FR · Français</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="it" checked> IT · Italiano</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="es" checked> ES · Español</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="nl" checked> NL · Nederlands</label>
+                </div>
+              </div>
+
+              <!-- Compliance Symbols -->
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span data-i18n="lblSymbols">标准 SVG 矢量合规符号开关</span>
+                  <span class="field-hint" data-i18n="lblSymbolsHint">按类目法定要求勾选</span>
+                </div>
+                <div class="chip-group" id="symbolCheckGroup">
+                  <label class="chip-check is-active"><input type="checkbox" value="ce" checked> CE</label>
+                  <label class="chip-check"><input type="checkbox" value="ukca"> UKCA</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="weee" checked> WEEE</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="recycle" checked> PAP 21 / PP 5</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="isoWarn" checked> ISO 警告三角</label>
+                  <label class="chip-check"><input type="checkbox" value="age03"> 0-3 禁幼童</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="ecRepBox" checked> EC REP 框</label>
+                </div>
+                <div class="form-grid" style="margin-top:10px">
+                  <div class="field">
+                    <label for="fRecycleCode" data-i18n="lblRecycleCode">回收材质标代码</label>
+                    <select class="select" id="fRecycleCode">
+                      <option value="PAP 21">PAP 21（纸盒/卡纸）</option>
+                      <option value="PAP 20">PAP 20（瓦楞纸箱）</option>
+                      <option value="PP 5">PP 5（聚丙烯塑料）</option>
+                      <option value="LDPE 4">LDPE 4（包装自封袋）</option>
+                      <option value="PET 1">PET 1（透明吸塑/瓶）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="fBarcodeHeight" data-i18n="lblBarcodeScale">条码模块密度提示</label>
+                    <select class="select" id="fBarcodeMode">
+                      <option value="compact">标准热敏紧凑（Quiet 10X）</option>
+                      <option value="tall">加高远距扫码（仓储推荐）</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Label Size Presets -->
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span data-i18n="lblSizePreset">标签物理尺寸 / 排版模板</span>
+                  <span class="field-hint tabular" id="activeSizeHint">70 × 50 mm</span>
+                </div>
+                <div class="preset-row" id="sizePresetRow">
+                  <button type="button" class="preset-btn" data-size="50x30">50×30mm</button>
+                  <button type="button" class="preset-btn" data-size="60x40">60×40mm</button>
+                  <button type="button" class="preset-btn active" data-size="70x50">70×50mm</button>
+                  <button type="button" class="preset-btn" data-size="100x60">100×60mm</button>
+                  <button type="button" class="preset-btn" data-size="a4-8up">A4 8-up</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Vector Preview -->
+          <div class="panel preview-sticky">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-i18n="previewTitle">实时矢量印刷预览 (300/600 DPI 无损)</span>
+              </span>
+              <span class="spec-badge ok tabular" id="checksumBadge">mod 103: --</span>
+            </div>
+            <div class="preview-stage">
+              <div class="label-svg-frame" id="singleLabelPreview" aria-live="polite"></div>
+            </div>
+            <div class="spec-bar" id="singleSpecBar">
+              <span class="spec-badge tabular" id="specSize">70 × 50 mm</span>
+              <span class="spec-badge tabular" id="specModules">-- modules</span>
+              <span class="spec-badge tabular" id="specLangCount">6 langs</span>
+              <span class="spec-badge" id="specBarcodeWarn" style="display:none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine 2: Batch CSV Pipeline -->
+    <section class="workspace-section" id="batch">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span data-i18n="e2Kicker">引擎 02 · CSV 批量多 SKU 导标流水线</span>
+            </div>
+            <h2 class="section-title" data-i18n="e2Title">一键解析表格，批量生成独立条码矢量标签</h2>
+            <p class="section-desc" data-i18n="e2Desc">支持下载标准 CSV 模板、拖入表格文件或直接粘贴多行 SKU。免费版预览前 2 张，激活 Pro 离线授权后解除数量限制并一键分页打印/导出。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn" id="downloadCsvTplBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span data-i18n="btnCsvTpl">下载 CSV 模板</span>
+            </button>
+            <button type="button" class="btn" id="loadSampleCsvBtn" data-i18n="btnLoadSampleCsv">载入 5 款示例 SKU</button>
+            <button type="button" class="btn btn-primary" id="printBatchBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="btnPrintBatch">批量打印 / 导出 PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="batch-controls">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title" data-i18n="batchUploadTitle">上传 .csv 文件（UTF-8 / Excel 导出兼容）</span>
+            </div>
+            <div class="panel-body">
+              <div class="dropzone" id="csvDropzone">
+                <svg class="icon icon-lg" style="color:var(--blue)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div style="font-weight:700" data-i18n="dropTitle">拖拽 CSV 文件到此处，或点击选择</div>
+                <div class="field-hint" data-i18n="dropSub">支持字段: sku, product_name, model, batch, origin, category, manufacturer, ec_rep, warning</div>
+                <input type="file" id="csvFileInput" accept=".csv,text/csv" class="sr-only">
+                <button type="button" class="btn btn-sm" id="chooseCsvBtn" data-i18n="btnChooseFile">选择本地 CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title" data-i18n="batchPasteTitle">或直接粘贴 CSV 多行文本</span>
+              <button type="button" class="btn btn-sm btn-primary" id="parseCsvBtn" data-i18n="btnParseCsv">解析并生成预览</button>
+            </div>
+            <div class="panel-body">
+              <textarea class="textarea mono" id="csvTextarea" style="min-height:132px;font-size:12px" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="batch-summary-bar" id="batchSummaryBar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="spec-badge tabular" id="batchTotalBadge">0 SKUs</span>
+            <span class="spec-badge ok tabular" id="batchShownBadge">预览 0 张</span>
+            <span class="spec-badge tabular" id="batchSizeBadge">当前排版: 70×50mm</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="field-hint" data-i18n="batchSyncHint">批量标签自动继承上方选定的语言组合、合规图标与物理尺寸</span>
+          </div>
+        </div>
+
+        <div class="batch-grid" id="batchPreviewGrid"></div>
+
+        <div class="batch-lock-banner" id="batchLockBanner" style="display:none">
+          <div>
+            <strong id="batchLockTitle">免费版仅预览前 2 张标签</strong>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:3px" id="batchLockSub">激活离线 Pro 授权（GPS1.）后立即解锁全部 SKU 批量渲染、分页矢量 PDF 打印与单张下载。</div>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="open-license" data-i18n="btnUnlockPro">输入 GPS1. 授权码解锁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine 3: TRO & Policy Violation Scanner -->
+    <section class="workspace-section" id="tro">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="e3Kicker">引擎 03 · 跨境 Listing 风险离线扫描器</span>
+            </div>
+            <h2 class="section-title" data-i18n="e3Title">高危 TRO 商标词 &amp; 平台医疗/绝对化违规词毫秒级体检</h2>
+            <p class="section-desc" data-i18n="e3Desc">粘贴 Amazon / TikTok Shop / 独立站英文 Title、Bullet Points 或 Description，离线比对 80+ 真实高频踩雷词库，分级高亮并提供地道合规英文替换词与整改清单。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn" id="loadSampleListingBtn" data-i18n="btnLoadSampleListing">载入高危示例文案</button>
+            <button type="button" class="btn" id="exportTroMdBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="btnExportTroMd">导出整改清单 (.md)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tro-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title" data-i18n="troInputTitle">粘贴英文 Listing 文案（Title / Bullets / Description）</span>
+              <span class="spec-badge tabular" id="troDictCountBadge">词库: 84 条</span>
+            </div>
+            <div class="panel-body">
+              <textarea class="textarea" id="troInput" style="min-height:220px" placeholder="Paste your English Amazon / TikTok Shop / Shopify Title, Bullet Points, or Product Description here..."></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px">
+                <span class="field-hint tabular" id="troCharCount">0 chars · 离线毫秒级匹配</span>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-sm" id="clearTroBtn" data-i18n="btnClear">清空</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="runTroScanBtn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span data-i18n="btnScanNow">立即扫描</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span data-i18n="troHighlightTitle">命中片段分级高亮</span>
+                  <span class="field-hint" data-i18n="troLegend">红=TRO高危 · 琥珀=违规下架 · 蓝=夸大慎用</span>
+                </div>
+                <div class="highlighted-output" id="troHighlighted"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="score-header">
+              <div class="score-ring-wrap" aria-label="Listing safety score">
+                <svg viewBox="0 0 84 84">
+                  <circle cx="42" cy="42" r="35" fill="none" stroke="var(--border)" stroke-width="8"/>
+                  <circle id="scoreRingCircle" cx="42" cy="42" r="35" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="0"/>
+                </svg>
+                <div class="score-ring-center">
+                  <span class="score-number" id="troScoreValue">100</span>
+                  <span class="score-unit" data-i18n="scoreUnit">安全分</span>
+                </div>
+              </div>
+              <div class="score-stats">
+                <div class="stat-box tro">
+                  <div class="num" id="statTro">0</div>
+                  <div class="lbl" data-i18n="sevTro">高危 TRO</div>
+                </div>
+                <div class="stat-box violation">
+                  <div class="num" id="statViolation">0</div>
+                  <div class="lbl" data-i18n="sevViolation">违规下架</div>
+                </div>
+                <div class="stat-box caution">
+                  <div class="num" id="statCaution">0</div>
+                  <div class="lbl" data-i18n="sevCaution">夸大慎用</div>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="lexicon-filter-bar" style="margin-top:0;margin-bottom:12px">
+                <button type="button" class="btn btn-sm active" data-tro-filter="all" id="filterAllBtn">全部命中</button>
+                <button type="button" class="btn btn-sm" data-tro-filter="tro" data-i18n="sevTro">高危 TRO</button>
+                <button type="button" class="btn btn-sm" data-tro-filter="violation" data-i18n="sevViolation">违规下架</button>
+                <button type="button" class="btn btn-sm" data-tro-filter="caution" data-i18n="sevCaution">夸大慎用</button>
+              </div>
+              <div class="findings-list" id="troFindingsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine 4: Pricing & Licensing -->
+    <section class="workspace-section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="e4Kicker">定价与授权 · 透明一次性买断</span>
+            </div>
+            <h2 class="section-title" data-i18n="e4Title">按需选择：单张免费体验、人工快出救急、或离线 Pro 永久版</h2>
+            <p class="section-desc" data-i18n="e4Desc">无强制月费订阅。离线 ECDSA P-256 签名授权（GPS1.）一次激活，本地永久可用，断网也能正常打印发货标签。</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="price-badge" data-i18n="tierFreeBadge">零门槛体验</span>
+            <h3 class="price-name" data-i18n="tierFreeName">免费体验版</h3>
+            <div class="price-amount">
+              <span class="price-big">¥0</span>
+              <span class="price-alt">/ $0</span>
+            </div>
+            <ul class="price-features">
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree1">6 国语种单张 GPSR 矢量标签无限生成与 SVG 下载</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree2">ISO/IEC 15417 标准可扫描 Code-128B 条码</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree3">CSV 批量解析预览前 2 张标签</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree4">80+ 高危 TRO / 违规词离线扫描与整改导出</span></li>
+            </ul>
+            <a class="btn" href="#label" data-i18n="ctaFree">继续免费使用</a>
+          </div>
+
+          <div class="price-card">
+            <span class="price-badge" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)" data-i18n="tierExpBadge">上新救急 · 代出快车</span>
+            <h3 class="price-name" data-i18n="tierExpName">人工快出救急包</h3>
+            <div class="price-amount">
+              <span class="price-big">¥19.9</span>
+              <span class="price-alt" data-i18n="tierExpUnit">/ 次（≤ 50 款 SKU）</span>
+            </div>
+            <ul class="price-features">
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fExp1">提交 Excel / 表格，≤ 50 款 SKU 一站式排版交付</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fExp2">输出热敏单张 + A4 8-up 高清矢量 PDF</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fExp3">人工核对欧代地址、品类警示语与条码校验位</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fExp4">附赠 1 次核心 Listing 文案 TRO 风险体检报告</span></li>
+            </ul>
+            <a class="btn" href="mailto:support@soloforgelabs.com?subject=ComplianceMark%20GPSR%20Express%20Label%20Service" data-i18n="ctaExpress">联系代出邮箱下单</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="price-badge" data-i18n="tierProBadge">卖家主力 · 永久买断</span>
+            <h3 class="price-name" data-i18n="tierProName">离线专业版 Pro</h3>
+            <div class="price-amount">
+              <span class="price-big">¥99</span>
+              <span class="price-alt" data-i18n="tierProAlt">/ 出海 $29 · 永久买断</span>
+            </div>
+            <ul class="price-features">
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fPro1">解锁 CSV 无限 SKU 批量渲染与独立条码生成</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fPro2">一键分页打印全量热敏标签或 A4 8-up 矢量 PDF</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fPro3">独立 GPS1. ECDSA P-256 离线签名激活，永不依赖云端</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fPro4">支持多店铺高频上新与单张 SKU 快速归档导出</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-action="open-license" data-i18n="ctaPro">输入 GPS1. 授权码激活</button>
+          </div>
+        </div>
+
+        <div class="rail-strip">
+          <div>
+            <strong data-i18n="railTitle">合规收款通道说明（2026 标准）</strong>
+            <div style="margin-top:2px" data-i18n="railDesc">国内支持面包多 / 微信商户；出海美元统一使用 Polar.sh / Creem / Paddle (MoR) 合规代扣税结汇。</div>
+          </div>
+          <div class="rail-badges">
+            <span class="spec-badge">Polar.sh</span>
+            <span class="spec-badge">Creem</span>
+            <span class="spec-badge">Paddle</span>
+            <span class="spec-badge">面包多</span>
+            <span class="spec-badge">微信商户</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:var(--text)">SoloForge Labs</strong> · ComplianceMark GPSR Studio v1.0.0 · <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+          <div style="margin-top:4px" data-i18n="footerDisclaimer">本工具基于欧盟 GPSR (EU 2023/988) 与公开商标/平台规范提供离线辅助排版与词条自检，不构成正式法律意见。</div>
+        </div>
+        <div class="footer-links">
+          <a href="./privacy.html" data-i18n="linkPrivacy">隐私政策</a>
+          <a href="./terms.html" data-i18n="linkTerms">服务条款</a>
+          <a href="./refund.html" data-i18n="linkRefund">退款政策</a>
+          <span class="tabular" data-i18n="effectiveDateLbl">生效日期：2026-12-25</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Print-only Vector Sheet -->
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- License Activation Modal -->
+  <div class="modal-backdrop" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="licenseModalTitle" data-i18n="modalTitle">激活离线专业版授权 (GPS1.)</h3>
+        <button type="button" class="btn btn-icon btn-ghost" id="closeModalBtn" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13px;color:var(--text-secondary)" data-i18n="modalDesc">
+          采用浏览器原生 Web Crypto ECDSA P-256 公钥本地验签，无需联网。请输入购买时预留的邮箱及以 GPS1. 开头的授权码。
+        </p>
+        <div class="field">
+          <label for="licEmailInput" data-i18n="modalEmail">授权绑定邮箱 (Email)</label>
+          <input class="input" id="licEmailInput" type="email" placeholder="buyer@company.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="licKeyInput" data-i18n="modalKey">授权码 (GPS1.xxx.xxx)</label>
+          <textarea class="textarea mono" id="licKeyInput" style="min-height:84px;font-size:12px" placeholder="GPS1.eyJ..."></textarea>
+        </div>
+        <div class="alert-box" id="licenseFeedback" style="display:none"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-outline" id="deactivateLicenseBtn" style="display:none;margin-right:auto" data-i18n="btnDeactivate">退出当前授权</button>
+        <button type="button" class="btn" id="cancelModalBtn" data-i18n="btnCancel">取消</button>
+        <button type="button" class="btn btn-primary" id="verifyLicenseBtn" data-i18n="btnVerifyActivate">验签并激活</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

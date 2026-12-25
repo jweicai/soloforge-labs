@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoloPay &amp; LaunchKit — 2026 双轨收款测算与独立首发工作台 | SoloForge Labs</title>
+  <meta name="description" content="SoloForge Labs 出品：2026 国内外 8 大收款通道净到手测算、12 个月现金流模拟、多项目首发门禁清单、8 渠道文案裂变与 MoR 独立法务网页生成器。纯静态离线可用，BYOK 零服务器负债。" />
+  <meta name="keywords" content="SoloPay, LaunchKit, SoloForge Labs, 独立开发者收款, MoR 费率对比, Polar.sh, Creem, Paddle, 面包多, 微信特约商户, 首发清单" />
+  <meta name="author" content="SoloForge Labs" />
+  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Brand & PWA Assets -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SoloForge Labs" />
+  <meta property="og:title" content="SoloPay &amp; LaunchKit — 2026 双轨收款测算与独立首发工作台" />
+  <meta property="og:description" content="横向拆解国内 4 大与出海 4 大收款通道真实费率与结汇损耗，模拟 12 个月现金流，一键生成 8 渠道首发文案与 MoR 合规法务网页。" />
+  <meta property="og:url" content="https://solopay.soloforgelabs.com/" />
+  <meta property="og:image" content="https://solopay.soloforgelabs.com/og-card.svg" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SoloPay &amp; LaunchKit — 2026 Dual-Track Payment &amp; Launch Workbench" />
+  <meta name="twitter:description" content="Compare 8 CN &amp; Global payment rails, simulate 12-month cashflow, run a 24-point launch gate, and generate MoR-ready legal pages offline." />
+  <meta name="twitter:image" content="https://solopay.soloforgelabs.com/og-card.svg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SoloPay & LaunchKit",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Web Browser, Offline PWA)",
+    "softwareVersion": "1.0.0",
+    "description": "2026 dual-track payment fee calculator, 12-month cashflow simulator, multi-project launch readiness workbench, 8-channel copy generator, and standalone MoR legal HTML generator.",
+    "url": "https://solopay.soloforgelabs.com/",
+    "image": "https://solopay.soloforgelabs.com/og-card.svg",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SoloForge Labs",
+      "email": "support@soloforgelabs.com",
+      "url": "https://solopay.soloforgelabs.com/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Community Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "LaunchKit Pro (CN)",
+        "price": "69",
+        "priceCurrency": "CNY"
+      },
+      {
+        "@type": "Offer",
+        "name": "LaunchKit Pro (Global)",
+        "price": "29",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('solopay_launchkit_theme_v1');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090d16');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳至主内容</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--emerald" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--sky" aria-hidden="true"></div>
+
+  <!-- Persistent Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#calculator" aria-label="SoloPay & LaunchKit Home">
+        <div class="brand__logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#sfBrandGrad)" fill-opacity="0.16" stroke="url(#sfBrandGrad)" stroke-width="1.75"/>
+            <path d="M8.5 18L13 9.5L16.2 14.5L19.5 9.5" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19.5" cy="18.2" r="2.1" fill="#38bdf8"/>
+            <defs>
+              <linearGradient id="sfBrandGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__name">SoloPay &amp; LaunchKit</div>
+          <div class="brand__sub">SoloForge Labs · v1.0</div>
+        </div>
+      </a>
+
+      <nav class="tabs" role="tablist" aria-label="Workbench views">
+        <button class="tab is-active" role="tab" aria-selected="true" aria-controls="view-calculator" data-tab="calculator" id="tab-btn-calculator" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="10" x2="10" y2="10"/>
+            <line x1="14" y1="10" x2="16" y2="10"/>
+            <line x1="8" y1="14" x2="10" y2="14"/>
+            <line x1="14" y1="14" x2="16" y2="14"/>
+            <line x1="8" y1="18" x2="16" y2="18"/>
+          </svg>
+          <span data-i18n="navCalculator">收款测算</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="view-checklist" data-tab="checklist" id="tab-btn-checklist" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span data-i18n="navChecklist">首发工作区</span>
+          <span class="tab__badge" id="nav-checklist-badge">0/24</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="view-generator" data-tab="generator" id="tab-btn-generator" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.6L19.5 10l-4.5 3.6L16.4 19 12 15.8 7.6 19 9 13.6 4.5 10l5.6-1.4z"/>
+          </svg>
+          <span data-i18n="navGenerator">文案与法务</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="view-pricing" data-tab="pricing" id="tab-btn-pricing" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          <span data-i18n="navPricing">定价与问答</span>
+        </button>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="icon-btn theme-btn" id="btn-theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/>
+            <line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="4" y2="12"/>
+            <line x1="20" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language and currency toggle">
+          <button class="lang-btn is-active" data-lang="zh" id="btn-lang-zh" type="button">中文 ¥</button>
+          <button class="lang-btn" data-lang="en" id="btn-lang-en" type="button">EN $</button>
+        </div>
+
+        <button class="license-pill is-free" id="btn-open-checkout" type="button">
+          <svg class="license-pill__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span id="license-badge-text">升级 Pro · ¥69</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Persistent 2026 Industry Compliance Notice -->
+    <section class="alert-banner" role="alert" aria-live="polite">
+      <div class="alert-banner__icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="alert-banner__content">
+        <strong data-i18n="lsAlertTitle">2026 行业收款避坑公告：Lemon Squeezy 停止新开户并排期关停</strong>
+        <span data-i18n="lsAlertBody">Lemon Squeezy 已于 2026-11-16 关闭新卖家注册，并将于 2027-03-31 彻底停止旧店铺交易与订阅续费。请出海开发者优先选用 Polar.sh、Creem 或 Paddle。</span>
+      </div>
+      <div class="alert-banner__meta">
+        <span class="chip chip--rose" data-i18n="lsAlertTag">停止接入 · 建议迁移</span>
+      </div>
+    </section>
+
+    <!-- Print-Only Executive CFO Header -->
+    <div class="print-header" aria-hidden="true">
+      <div class="print-header__title">SoloPay &amp; LaunchKit — 单笔经济与回款审计报告</div>
+      <div class="print-header__meta" id="print-report-meta">SoloForge Labs · FX 1 USD = 7.20 CNY</div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 1: #calculator — Fee Calculator & 12-Month Cashflow Engine  -->
+    <!-- ================================================================ -->
+    <section class="panel-view is-active" id="view-calculator" role="tabpanel" aria-labelledby="tab-btn-calculator">
+      <div class="hero">
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span class="chip chip--emerald" data-i18n="heroBadge">v1.0 正式版 · 100% 离线精确测算</span>
+            <span class="fx-tag" id="fx-display">1 USD = 7.20 CNY</span>
+          </div>
+          <h1 data-i18n="calcTitle">2026 双轨收款净到手与现金流模拟台</h1>
+          <p class="hero__desc" data-i18n="calcSubtitle">横向拆解国内 4 大通道与出海 4 大通道的交易扣费、单笔固定费、0.3% 结汇损耗与退款拒付压力，模拟 12 个月累计净现金流与主体维护临界交叉点。</p>
+        </div>
+        <div class="hero__presets">
+          <div class="preset-label" data-i18n="presetLabel">快捷加载 PPP 定价阶梯</div>
+          <div class="preset-group">
+            <button class="preset-btn is-active" data-preset="l1" type="button">L1 · ¥69 / $29</button>
+            <button class="preset-btn" data-preset="l2" type="button">L2 · ¥299 / $99</button>
+            <button class="preset-btn" data-preset="l3" type="button">L3 · ¥1,999 / $499</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card__head">
+            <span class="kpi-card__label" data-i18n="kpiBestCn">国内最优净到手率</span>
+            <svg class="kpi-card__icon text-emerald" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <div class="kpi-card__value text-emerald" id="kpi-best-cn-rate">99.40%</div>
+          <div class="kpi-card__sub" id="kpi-best-cn-sub">微信/支付宝特约 · ¥68.59/单</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__head">
+            <span class="kpi-card__label" data-i18n="kpiBestGl">出海 MoR 最优净到手</span>
+            <svg class="kpi-card__icon text-sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="kpi-card__value text-sky" id="kpi-best-gl-rate">93.44%</div>
+          <div class="kpi-card__sub" id="kpi-best-gl-sub">Creem · $27.10/单 (≈ ¥195.10)</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__head">
+            <span class="kpi-card__label" data-i18n="kpiBreakeven">固定成本回本单数</span>
+            <svg class="kpi-card__icon text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </div>
+          <div class="kpi-card__value" id="kpi-breakeven">2 单</div>
+          <div class="kpi-card__sub" id="kpi-breakeven-sub">按国内最优终态通道折算</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__head">
+            <span class="kpi-card__label" data-i18n="kpiRetention">预期实际留存 / 红线</span>
+            <svg class="kpi-card__icon text-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="kpi-card__value text-amber" id="kpi-retention-val">¥6,858.60</div>
+          <div class="kpi-card__sub" id="kpi-retention-sub">月固定红线 ≤ ¥120 (盈余安全)</div>
+        </div>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="card control-bar">
+        <div class="control-grid">
+          <label class="field" for="input-price">
+            <span class="field__label" id="label-price">客单价 (CNY ¥)</span>
+            <div class="input-wrap">
+              <span class="input-prefix" id="prefix-price">¥</span>
+              <input type="number" id="input-price" value="69" min="1" step="1" />
+            </div>
+          </label>
+          <label class="field" for="input-sales">
+            <span class="field__label" data-i18n="labelSales">预期月销量 (单)</span>
+            <div class="input-wrap">
+              <input type="number" id="input-sales" value="100" min="1" max="100000" step="1" />
+              <span class="input-suffix" data-i18n="unitOrders">单</span>
+            </div>
+          </label>
+          <label class="field" for="input-fixed-cost">
+            <span class="field__label" id="label-fixed-cost">月固定成本 (CNY ¥)</span>
+            <div class="input-wrap">
+              <span class="input-prefix" id="prefix-fixed">¥</span>
+              <input type="number" id="input-fixed-cost" value="120" min="0" step="1" />
+            </div>
+          </label>
+          <div class="field">
+            <span class="field__label" data-i18n="labelMarket">通道筛选</span>
+            <div class="seg-filter" role="group" aria-label="Filter payment market">
+              <button class="seg-btn is-active" data-market="all" type="button" data-i18n="filterAll">全部 (8)</button>
+              <button class="seg-btn" data-market="cn" type="button" data-i18n="filterCn">国内 (4)</button>
+              <button class="seg-btn" data-market="gl" type="button" data-i18n="filterGl">出海 (4)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Refund / Chargeback Stress Slider -->
+        <div class="stress-row">
+          <div class="stress-row__main">
+            <div class="stress-row__label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span data-i18n="refundSliderLabel">退款 / 拒付压力测试滑块</span>
+              <span class="stress-value" id="refund-rate-display">0.0%</span>
+            </div>
+            <input type="range" id="input-refund-rate" min="0" max="10" step="0.1" value="0" aria-label="Refund and chargeback loss rate" />
+            <div class="stress-ticks" aria-hidden="true">
+              <span>0%</span>
+              <span class="tick-warn">0.75% MoR</span>
+              <span>2.5%</span>
+              <span>5%</span>
+              <span>10%</span>
+            </div>
+          </div>
+          <div class="stress-note" id="refund-risk-alert" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="refund-risk-text">拒付/退款率已超过 0.75% 国际卡风控警戒线，可能触发 MoR 人工审核或结算冻结，建议优化退款政策并保留清晰账单描述。</span>
+          </div>
+        </div>
+
+        <!-- PPP Suggestion & Share Bar -->
+        <div class="dual-price-hint">
+          <div class="dual-price-hint__text" id="dual-price-hint"></div>
+          <div class="dual-price-hint__actions">
+            <button class="btn btn--ghost btn--sm" id="btn-sync-fx" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+              <span data-i18n="syncFxBtn">按 7.20 同步对标价</span>
+            </button>
+            <button class="btn btn--secondary btn--sm" id="btn-share-calc" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <span data-i18n="shareCalcBtn">复制测算分享链接</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Month Cumulative Cashflow & LLC Crossover SVG Chart -->
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 data-i18n="cashflowTitle">12 个月累计净现金流与美国 LLC ($400/年) 临界交叉图</h2>
+            <p class="card__sub" data-i18n="cashflowSub">直观对比 Polar.sh、Creem 与「美国 LLC + Stripe (含 $400/年主体维护摊销)」在当前客单价与销量下的 12 个月累计净留存</p>
+          </div>
+          <span class="chip chip--sky" id="crossover-summary-chip">计算中...</span>
+        </div>
+        <div class="cashflow-legend" id="cashflow-legend">
+          <span class="legend-item"><span class="legend-dot legend-dot--sky"></span>Polar.sh (MoR)</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--emerald"></span>Creem (MoR)</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--amber"></span>Stripe US LLC (-$400/年)</span>
+        </div>
+        <div class="svg-chart-wrap" id="cashflow-chart-wrap">
+          <svg id="cashflow-svg" class="cashflow-svg" viewBox="0 0 860 310" role="img" aria-label="12-month cumulative net cashflow comparison chart"></svg>
+          <div class="chart-tooltip" id="cashflow-tooltip" hidden></div>
+        </div>
+        <div class="cashflow-insight" id="cashflow-insight"></div>
+      </div>
+
+      <!-- Horizontal Net Rate Bar Chart -->
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 data-i18n="chartTitle">8 大通道基准净到手率横向对比</h2>
+            <p class="card__sub" data-i18n="chartSub">标准单笔口径（不含退款滑块）：已计入平台费率、国际卡/税务缓冲、单笔固定费及 0.3% 跨境结汇损耗</p>
+          </div>
+          <span class="chip chip--muted" data-i18n="chartUnit">基准越高越优</span>
+        </div>
+        <div class="rate-chart" id="rate-chart"></div>
+      </div>
+
+      <!-- Full 8-Channel Breakdown Table -->
+      <div class="card table-card">
+        <div class="card__head">
+          <div>
+            <h2 data-i18n="tableTitle">8 大收款通道全量费用拆解表</h2>
+            <p class="card__sub" data-i18n="tableSub">参数与 SoloForge Labs 2026 官方财务口径精确一致；基础费率列不受退款压力滑块影响，确保对账基准不变</p>
+          </div>
+          <div class="table-actions no-print">
+            <button class="btn btn--ghost btn--sm" id="btn-export-calc-csv" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="exportCsv">导出 CSV</span>
+            </button>
+            <button class="btn btn--secondary btn--sm" id="btn-export-cfo-md" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span id="cfo-md-btn-label" data-i18n="exportCfoLocked">CFO 审计报告 (.md) · Pro</span>
+            </button>
+            <button class="btn btn--ghost btn--sm" id="btn-print-cfo" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-i18n="printPdf">打印 / PDF</span>
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thChannel">通道与阶段推荐</th>
+                <th class="num" data-i18n="thGross">客单价</th>
+                <th class="num" data-i18n="thChannelFee">交易扣费</th>
+                <th class="num" data-i18n="thFixedFee">单笔固定</th>
+                <th class="num" data-i18n="thFxFee">结汇损耗</th>
+                <th class="num" data-i18n="thNet">基准净到手</th>
+                <th data-i18n="thNetRate">净到手率</th>
+                <th class="num" data-i18n="thRetained">含退款预期实留</th>
+                <th class="num" data-i18n="thMonthlyNet">预期月净回款</th>
+                <th class="num" data-i18n="thBreakeven">回本单数</th>
+              </tr>
+            </thead>
+            <tbody id="channel-table-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footnote">
+          <span class="dot-note dot-note--amber" aria-hidden="true"></span>
+          <span data-i18n="llcFootnote">说明：stripe_llc（美国 LLC + Mercury + Stripe + Tax）严禁个人裸连，通常建议月流水超过 $5,000 后再考虑迁移；「预期月净回款」副行已扣减 $33.33/月（$400/年）主体维护成本摊销。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: #checklist — Multi-Project Launch Readiness Workspace    -->
+    <!-- ================================================================ -->
+    <section class="panel-view" id="view-checklist" role="tabpanel" aria-labelledby="tab-btn-checklist" hidden>
+      <div class="hero hero--compact">
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span class="chip chip--sky" data-i18n="checkBadge">多项目工作区 · 浏览器本地持久化</span>
+          </div>
+          <h1 data-i18n="checkTitle">独立产品双轨首发准备度工作区</h1>
+          <p class="hero__desc" data-i18n="checkSubtitle">按项目独立管理 4 大阶段 24 项双轨上线检查单，内置 P0 阻断门禁加权评分、行内备注与 Pro 专属 JSON 备份恢复。</p>
+        </div>
+        <div class="hero__actions">
+          <button class="btn btn--secondary btn--sm" id="btn-export-checklist" type="button" data-i18n="exportCheckMd">导出报告 (.md)</button>
+          <button class="btn btn--ghost btn--sm" id="btn-export-workspace-json" type="button" data-i18n="exportWorkspaceJsonLocked">备份工作区 (.json) · Pro</button>
+          <button class="btn btn--ghost btn--sm" id="btn-import-workspace-json" type="button" data-i18n="importWorkspaceJsonLocked">导入恢复 · Pro</button>
+          <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+        </div>
+      </div>
+
+      <!-- Multi-Project Switcher Bar -->
+      <div class="card project-bar">
+        <div class="project-bar__left">
+          <label class="project-label" for="project-select">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span data-i18n="activeProjectLabel">当前项目</span>
+          </label>
+          <select id="project-select" class="project-select"></select>
+        </div>
+        <div class="project-bar__actions">
+          <button class="btn btn--secondary btn--sm" id="btn-proj-new" type="button" data-i18n="projNew">+ 新建项目</button>
+          <button class="btn btn--ghost btn--sm" id="btn-proj-rename" type="button" data-i18n="projRename">重命名</button>
+          <button class="btn btn--ghost btn--sm btn--danger-ghost" id="btn-proj-delete" type="button" data-i18n="projDelete">删除</button>
+          <button class="btn btn--ghost btn--sm" id="btn-reset-checklist" type="button" data-i18n="resetChecklist">重置当前</button>
+        </div>
+      </div>
+
+      <!-- Inline Project Form Drawer -->
+      <div class="card project-drawer" id="project-drawer" hidden>
+        <div class="project-drawer__inner">
+          <label class="field project-drawer__field">
+            <span class="field__label" id="project-drawer-label">项目名称</span>
+            <input type="text" id="project-drawer-input" placeholder="例如：AI SaaS 出海首发 v1" maxlength="60" />
+          </label>
+          <div class="project-drawer__actions">
+            <button class="btn btn--primary btn--sm" id="btn-project-drawer-save" type="button" data-i18n="btnSave">保存</button>
+            <button class="btn btn--ghost btn--sm" id="btn-project-drawer-cancel" type="button" data-i18n="btnCancel">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 0-100 Readiness Gate Dashboard -->
+      <div class="card gate-dashboard">
+        <div class="gate-dashboard__ring-col">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Launch readiness score">
+              <circle class="score-ring__track" cx="56" cy="56" r="46" stroke-width="9" fill="none"/>
+              <circle class="score-ring__progress" id="score-ring-circle" cx="56" cy="56" r="46" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03"/>
+            </svg>
+            <div class="score-ring__center">
+              <span class="score-ring__val" id="checklist-score">0</span>
+              <span class="score-ring__unit">/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-dashboard__info">
+          <div class="gate-dashboard__top">
+            <div>
+              <div class="progress-overview__label" data-i18n="overallProgress">上线门禁加权就绪度（P0 权重 ×3，P1 权重 ×1）</div>
+              <div class="progress-overview__stats">
+                <span class="big-num" id="checklist-percent">0%</span>
+                <span class="muted" id="checklist-count-label">已完成 0 / 24 项</span>
+                <span class="chip chip--muted" id="checklist-p0-chip">P0: 0/14</span>
+              </div>
+            </div>
+            <div class="filter-row">
+              <button class="seg-btn is-active" data-check-filter="all" type="button" data-i18n="cFilterAll">全部</button>
+              <button class="seg-btn" data-check-filter="todo" type="button" data-i18n="cFilterTodo">未完成</button>
+              <button class="seg-btn" data-check-filter="done" type="button" data-i18n="cFilterDone">已完成</button>
+              <button class="seg-btn" data-check-filter="p0" type="button" data-i18n="cFilterP0">仅 P0</button>
+            </div>
+          </div>
+
+          <div class="gate-status-banner is-blocked" id="gate-status-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="gate-status-text">门禁未放行：仍有 14 项 P0 阻断项未完成，暂不建议正式对外收款或发帖。</span>
+          </div>
+
+          <div class="group-pills" id="checklist-group-summary"></div>
+        </div>
+      </div>
+
+      <div class="checklist-groups" id="checklist-groups"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 3: #generator — 8-Channel Copy & Legal HTML Generator       -->
+    <!-- ================================================================ -->
+    <section class="panel-view" id="view-generator" role="tabpanel" aria-labelledby="tab-btn-generator" hidden>
+      <div class="hero hero--compact">
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span class="chip chip--emerald" data-i18n="genBadge">3 种调性 × 8 大渠道 + 独立法务网页</span>
+            <span class="chip chip--amber" data-i18n="byokChip">可选 BYOK 直连增强</span>
+          </div>
+          <h1 data-i18n="genTitle">多平台首发文案与 MoR 独立法务生成器</h1>
+          <p class="hero__desc" data-i18n="genSubtitle">一次录入产品参数，按三种高转化调性裂变 8 大国内外渠道文案；Pro 专属一键生成并下载 3 个独立可用的 MoR KYC 过审法务 HTML 网页。</p>
+        </div>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="btn-export-bundle" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="bundle-btn-label" data-i18n="exportBundleLocked">导出全部 Bundle (.md/.json) · Pro</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="generator-layout">
+        <!-- Input Sidebar -->
+        <aside class="card generator-form">
+          <div class="card__head card__head--tight">
+            <h2 data-i18n="genInputTitle">产品与法务参数</h2>
+            <button class="link-btn" id="btn-fill-sample" type="button" data-i18n="fillSample">恢复默认值</button>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <span class="field__label" data-i18n="toneLabel">文案切入调性</span>
+              <div class="seg-filter seg-filter--tone" role="group" aria-label="Copywriting tone">
+                <button class="seg-btn is-active" data-tone="data" type="button" data-i18n="toneData">数据算账</button>
+                <button class="seg-btn" data-tone="story" type="button" data-i18n="toneStory">踩坑故事</button>
+                <button class="seg-btn" data-tone="geek" type="button" data-i18n="toneGeek">极客架构</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field__label" data-i18n="fProdName">产品名称</span>
+              <input type="text" id="gen-name" value="SoloPay & LaunchKit" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="fEntity">主体 / 品牌名 (法务页用)</span>
+              <input type="text" id="gen-entity" value="SoloForge Labs" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="fTagline">一句话卖点 (Pitch)</span>
+              <textarea id="gen-tagline" rows="3">2026 国内外 8 大收款通道净到手测算 + 12 个月现金流模拟 + MoR 独立法务网页生成器，纯静态离线可用。</textarea>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="fAudience">目标人群</span>
+              <input type="text" id="gen-audience" value="独立开发者 / 一人公司 / 出海创客" />
+            </label>
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field__label" data-i18n="fPriceCn">国内定价</span>
+                <input type="text" id="gen-price-cn" value="¥69 买断" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="fPriceGl">出海定价</span>
+                <input type="text" id="gen-price-gl" value="$29 One-time" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field__label" data-i18n="fDomain">产品域名 / 网址</span>
+                <input type="url" id="gen-url" value="https://solopay.soloforgelabs.com" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="fRefundDays">退款天数</span>
+                <input type="number" id="gen-refund-days" value="14" min="0" max="90" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label" data-i18n="fProof">差异化证据 / 避坑亮点</span>
+              <textarea id="gen-proof" rows="2">内置 Lemon Squeezy 2026-11-16 停新 / 2027-03-31 关停警示；纯静态托管零服务器负债，月基础设施成本 ≤ ¥120。</textarea>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="fEmail">支持邮箱 (法务页与收款用)</span>
+              <input type="email" id="gen-email" value="support@soloforgelabs.com" />
+            </label>
+
+            <button class="btn btn--secondary btn--full" id="btn-generate" type="button" data-i18n="btnGenerate">重新生成全部文案与法务页</button>
+          </div>
+
+          <!-- Optional BYOK Collapsible -->
+          <details class="byok-panel" id="byok-panel">
+            <summary class="byok-panel__summary">
+              <span data-i18n="byokTitle">BYOK AI 直连润色（可选 · OpenAI 兼容）</span>
+              <span class="chip chip--muted">Zero Server</span>
+            </summary>
+            <div class="byok-panel__body">
+              <p class="byok-note" data-i18n="byokNotice">浏览器直连你自己的 API Endpoint，SoloForge Labs 不经手、不存储任何 Key，默认仅保留于当前内存会话。</p>
+              <label class="field">
+                <span class="field__label">Base URL</span>
+                <input type="url" id="byok-base-url" value="https://api.openai.com/v1" placeholder="https://api.deepseek.com/v1" />
+              </label>
+              <label class="field">
+                <span class="field__label">Model</span>
+                <input type="text" id="byok-model" value="gpt-4o-mini" placeholder="deepseek-chat / gpt-4o-mini" />
+              </label>
+              <label class="field">
+                <span class="field__label">API Key</span>
+                <input type="password" id="byok-api-key" placeholder="sk-..." autocomplete="off" />
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="byok-persist" />
+                <span data-i18n="byokPersist">仅在本机浏览器 localStorage 记住 Key</span>
+              </label>
+              <button class="btn btn--primary btn--full btn--sm" id="btn-byok-enhance" type="button" data-i18n="btnByokRun">用 BYOK AI 润色当前渠道文案</button>
+              <div class="byok-status" id="byok-status" aria-live="polite"></div>
+            </div>
+          </details>
+        </aside>
+
+        <!-- Output Preview Panel -->
+        <div class="card generator-output">
+          <div class="output-tabs" role="tablist" aria-label="Platform copy outputs">
+            <button class="out-tab is-active" data-out="xiaohongshu" type="button">小红书分镜</button>
+            <button class="out-tab" data-out="wechat_article" type="button">公众号长文</button>
+            <button class="out-tab" data-out="jike_v2ex" type="button">即刻 / V2EX</button>
+            <button class="out-tab" data-out="producthunt" type="button">Product Hunt</button>
+            <button class="out-tab" data-out="hackernews" type="button">Show HN</button>
+            <button class="out-tab" data-out="reddit" type="button">Reddit 9:1</button>
+            <button class="out-tab" data-out="x_thread" type="button">X Thread (5)</button>
+            <button class="out-tab" data-out="launch_email" type="button">首发邮件</button>
+            <button class="out-tab out-tab--legal" data-out="legal_pages" type="button">
+              <span data-i18n="outLegalPages">独立法务网页</span>
+              <span class="mini-lock" id="legal-lock-tag">PRO</span>
+            </button>
+          </div>
+
+          <div class="output-toolbar">
+            <div class="output-meta" id="output-meta">平台原生结构 · 约 0 字</div>
+            <div class="output-actions" id="standard-output-actions">
+              <button class="btn btn--ghost btn--sm" id="btn-copy-output" type="button" data-i18n="btnCopy">复制当前</button>
+              <button class="btn btn--secondary btn--sm" id="btn-download-single" type="button" data-i18n="btnDownloadMd">下载 .md</button>
+            </div>
+          </div>
+
+          <div class="output-body-wrap">
+            <!-- Standard Text Preview -->
+            <pre class="output-preview" id="output-preview"></pre>
+
+            <!-- Dedicated X 5-Tweet Thread Cards -->
+            <div class="tweet-cards" id="tweet-cards" hidden></div>
+
+            <!-- Dedicated Pro Standalone Legal HTML Generator -->
+            <div class="legal-gen-panel" id="legal-gen-panel" hidden>
+              <div class="legal-gen-bar">
+                <div class="seg-filter" role="group" aria-label="Select legal page">
+                  <button class="seg-btn is-active" data-legal-doc="privacy" type="button">privacy.html</button>
+                  <button class="seg-btn" data-legal-doc="terms" type="button">terms.html</button>
+                  <button class="seg-btn" data-legal-doc="refund" type="button">refund.html</button>
+                </div>
+                <div class="legal-dl-group">
+                  <button class="btn btn--primary btn--sm" id="btn-dl-privacy" type="button">下载 privacy.html</button>
+                  <button class="btn btn--secondary btn--sm" id="btn-dl-terms" type="button">下载 terms.html</button>
+                  <button class="btn btn--secondary btn--sm" id="btn-dl-refund" type="button">下载 refund.html</button>
+                </div>
+              </div>
+              <div class="legal-gen-meta">
+                <span>零外部依赖 · 自适应暗/亮主题 · 内含中英双语合规条款，直接上传 Cloudflare Pages / Vercel 即可通过 Polar.sh、Creem、Paddle KYC 审核。</span>
+              </div>
+              <pre class="output-preview legal-source-preview" id="legal-source-preview"></pre>
+            </div>
+
+            <!-- Pro Gate Overlay -->
+            <div class="pro-gate-overlay" id="legal-gate" hidden>
+              <div class="pro-gate-box">
+                <div class="chip chip--amber">LaunchKit Pro</div>
+                <h3 data-i18n="gateTitle">解锁 MoR 过审独立法务网页生成器</h3>
+                <p data-i18n="gateBody">升级至 LaunchKit Pro（¥69 买断 / $29 One-time），一键将你的产品名、主体名、域名、支持邮箱与退款天数注入生成 3 份独立 HTML 合规网页（privacy.html / terms.html / refund.html）及全量 Bundle 导出。</p>
+                <button class="btn btn--primary" id="btn-gate-upgrade" type="button" data-i18n="gateBtn">查看购买选项 / 激活 Pro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 4: #pricing — Commercial Pricing, Matrix & FAQ              -->
+    <!-- ================================================================ -->
+    <section class="panel-view" id="view-pricing" role="tabpanel" aria-labelledby="tab-btn-pricing" hidden>
+      <div class="pricing-hero">
+        <span class="chip chip--emerald" data-i18n="pricingBadge">透明买断制 · 拒绝无限订阅税</span>
+        <h1 data-i18n="pricingTitle">一次买断，永久赋能你的独立商业化闭环</h1>
+        <p class="hero__desc" data-i18n="pricingSubtitle">按购买力平价（PPP）提供国内 ¥69 与出海 $29 双轨买断定价，无隐藏续费、无账号锁定，ECDSA P-256 离线公钥永久可用。</p>
+      </div>
+
+      <!-- Pricing Tier Cards -->
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-card__head">
+            <span class="chip chip--muted">FREE</span>
+            <h2 data-i18n="tierFreeName">社区基础版</h2>
+            <p class="muted" data-i18n="tierFreeDesc">适合正在算账评估、规划首个产品的独立开发者。</p>
+          </div>
+          <div class="price-card__price">
+            <span class="price-card__val" id="tier-free-price">¥0</span>
+            <span class="price-card__cycle" data-i18n="tierFreeCycle">永久免费 · 无需注册</span>
+          </div>
+          <ul class="price-card__list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="freeF1">8 大国内外收款通道精确测算与 CSV 导出</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="freeF2">退款/拒付滑块与 12 个月现金流动态 SVG 折线图</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="freeF3">多项目首发检查单（24 项）与 .md 自检报告</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="freeF4">3 调性 × 8 渠道首发文案单篇复制与下载</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="freeF5">可选 BYOK 直连 AI 润色（零服务器中转）</span></li>
+          </ul>
+          <button class="btn btn--secondary btn--full" id="btn-pricing-try-free" type="button" data-i18n="btnUseFree">立即使用免费工作台</button>
+        </div>
+
+        <div class="price-card price-card--pro">
+          <div class="price-card__ribbon" data-i18n="recommendedTag">独立创客首选</div>
+          <div class="price-card__head">
+            <span class="chip chip--emerald">PRO · ONE-TIME</span>
+            <h2 data-i18n="tierProName">LaunchKit Pro</h2>
+            <p class="muted" data-i18n="tierProDesc">直接交付可用于 MoR KYC 审核与商业发布的全套资产。</p>
+          </div>
+          <div class="price-card__price">
+            <span class="price-card__val text-emerald" id="tier-pro-price">¥69</span>
+            <span class="price-card__alt" id="tier-pro-alt">出海 $29 One-time</span>
+            <span class="price-card__cycle" data-i18n="tierProCycle">一次性买断 · 终身 v1.x 更新</span>
+          </div>
+          <ul class="price-card__list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF1">包含社区基础版全部能力与离线 PWA</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF2">MoR 过审独立法务网页生成器（privacy / terms / refund.html）</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF3">CFO 单笔经济与回款审计报告导出（.md + 打印 PDF）</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF4">多项目工作区全量 JSON 备份导出与一键恢复</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF5">8 渠道全量 Launch Bundle 一键打包导出（.md + .json）</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="proF6">ECDSA P-256 离线签名 License Key，14 天公平退款保障</span></li>
+          </ul>
+          <button class="btn btn--primary btn--full" id="btn-pricing-buy-pro" type="button" data-i18n="btnBuyPro">立即获取 LaunchKit Pro</button>
+        </div>
+      </div>
+
+      <!-- 3 Commercial Trust Pillars -->
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3 data-i18n="trust1Title">为什么坚持一次性买断制？</h3>
+          <p data-i18n="trust1Body">零后端数据库、零 Token 转售成本、零服务器负债。我们无需靠月费绑架你，省下的运维成本全部让利为极简买断价。</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 data-i18n="trust2Title">14 天公平退款保障</h3>
+          <p data-i18n="trust2Body">购后 14 天内若功能不符合预期或存在严重兼容问题，发送订单号至 support@soloforgelabs.com 即可申请人工复核并原路退回。</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 data-i18n="trust3Title">ECDSA 非对称离线永久可用</h3>
+          <p data-i18n="trust3Body">授权码采用浏览器原生 Web Crypto ECDSA P-256 公钥验签，即便未来断网或停止任何云服务，已签发的授权仍永久有效。</p>
+        </div>
+      </div>
+
+      <!-- Feature Comparison Matrix -->
+      <div class="card table-card">
+        <div class="card__head">
+          <div>
+            <h2 data-i18n="matrixTitle">完整权益对比矩阵</h2>
+            <p class="card__sub" data-i18n="matrixSub">清晰透明的功能边界，所见即所得</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="matColFeature">功能模块</th>
+                <th class="center">Free</th>
+                <th class="center text-emerald">LaunchKit Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>8 大收款通道费率拆解 &amp; CSV 导出</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td>退款/拒付滑块 &amp; 12 个月现金流动态 SVG 图</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td>测算参数 URL Hash 分享链接</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td>多项目首发准备度工作区（24 项 + 备注）</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td>单篇文案生成（3 调性 × 8 渠道）+ X Thread 计数卡</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td>可选 BYOK AI 直连润色（OpenAI 兼容）</td><td class="center">✓</td><td class="center text-emerald">✓</td></tr>
+              <tr><td><strong>CFO 单笔经济与回款审计报告 (.md + PDF 打印)</strong></td><td class="center muted">—</td><td class="center text-emerald"><strong>✓</strong></td></tr>
+              <tr><td><strong>多项目工作区 JSON 备份导出与导入恢复</strong></td><td class="center muted">—</td><td class="center text-emerald"><strong>✓</strong></td></tr>
+              <tr><td><strong>全量 Launch Bundle 一键导出 (.md + .json)</strong></td><td class="center muted">—</td><td class="center text-emerald"><strong>✓</strong></td></tr>
+              <tr><td><strong>MoR 独立法务 HTML 网页生成器 (3 份网页)</strong></td><td class="center muted">—</td><td class="center text-emerald"><strong>✓</strong></td></tr>
+              <tr><td>后续 v1.x 通道费率与合规模板更新</td><td class="center">基础同步</td><td class="center text-emerald"><strong>终身优先</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 Collapsible Commercial FAQs -->
+      <div class="card faq-card">
+        <div class="card__head">
+          <h2 data-i18n="faqTitle">常见问题 (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>购买后激活码如何发放？</summary>
+            <p>海外通过 Polar.sh 或 Creem 完成支付后，系统通过签名 Webhook 自动签发以 <code>SLK1.</code> 开头的 ECDSA P-256 授权码并发送至下单邮箱；国内下单或预售登记通道将在核实付款后由 <code>support@soloforgelabs.com</code> 人工/自动发送。</p>
+          </details>
+          <details class="faq-item">
+            <summary>更换电脑、重装系统或清理浏览器缓存怎么办？</summary>
+            <p>本授权不绑定硬件指纹或设备数量上限（仅限个人或单一授权主体合理自用）。只需妥善保存你的 <code>SLK1.</code> 授权邮件，在新浏览器点击右上角「升级 Pro」粘贴激活即可瞬间恢复。建议定期使用 Pro 专属的 JSON 备份导出你的检查单工作区。</p>
+          </details>
+          <details class="faq-item">
+            <summary>是否提供发票或正式收据？</summary>
+            <p>出海轨道（Polar.sh / Creem）作为 Merchant of Record（记录商户），会在付款后自动开具符合全球 VAT/GST/销售税规范的 PDF Invoice 收据；国内轨道可根据订单号联系 <code>support@soloforgelabs.com</code> 获取电子收据或开票指引。</p>
+          </details>
+          <details class="faq-item">
+            <summary>填写的 BYOK API Key 是否安全？会经过你们服务器吗？</summary>
+            <p>不会。SoloPay &amp; LaunchKit 为纯静态前端架构，BYOK 请求由你的浏览器直接发送至你指定的 HTTPS 端点，不经由 SoloForge Labs 任何服务器。API Key 默认仅保留在当前标签页内存，仅当你主动勾选「记住 Key」时才存于本机 <code>localStorage</code>。</p>
+          </details>
+          <details class="faq-item">
+            <summary>LaunchKit Pro 与进阶自动化套件是什么关系？</summary>
+            <p>LaunchKit Pro 聚焦「算清账、过 KYC、发好首发」的轻量化 Web 交付工具（¥69 / $29 买断）。若你需要多代理协作流程模板、深度财务脚本或企业级定制化支持，可关注 SoloForge Labs 后续推出的进阶工程化套件。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Lemon Squeezy 即将停服，我的产品应该迁移到哪个通道？</summary>
+            <p>Lemon Squeezy 已于 2026-11-16 关闭新卖家注册，并将于 2027-03-31 停止旧店铺交易与订阅续费。独立开发者新产品优先推荐 <strong>Polar.sh</strong>（原生 License Key 与开发者体验极佳）或 <strong>Creem</strong>（轻量低费率）；企业 B2B 强发票需求推荐 <strong>Paddle</strong>。可直接使用上方测算台对比三者精确到手率。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Commercial Footer -->
+  <footer class="footer no-print">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>SoloForge Labs</strong> · <span data-i18n="footerMission">用确定性的 AI 系统与零边际成本微工具武装一人公司。</span>
+      </div>
+      <nav class="footer__links" aria-label="Legal and support links">
+        <a href="./privacy.html" data-i18n="linkPrivacy">隐私政策</a>
+        <a href="./terms.html" data-i18n="linkTerms">服务条款</a>
+        <a href="./refund.html" data-i18n="linkRefund">退款保障</a>
+        <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>
+      </nav>
+    </div>
+    <div class="container footer__meta">
+      <span data-i18n="footerNote">SoloPay &amp; LaunchKit v1.0 · FX 1 USD = 7.20 CNY · 离线可用 · 数据仅存本地浏览器</span>
+    </div>
+  </footer>
+
+  <!-- Commercial Checkout & ECDSA P-256 License Activation Modal -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+      <div class="modal__header">
+        <div>
+          <span class="chip chip--emerald" data-i18n="modalTag">双轨 PPP 买断制 · 终身 v1.x 更新</span>
+          <h2 id="checkout-modal-title" data-i18n="modalTitle">升级 SoloPay &amp; LaunchKit Pro</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-modal" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal-price-row">
+          <div class="price-box price-box--cn">
+            <div class="price-box__region" data-i18n="routeCnTitle">国内买断轨道 (CNY)</div>
+            <div class="price-box__amount">¥69 <span data-i18n="oneTimeCn">一次性</span></div>
+            <p class="price-box__desc" data-i18n="routeCnDesc">解锁独立法务网页生成器、CFO 审计报告、工作区备份与全部 Bundle 导出。</p>
+            <div class="route-btns">
+              <button class="btn btn--secondary btn--sm route-btn" data-route="mianbaoduo" type="button">面包多收银台</button>
+              <button class="btn btn--ghost btn--sm route-btn" data-route="wechat_merchant" type="button">微信特约商户</button>
+            </div>
+          </div>
+
+          <div class="price-box price-box--gl">
+            <div class="price-box__region" data-i18n="routeGlTitle">出海买断轨道 (USD)</div>
+            <div class="price-box__amount">$29 <span>One-time</span></div>
+            <p class="price-box__desc" data-i18n="routeGlDesc">全球 MoR 自动处理 VAT/销售税并签发官方 ECDSA P-256 授权码。</p>
+            <div class="route-btns">
+              <button class="btn btn--primary btn--sm route-btn" data-route="polar" type="button">Polar.sh MoR</button>
+              <button class="btn btn--ghost btn--sm route-btn" data-route="creem" type="button">Creem MoR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Order Onboarding Panel (shown when checkoutUrls[route] is empty) -->
+        <div class="order-guide-panel" id="order-guide-panel" hidden>
+          <div class="order-guide-panel__head">
+            <strong id="order-guide-title">订单开通与即时发码指引</strong>
+            <button class="link-btn" id="btn-close-order-guide" type="button">收起</button>
+          </div>
+          <p class="order-guide-panel__body" id="order-guide-body">
+            当前收款直链正在进行最终商户切换，你可通过邮件直接登记开通，我们将在 2 小时内（工作日）核实并发送官方签名授权码。
+          </p>
+          <div class="order-guide-panel__actions">
+            <button class="btn btn--primary btn--sm" id="btn-copy-order-email" type="button">复制开通登记邮件模板</button>
+            <a class="btn btn--ghost btn--sm" id="link-mailto-order" href="mailto:support@soloforgelabs.com">打开邮件客户端</a>
+          </div>
+        </div>
+
+        <div class="modal-ls-note" data-i18n="modalLsNote">注：因 Lemon Squeezy 已于 2026-11-16 关闭新卖家注册并将于 2027-03-31 停服，本产品出海收银仅支持 Polar.sh 与 Creem 等合规 MoR 通道。</div>
+
+        <!-- ECDSA P-256 License Verification Section -->
+        <div class="license-box">
+          <div class="license-box__head">
+            <h3 data-i18n="licBoxTitle">已有正式授权码？验证并激活 Pro</h3>
+            <span class="chip chip--muted">ECDSA P-256</span>
+          </div>
+
+          <div id="license-form-view">
+            <div class="license-form-grid">
+              <label class="field">
+                <span class="field__label" data-i18n="licInputLabel">授权码 (License Key)</span>
+                <input type="text" id="input-license-key" placeholder="SLK1.••••••.••••••" autocomplete="off" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="licEmailLabel">购买邮箱（可选，用于绑定校验）</span>
+                <input type="email" id="input-license-email" placeholder="you@domain.com" autocomplete="email" />
+              </label>
+            </div>
+            <div class="license-submit-row">
+              <button class="btn btn--primary" id="btn-activate-license" type="button">
+                <span id="btn-activate-text" data-i18n="btnActivate">验证并激活 Pro</span>
+              </button>
+              <span class="muted license-algo-note" id="verify-mode-note">浏览器 Web Crypto 离线公钥验签</span>
+            </div>
+            <div class="license-status" id="license-feedback" aria-live="polite"></div>
+          </div>
+
+          <!-- Active License Details Card -->
+          <div class="license-active-card" id="license-active-card" hidden>
+            <div class="license-active-card__head">
+              <span class="chip chip--emerald">PRO LICENSE VERIFIED</span>
+              <span class="license-verify-badge" id="lic-detail-mode">离线公钥签名验证</span>
+            </div>
+            <dl class="license-meta-grid">
+              <div><dt>授权档位</dt><dd id="lic-detail-tier">pro</dd></div>
+              <div><dt>订单号</dt><dd id="lic-detail-order">—</dd></div>
+              <div><dt>签发渠道</dt><dd id="lic-detail-channel">—</dd></div>
+              <div><dt>签发日期</dt><dd id="lic-detail-iat">—</dd></div>
+            </dl>
+            <div class="license-active-card__foot">
+              <span class="muted">本授权码已安全保存于当前浏览器本地存储。</span>
+              <button class="btn btn--ghost btn--sm btn--danger-ghost" id="btn-deactivate-license" type="button" data-i18n="btnDeactivate">解除本机绑定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
