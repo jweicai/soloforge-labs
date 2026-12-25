@@ -11,7 +11,7 @@
     brandName: 'LuminaSign Studio',
     tagline: 'Commercial Custom LED & Backlit Signage · Direct to Door',
     companyName: 'SoloForge Labs',
-    version: '1.0.0',
+    version: '1.2.0',
     currency: 'USD',
     currencySymbol: '$',
     supportEmail: 'support@soloforgelabs.com',
@@ -169,10 +169,10 @@
     ]),
 
     walls: Object.freeze([
-      Object.freeze({ id: 'espresso_brick', labelEn: 'Espresso Brick Café', labelZh: '复古砖墙咖啡馆' }),
-      Object.freeze({ id: 'warm_plaster', labelEn: 'Warm Plaster Salon', labelZh: '暖调肌理沙龙' }),
-      Object.freeze({ id: 'dark_concrete', labelEn: 'Dark Concrete Gym', labelZh: '暗灰水泥健身房' }),
-      Object.freeze({ id: 'midnight_slate', labelEn: 'Midnight Slate Boutique', labelZh: '午夜石板买手店' }),
+      Object.freeze({ id: 'espresso_brick', labelEn: 'Fluted Basalt', labelZh: '槽纹玄武岩' }),
+      Object.freeze({ id: 'warm_plaster', labelEn: 'Warm Plaster', labelZh: '暖调石灰岩' }),
+      Object.freeze({ id: 'dark_concrete', labelEn: 'Raw Microcement', labelZh: '冷灰微水泥' }),
+      Object.freeze({ id: 'midnight_slate', labelEn: 'Espresso Oak', labelZh: '烟熏橡木格栅' }),
     ]),
 
     skuPrices: Object.freeze({

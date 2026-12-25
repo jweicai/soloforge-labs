@@ -1142,6 +1142,14 @@
       btnPrintSingle: '打印 / 导出矢量 PDF',
       labelParamsTitle: '标签参数与法定信息',
       btnResetSample: '重置标准示例',
+      tplBarTitle: '一键行业 SKU 模板（自动配置 6 语种警示语 · Code-128B · ISO QR · Triman）',
+      tplBarHint: '秒级预览',
+      tplUsbcTitle: 'USB-C 快充线 · CE',
+      tplUsbcMeta: '带电 3C · WEEE + CE + QR',
+      tplBabyTitle: '母婴硅胶餐具 · FR Triman',
+      tplBabyMeta: '食品接触 · PP 5 + Triman',
+      tplBeautyTitle: '便携美容仪 · WEEE+CE',
+      tplBeautyMeta: '个护带电 · WEEE+CE+Triman',
       lblProductName: '产品名称 (Product Name)',
       lblSku: '条码 / SKU (Code-128B ASCII)',
       lblModel: '型号 (Model / Type)',
@@ -1179,6 +1187,7 @@
       e3Desc: '粘贴 Amazon / TikTok Shop / 独立站英文 Title、Bullet Points 或 Description，离线比对 220+ 真实高频踩雷词库，分级高亮并提供地道合规英文替换词与整改清单。',
       btnLoadSampleListing: '载入高危示例文案',
       btnExportTroMd: '导出整改清单 (.md)',
+      btnCopyTroChecklist: '一键复制安全整改清单',
       troInputTitle: '粘贴英文 Listing 文案（Title / Bullets / Description）',
       btnClear: '清空',
       btnScanNow: '立即扫描',
@@ -1260,6 +1269,14 @@
       btnPrintSingle: 'Print / Vector PDF',
       labelParamsTitle: 'Label Parameters & Regulatory Info',
       btnResetSample: 'Reset Sample',
+      tplBarTitle: 'One-Click Industry SKU Templates (6-Lang · Code-128B · ISO QR · Triman)',
+      tplBarHint: 'Instant preview',
+      tplUsbcTitle: 'USB-C Fast Cable · CE',
+      tplUsbcMeta: 'Electronics · WEEE + CE + QR',
+      tplBabyTitle: 'Baby Silicone Plate · FR Triman',
+      tplBabyMeta: 'Food-Contact · PP 5 + Triman',
+      tplBeautyTitle: 'Portable Beauty Wand · WEEE+CE',
+      tplBeautyMeta: 'Personal Care · WEEE+CE+Triman',
       lblProductName: 'Product Name',
       lblSku: 'Barcode / SKU (Code-128B ASCII)',
       lblModel: 'Model / Type',
@@ -1297,6 +1314,7 @@
       e3Desc: 'Paste your Amazon, TikTok Shop, or store English Title, Bullets, or Description to highlight 220+ risky terms with compliant English alternatives and a Markdown checklist export.',
       btnLoadSampleListing: 'Load Risky Sample',
       btnExportTroMd: 'Export Checklist (.md)',
+      btnCopyTroChecklist: 'Copy Safe Checklist',
       troInputTitle: 'Paste English Listing Copy (Title / Bullets / Description)',
       btnClear: 'Clear',
       btnScanNow: 'Scan Now',
@@ -1369,6 +1387,87 @@
     category: 'general',
     customWarning: '',
     traceUrl: 'https://docs.apexsmart.example/manual/cbo-m4',
+  };
+
+  const SKU_TEMPLATES = {
+    usbc: {
+      labelZh: 'USB-C 快充线 · CE',
+      labelEn: 'USB-C Fast Cable · CE',
+      productName: 'USB-C 100W Braided Fast Charging Cable (2m)',
+      sku: 'SF-USB-100W-2M',
+      model: 'CB-PD100-2M',
+      batch: 'LOT-2026W52-E',
+      origin: 'Made in China',
+      manufacturer: 'Shenzhen VoltCore Tech Co., Ltd. | Bldg C, Digital Park, Shenzhen 518101, CN | support@voltcore.example',
+      ecRep: 'EuroTrust Compliance GmbH | Friedrichstrasse 123, 10117 Berlin, DE | eurep@eurotrust-example.eu',
+      category: 'electronics',
+      customWarning: 'Max 20V/5A (100W PD) | Use with certified adapters only',
+      traceUrl: 'https://docs.voltcore.example/manual/cb-pd100',
+      recycleCode: 'PAP 21',
+      symbols: {
+        ce: true,
+        ukca: false,
+        weee: true,
+        recycle: true,
+        isoWarn: true,
+        age03: false,
+        ecRepBox: true,
+        triman: true,
+        qrCode: true,
+      },
+    },
+    baby: {
+      labelZh: '母婴硅胶餐具 · FR Triman',
+      labelEn: 'Baby Silicone Plate · FR Triman',
+      productName: 'Food-Grade Silicone Baby Divided Suction Plate',
+      sku: 'SF-BABY-PLT-02',
+      model: 'BB-SIL-02-SAGE',
+      batch: 'LOT-2026W52-B',
+      origin: 'Made in China',
+      manufacturer: 'Ningbo KindCare Baby Products Co., Ltd. | No.88 Jinshan Rd, Ningbo 315040, CN | care@kindcare.example',
+      ecRep: 'EuroTrust Compliance GmbH | Friedrichstrasse 123, 10117 Berlin, DE | eurep@eurotrust-example.eu',
+      category: 'general',
+      customWarning: 'Food-contact silicone (EU 1935/2004) | Use under adult supervision',
+      traceUrl: 'https://docs.kindcare.example/manual/bb-sil-02',
+      recycleCode: 'PP 5',
+      symbols: {
+        ce: false,
+        ukca: false,
+        weee: false,
+        recycle: true,
+        isoWarn: true,
+        age03: false,
+        ecRepBox: true,
+        triman: true,
+        qrCode: true,
+      },
+    },
+    beauty: {
+      labelZh: '便携美容仪 · WEEE+CE',
+      labelEn: 'Portable Beauty Wand · WEEE+CE',
+      productName: 'Portable Microcurrent Facial Beauty Wand',
+      sku: 'SF-BTY-MCW-09',
+      model: 'BT-MCW-900',
+      batch: 'LOT-2026W52-C',
+      origin: 'Made in China',
+      manufacturer: 'Guangzhou Lumina Care Instruments Ltd. | Rm 602, Tianhe Hub, Guangzhou 510620, CN | hello@luminacare.example',
+      ecRep: 'EuroTrust Compliance GmbH | Friedrichstrasse 123, 10117 Berlin, DE | eurep@eurotrust-example.eu',
+      category: 'electronics',
+      customWarning: 'Input: 5V DC 1A | Li-ion 800mAh | For external use only',
+      traceUrl: 'https://docs.luminacare.example/manual/bt-mcw-900',
+      recycleCode: 'PAP 21',
+      symbols: {
+        ce: true,
+        ukca: false,
+        weee: true,
+        recycle: true,
+        isoWarn: true,
+        age03: false,
+        ecRepBox: true,
+        triman: true,
+        qrCode: true,
+      },
+    },
   };
 
   const SAMPLE_TRO_CSV = [
@@ -1747,6 +1846,54 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
     };
   }
 
+  function applySkuTemplate(tplId) {
+    const tpl = SKU_TEMPLATES[tplId];
+    if (!tpl) return;
+    document.getElementById('fProductName').value = tpl.productName;
+    document.getElementById('fSku').value = tpl.sku;
+    document.getElementById('fModel').value = tpl.model;
+    document.getElementById('fBatch').value = tpl.batch;
+    document.getElementById('fOrigin').value = tpl.origin;
+    document.getElementById('fManufacturer').value = tpl.manufacturer;
+    document.getElementById('fEcRep').value = tpl.ecRep;
+    document.getElementById('fCategory').value = tpl.category;
+    document.getElementById('fCustomWarning').value = tpl.customWarning;
+    const traceEl = document.getElementById('fTraceUrl');
+    if (traceEl) traceEl.value = tpl.traceUrl;
+
+    // Enable all 6 EU languages for complete preview
+    state.langs = [...LANG_ORDER];
+    document.querySelectorAll('#langCheckGroup input[type="checkbox"]').forEach((cb) => {
+      cb.checked = true;
+      cb.closest('.chip-check').classList.add('is-active');
+    });
+
+    // Apply symbol toggles
+    Object.keys(tpl.symbols).forEach((key) => {
+      state.symbols[key] = Boolean(tpl.symbols[key]);
+      const cb = document.querySelector(`#symbolCheckGroup input[value="${key}"]`);
+      if (cb) {
+        cb.checked = Boolean(tpl.symbols[key]);
+        cb.closest('.chip-check').classList.toggle('is-active', cb.checked);
+      }
+    });
+
+    // Apply recycle code
+    state.recycleCode = tpl.recycleCode;
+    const recycleSel = document.getElementById('fRecycleCode');
+    if (recycleSel) recycleSel.value = tpl.recycleCode;
+
+    // Highlight active template button
+    document.querySelectorAll('#skuTemplateGroup .sku-tpl-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-sku-template') === tplId);
+    });
+
+    renderSinglePreview();
+    renderBatchGrid();
+    const label = state.lang === 'zh' ? tpl.labelZh : tpl.labelEn;
+    showToast(state.lang === 'zh' ? `已套用模板：${label}` : `Applied template: ${label}`);
+  }
+
   function renderSinglePreview() {
     const item = getSingleFormData();
     const opts = getRenderOptions();
@@ -2006,6 +2153,89 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
           <div class="finding-fix"><strong>${state.lang === 'zh' ? '推荐替换：' : 'Use instead:'}</strong> <span class="mono">${escapeHtml(f.replacement)}</span></div>
         </div>`;
     }).join('');
+  }
+
+  function buildTroChecklistText(report) {
+    const r = report || state.lastTroReport || scanListingText(document.getElementById('troInput').value);
+    const today = new Date().toISOString().slice(0, 10);
+    const isZh = state.lang === 'zh';
+    const lines = [
+      isZh
+        ? `[ComplianceMark GPSR Studio] Listing 安全整改清单 (${today})`
+        : `[ComplianceMark GPSR Studio] Listing Safety Remediation Checklist (${today})`,
+      isZh
+        ? `安全评分: ${r.score}/100 | 高危 TRO: ${r.counts.tro} | 违规下架: ${r.counts.violation} | 夸大慎用: ${r.counts.caution}`
+        : `Safety Score: ${r.score}/100 | High TRO: ${r.counts.tro} | Policy Violations: ${r.counts.violation} | Caution: ${r.counts.caution}`,
+      '',
+    ];
+    if (r.findings.length === 0) {
+      lines.push(
+        isZh
+          ? `[PASS] 已扫描 ${(r.text || '').length} 字符，未检测到高危 TRO 商标词、平台违规词或夸大慎用词。`
+          : `[PASS] Scanned ${(r.text || '').length} chars. No high-risk TRO, policy violation, or caution terms detected.`
+      );
+    } else {
+      lines.push(isZh ? '待整改项（请逐条替换后重新扫描）：' : 'Action items (replace and re-scan):');
+      for (const f of r.findings) {
+        const sev = f.severity === 'tro' ? (isZh ? '高危TRO' : 'HIGH-TRO')
+          : f.severity === 'violation' ? (isZh ? '违规下架' : 'VIOLATION')
+            : (isZh ? '夸大慎用' : 'CAUTION');
+        const reason = isZh ? f.reason : f.reasonEn;
+        lines.push(`[ ] [${sev}] ${f.term} (x${f.count}) -> ${f.replacement} | ${reason}`);
+      }
+    }
+    lines.push('', isZh ? '— 由 ComplianceMark GPSR Studio 离线生成（不构成正式法律意见）' : '— Generated offline by ComplianceMark GPSR Studio (not legal advice)');
+    return lines.join('\n');
+  }
+
+  async function copyTroChecklist() {
+    const text = buildTroChecklistText(state.lastTroReport);
+    let copied = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      ta.remove();
+    }
+
+    const btn = document.getElementById('copyTroChecklistBtn');
+    const lbl = document.getElementById('copyTroBtnLabel');
+    const iconCopy = document.getElementById('copyTroIcon');
+    const iconDone = document.getElementById('copyTroIconDone');
+    if (copied) {
+      if (btn) btn.classList.add('btn-copy-ok');
+      if (iconCopy) iconCopy.style.display = 'none';
+      if (iconDone) iconDone.style.display = 'inline-block';
+      if (lbl) lbl.textContent = state.lang === 'zh' ? '已复制整改清单' : 'Checklist Copied';
+      showToast(state.lang === 'zh' ? '已复制安全整改清单到剪贴板' : 'Copied safety checklist to clipboard');
+      clearTimeout(copyTroChecklist._timer);
+      copyTroChecklist._timer = setTimeout(() => {
+        if (btn) btn.classList.remove('btn-copy-ok');
+        if (iconCopy) iconCopy.style.display = 'inline-block';
+        if (iconDone) iconDone.style.display = 'none';
+        if (lbl) lbl.textContent = I18N[state.lang].btnCopyTroChecklist;
+      }, 2200);
+    } else {
+      showToast(state.lang === 'zh' ? '当前环境不支持自动复制，请使用导出 .md' : 'Clipboard blocked; please use Export (.md)');
+    }
   }
 
   function exportTroMarkdown() {
@@ -2321,8 +2551,16 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       });
     });
 
+    // One-click Industry SKU Templates
+    document.querySelectorAll('#skuTemplateGroup .sku-tpl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applySkuTemplate(btn.getAttribute('data-sku-template'));
+      });
+    });
+
     // Reset sample label
     document.getElementById('resetSampleLabelBtn').addEventListener('click', () => {
+      document.querySelectorAll('#skuTemplateGroup .sku-tpl-btn').forEach((b) => b.classList.remove('active'));
       document.getElementById('fProductName').value = SAMPLE_SINGLE.productName;
       document.getElementById('fSku').value = SAMPLE_SINGLE.sku;
       document.getElementById('fModel').value = SAMPLE_SINGLE.model;
@@ -2437,6 +2675,8 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       renderTroResults();
     });
     document.getElementById('exportTroMdBtn').addEventListener('click', exportTroMarkdown);
+    const copyTroBtn = document.getElementById('copyTroChecklistBtn');
+    if (copyTroBtn) copyTroBtn.addEventListener('click', copyTroChecklist);
 
     // Bulk TRO Listing CSV scanner
     const troCsvInput = document.getElementById('troCsvFile');

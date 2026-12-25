@@ -15,7 +15,13 @@
 
   const I18N = {
     en: {
+      backToHub: '← SoloForge Labs',
       brandSub: 'Direct-to-Door Commercial Signage',
+      downloadProof: 'Download Proof Card (PNG Spec Sheet)',
+      downloadProofShort: 'Download Proof Card',
+      proofToast: 'High-res Proof Card PNG downloaded.',
+      proofGenerating: 'Rendering Proof Card…',
+      proofFailToast: 'Could not generate Proof Card on this browser.',
       navStudio: 'Wall Studio',
       navGallery: 'Showcase',
       navProcess: 'How It Works',
@@ -136,7 +142,13 @@
       },
     },
     zh: {
+      backToHub: '← SoloForge Labs',
       brandSub: '欧美商业定制发光字直发工作室',
+      downloadProof: '下载设计定稿单 (Proof Card PNG)',
+      downloadProofShort: '下载设计定稿单',
+      proofToast: '高清设计定稿单 Proof Card (PNG) 已下载。',
+      proofGenerating: '正在合成设计定稿单…',
+      proofFailToast: '当前浏览器不支持导出定稿单 PNG。',
       navStudio: '上墙工作台',
       navGallery: '商业案例',
       navProcess: '交付流程',
@@ -394,7 +406,7 @@
   const SAMPLE_LOGO_SVG =
     'data:image/svg+xml;charset=utf-8,' +
     encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 156" fill="none">
+      `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="312" viewBox="0 0 260 156" fill="none">
         <rect x="8" y="8" width="244" height="140" rx="22" stroke="#FFFFFF" stroke-width="5"/>
         <path d="M100 62h44v20a22 22 0 0 1-44 0V62Z" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
         <path d="M144 66h10a9.5 9.5 0 0 1 0 19h-10" stroke="#FFFFFF" stroke-width="5"/>
@@ -676,8 +688,11 @@
       const envTag = preset.protection === 'outdoor_ip67' ? 'IP67' : state.lang === 'zh' ? '室内' : 'Indoor';
       return `
         <article class="gallery-card">
-          <div class="gallery-wall wall-stage wall-${preset.wall}" data-lighting="night" style="min-height:156px;border:0;border-radius:0;padding:18px;box-shadow:none;--led-color:${color.hex};--led-core:${color.core};">
-            <div class="sign-text font-${preset.font}" style="color:${color.core};text-shadow:0 0 6px ${color.hex},0 0 18px ${color.hex},0 0 36px ${color.hex};font-size:22px;">${escapeHtml(preset.text)}</div>
+          <div class="gallery-wall wall-stage wall-${preset.wall}" data-lighting="night" style="min-height:164px;border:0;border-radius:0;padding:18px;box-shadow:none;--led-color:${color.hex};--led-core:${color.core};">
+            <div class="stage-wall-grain" aria-hidden="true"></div>
+            <div class="stage-spot-cone" aria-hidden="true"></div>
+            <div class="wall-aura" style="width:92%;height:78%;opacity:0.45;" aria-hidden="true"></div>
+            <div class="sign-text font-${preset.font}" style="position:relative;z-index:2;color:${color.core};text-shadow:0 0 6px ${color.hex},0 0 18px ${color.hex},0 0 36px ${color.hex};font-size:22px;">${escapeHtml(preset.text)}</div>
           </div>
           <div class="gallery-body">
             <span class="gallery-role">${escapeHtml(pick(preset, 'roleEn', 'roleZh'))}</span>
@@ -724,12 +739,13 @@
     state.activeOrderCode = code;
 
     return {
-      schema_version: '1.0',
+      schema_version: '1.2',
       order_id: code,
       config_code: code,
       created_at: new Date().toISOString().slice(0, 10),
       brand: CFG.brandName,
       configuration: {
+        mode: state.mode,
         text: (state.text.trim() || 'YOUR BRAND').split('\n').slice(0, 3).join('\n'),
         font: state.font,
         font_label: font.labelEn,
@@ -774,6 +790,820 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  }
+
+  /* ---------- v1.2 High-Res Canvas Proof Card Generator (Zero External Deps) ---------- */
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      if (!src) {
+        resolve(null);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function drawCoverImage(ctx, img, x, y, w, h) {
+    const ir = img.width / Math.max(1, img.height);
+    const br = w / Math.max(1, h);
+    let sx = 0;
+    let sy = 0;
+    let sw = img.width;
+    let sh = img.height;
+    if (ir > br) {
+      sw = img.height * br;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / br;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function drawArchitecturalWall(ctx, x, y, w, h, wallId) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+
+    if (wallId === 'espresso_brick') {
+      // Fluted Basalt
+      const base = ctx.createLinearGradient(x, y, x, y + h);
+      base.addColorStop(0, '#25272e');
+      base.addColorStop(0.56, '#17191f');
+      base.addColorStop(1, '#0e0f13');
+      ctx.fillStyle = base;
+      ctx.fillRect(x, y, w, h);
+
+      const fluteW = 24;
+      for (let px = x; px < x + w; px += fluteW) {
+        const fg = ctx.createLinearGradient(px, y, px + fluteW, y);
+        fg.addColorStop(0, 'rgba(0,0,0,0.78)');
+        fg.addColorStop(0.18, 'rgba(72,76,84,0.34)');
+        fg.addColorStop(0.36, 'rgba(138,142,152,0.22)');
+        fg.addColorStop(0.65, 'rgba(42,44,50,0.48)');
+        fg.addColorStop(1, 'rgba(0,0,0,0.82)');
+        ctx.fillStyle = fg;
+        ctx.fillRect(px, y, fluteW, h);
+      }
+      // Subtle mineral horizontal banding
+      ctx.fillStyle = 'rgba(255,255,255,0.015)';
+      for (let py = y; py < y + h; py += 9) {
+        ctx.fillRect(x, py, w, 1);
+      }
+    } else if (wallId === 'warm_plaster') {
+      // Venetian Lime Warm Plaster
+      const base = ctx.createLinearGradient(x, y, x + w * 0.4, y + h);
+      base.addColorStop(0, '#8d8072');
+      base.addColorStop(0.52, '#6d6154');
+      base.addColorStop(1, '#4c4239');
+      ctx.fillStyle = base;
+      ctx.fillRect(x, y, w, h);
+
+      const clouds = [
+        [0.22, 0.14, 0.56, 'rgba(255,246,228,0.30)'],
+        [0.34, 0.46, 0.36, 'rgba(255,244,226,0.14)'],
+        [0.72, 0.30, 0.42, 'rgba(62,50,40,0.24)'],
+        [0.64, 0.72, 0.40, 'rgba(242,226,204,0.12)'],
+        [0.86, 0.88, 0.44, 'rgba(38,29,22,0.36)'],
+      ];
+      clouds.forEach(([cx, cy, rr, col]) => {
+        const g = ctx.createRadialGradient(x + w * cx, y + h * cy, 10, x + w * cx, y + h * cy, w * rr);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+      });
+      // Architectural horizontal dado shadow reveal
+      const dadoY = Math.round(y + h * 0.79);
+      ctx.fillStyle = 'rgba(24,18,14,0.34)';
+      ctx.fillRect(x, dadoY, w, 2);
+      ctx.fillStyle = 'rgba(255,244,228,0.13)';
+      ctx.fillRect(x, dadoY + 2, w, 1.5);
+    } else if (wallId === 'dark_concrete') {
+      // Raw Microcement Panels
+      const base = ctx.createLinearGradient(x, y, x, y + h);
+      base.addColorStop(0, '#333842');
+      base.addColorStop(0.55, '#242931');
+      base.addColorStop(1, '#171a20');
+      ctx.fillStyle = base;
+      ctx.fillRect(x, y, w, h);
+
+      const m1 = ctx.createRadialGradient(x + w * 0.28, y + h * 0.52, 20, x + w * 0.28, y + h * 0.52, w * 0.48);
+      m1.addColorStop(0, 'rgba(255,255,255,0.06)');
+      m1.addColorStop(1, 'transparent');
+      ctx.fillStyle = m1;
+      ctx.fillRect(x, y, w, h);
+
+      const panelW = 240;
+      const panelH = 195;
+      for (let gx = x + panelW; gx < x + w; gx += panelW) {
+        ctx.fillStyle = 'rgba(0,0,0,0.44)';
+        ctx.fillRect(gx, y, 2, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(gx + 2, y, 1, h);
+      }
+      for (let gy = y + panelH; gy < y + h; gy += panelH) {
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.fillRect(x, gy, w, 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.065)';
+        ctx.fillRect(x, gy + 2, w, 1);
+      }
+      // Tie-rod pinholes
+      for (let bx = x; bx < x + w; bx += panelW) {
+        for (let by = y; by < y + h; by += panelH) {
+          [
+            [bx + 28, by + 28],
+            [bx + panelW - 28, by + 28],
+          ].forEach(([dx, dy]) => {
+            if (dx > x && dx < x + w && dy > y && dy < y + h) {
+              ctx.beginPath();
+              ctx.arc(dx, dy, 3, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(0,0,0,0.58)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          });
+        }
+      }
+    } else {
+      // Espresso Oak Acoustic Timber Slats
+      const base = ctx.createLinearGradient(x, y, x, y + h);
+      base.addColorStop(0, '#2c1f15');
+      base.addColorStop(0.56, '#1c130d');
+      base.addColorStop(1, '#0e0a07');
+      ctx.fillStyle = base;
+      ctx.fillRect(x, y, w, h);
+
+      const pitch = 28;
+      const slatW = 16;
+      for (let px = x; px < x + w; px += pitch) {
+        // Acoustic black felt recess
+        ctx.fillStyle = '#060504';
+        ctx.fillRect(px, y, pitch - slatW, h);
+        // Slat body
+        const sx = px + (pitch - slatW);
+        const sg = ctx.createLinearGradient(sx, y, sx + slatW, y);
+        sg.addColorStop(0, 'rgba(132,96,64,0.42)');
+        sg.addColorStop(0.18, 'rgba(72,49,32,0.88)');
+        sg.addColorStop(0.68, 'rgba(44,30,19,0.92)');
+        sg.addColorStop(0.92, 'rgba(92,64,41,0.54)');
+        sg.addColorStop(1, 'rgba(18,12,8,0.96)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(sx, y, slatW, h);
+        // Subtle grain line
+        ctx.fillStyle = 'rgba(255,220,178,0.03)';
+        ctx.fillRect(sx + 5, y, 1, h);
+        ctx.fillStyle = 'rgba(0,0,0,0.14)';
+        ctx.fillRect(sx + 10, y, 1, h);
+      }
+    }
+    ctx.restore();
+  }
+
+  function truncateLine(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    let out = text;
+    while (out.length > 3 && ctx.measureText(`${out}…`).width > maxWidth) {
+      out = out.slice(0, -1);
+    }
+    return `${out}…`;
+  }
+
+  function getCanvasFontFamily(fontId) {
+    if (fontId === 'luxury_serif') return 'Didot, "Bodoni MT", "Palatino Linotype", Georgia, serif';
+    if (fontId === 'script_neon') return '"Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, cursive';
+    if (fontId === 'bold_condensed') return '"DIN Condensed", "Arial Narrow", Impact, "Helvetica Neue", sans-serif';
+    return '"Avenir Next", Futura, "Helvetica Neue", Arial, sans-serif';
+  }
+
+  async function renderProofCardCanvas(spec) {
+    const W = 1600;
+    const H = 1000;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D unavailable');
+
+    const isZh = state.lang === 'zh';
+    const size = findById(CFG.sizes, state.size);
+    const craft = findById(CFG.crafts, state.craft);
+    const prot = findById(CFG.protections, state.protection);
+    const font = findById(CFG.fonts, state.font);
+    const color = findById(CFG.colors, state.color);
+    const backing = findById(CFG.backings, state.backing);
+    const plug = findById(CFG.plugs, state.plug);
+    const wall = findById(CFG.walls, state.wall);
+    const pricing = getSkuPricing(state.size, state.craft, state.protection, state.dimmer);
+
+    // 1. Obsidian Outer Frame
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, '#090a0e');
+    bgGrad.addColorStop(0.55, '#06070a');
+    bgGrad.addColorStop(1, '#040507');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle ambient top champagne halo
+    const topGlow = ctx.createRadialGradient(W * 0.34, 0, 20, W * 0.34, 0, 680);
+    topGlow.addColorStop(0, 'rgba(217, 160, 91, 0.14)');
+    topGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer hairline architectural border
+    drawRoundedRectPath(ctx, 24, 24, W - 48, H - 48, 22);
+    ctx.strokeStyle = 'rgba(217, 160, 91, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // 2. Header Bar
+    ctx.fillStyle = '#e8be7d';
+    ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText('LUMINASIGN STUDIO  ·  SOLOFORGE LABS', 58, 76);
+
+    ctx.fillStyle = '#f5f5f7';
+    ctx.font = '680 34px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText(isZh ? '商业定制发光字 · 设计定稿单' : 'Architectural Signage Proof Card', 58, 122);
+
+    // Right Ref Badge
+    drawRoundedRectPath(ctx, W - 434, 58, 376, 68, 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#98989f';
+    ctx.font = '600 12px "SF Mono", ui-monospace, Menlo, monospace';
+    ctx.fillText(isZh ? '定稿编号 / 日期' : 'PROOF REF · DATE', W - 80, 84);
+    ctx.fillStyle = '#f0cf99';
+    ctx.font = '700 17px "SF Mono", ui-monospace, Menlo, monospace';
+    ctx.fillText(`${spec.order_id}  ·  ${spec.created_at}`, W - 80, 110);
+    ctx.textAlign = 'left';
+
+    // Divider line
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.fillRect(58, 148, W - 116, 1);
+
+    // 3. Left Architectural Wall Visual Stage
+    const stageX = 58;
+    const stageY = 178;
+    const stageW = 948;
+    const stageH = 716;
+
+    ctx.save();
+    drawRoundedRectPath(ctx, stageX, stageY, stageW, stageH, 20);
+    ctx.clip();
+
+    if (state.customWallDataUrl) {
+      const customWallImg = await loadImageSafe(state.customWallDataUrl);
+      if (customWallImg) {
+        drawCoverImage(ctx, customWallImg, stageX, stageY, stageW, stageH);
+      } else {
+        drawArchitecturalWall(ctx, stageX, stageY, stageW, stageH, state.wall);
+      }
+    } else {
+      drawArchitecturalWall(ctx, stageX, stageY, stageW, stageH, state.wall);
+    }
+
+    // Lighting rig pass
+    if (state.lighting === 'day') {
+      const dayWash = ctx.createLinearGradient(stageX, stageY, stageX + stageW, stageY + stageH);
+      dayWash.addColorStop(0, 'rgba(255,250,238,0.52)');
+      dayWash.addColorStop(0.5, 'rgba(255,248,234,0.22)');
+      dayWash.addColorStop(1, 'rgba(20,18,16,0.18)');
+      ctx.fillStyle = dayWash;
+      ctx.fillRect(stageX, stageY, stageW, stageH);
+    } else {
+      const spot = ctx.createRadialGradient(
+        stageX + stageW * 0.5,
+        stageY,
+        20,
+        stageX + stageW * 0.5,
+        stageY + stageH * 0.3,
+        stageW * 0.62
+      );
+      spot.addColorStop(0, 'rgba(255,238,208,0.20)');
+      spot.addColorStop(0.5, 'rgba(255,232,196,0.04)');
+      spot.addColorStop(1, 'transparent');
+      ctx.fillStyle = spot;
+      ctx.fillRect(stageX, stageY, stageW, stageH);
+
+      const vig = ctx.createRadialGradient(
+        stageX + stageW / 2,
+        stageY + stageH / 2,
+        stageW * 0.2,
+        stageX + stageW / 2,
+        stageY + stageH / 2,
+        stageW * 0.68
+      );
+      vig.addColorStop(0, 'transparent');
+      vig.addColorStop(0.68, 'rgba(4,5,8,0.44)');
+      vig.addColorStop(1, 'rgba(2,3,6,0.78)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(stageX, stageY, stageW, stageH);
+    }
+
+    // Dynamic LED Wall Bounce Aura
+    const liveStage = document.getElementById('wallStage');
+    const stageRect = liveStage ? liveStage.getBoundingClientRect() : { width: 640, height: 460 };
+    const ratioX = stageW / Math.max(1, stageRect.width);
+    const ratioY = stageH / Math.max(1, stageRect.height);
+    const signCenterX = stageX + stageW / 2 + state.offsetX * ratioX * 0.72;
+    const signCenterY = stageY + stageH * 0.48 + state.offsetY * ratioY * 0.72;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const auraAlpha = state.lighting === 'day' ? 0.14 : 0.44;
+    const auraOuter = ctx.createRadialGradient(signCenterX, signCenterY, 20, signCenterX, signCenterY, 390);
+    auraOuter.addColorStop(0, color.hex);
+    auraOuter.addColorStop(1, 'transparent');
+    ctx.globalAlpha = auraAlpha;
+    ctx.fillStyle = auraOuter;
+    ctx.fillRect(stageX, stageY, stageW, stageH);
+
+    const auraInner = ctx.createRadialGradient(signCenterX, signCenterY, 10, signCenterX, signCenterY, 190);
+    auraInner.addColorStop(0, color.hex);
+    auraInner.addColorStop(1, 'transparent');
+    ctx.globalAlpha = state.lighting === 'day' ? 0.08 : 0.34;
+    ctx.fillStyle = auraInner;
+    ctx.fillRect(stageX, stageY, stageW, stageH);
+    ctx.restore();
+
+    // Measure Sign Content (Logo vs Text)
+    const isLogoMode = state.mode === 'logo' && Boolean(state.logoDataUrl);
+    let boxW = 540;
+    let boxH = 220;
+    let logoImg = null;
+    const cleanLines = (state.text.trim() || 'YOUR BRAND').split('\n').slice(0, 3);
+    const maxLen = Math.max(...cleanLines.map((l) => l.length), 1);
+
+    const padX = state.backing === 'rounded_pill' ? 76 : 56;
+    const padY = 44;
+
+    if (isLogoMode) {
+      logoImg = await loadImageSafe(state.logoDataUrl);
+      if (logoImg) {
+        const targetW = Math.min(stageW * 0.66, (stageW * 0.48 + stageW * 0.20 * size.scaleRatio) * (state.logoScale / 100));
+        const aspect = (logoImg.naturalWidth || logoImg.width || 260) / Math.max(1, logoImg.naturalHeight || logoImg.height || 156);
+        const drawW = targetW;
+        const drawH = Math.min(280, drawW / Math.max(0.25, aspect));
+        const finalW = drawH * Math.max(0.25, aspect);
+        boxW = Math.max(220, finalW + padX * 2);
+        boxH = Math.max(150, drawH + padY * 2);
+      }
+    }
+
+    let canvasFontSize = 72;
+    let lineHeight = 82;
+    if (!logoImg) {
+      const basePx = maxLen <= 6 ? 88 : maxLen <= 10 ? 68 : maxLen <= 14 ? 54 : 42;
+      canvasFontSize = Math.round(basePx * (0.76 + size.scaleRatio * 0.30));
+      lineHeight = Math.round(canvasFontSize * (state.font === 'script_neon' ? 1.2 : 1.1));
+      const fontWeight = state.font === 'bold_condensed' ? '800' : state.font === 'script_neon' ? '400' : state.font === 'luxury_serif' ? '500' : '600';
+      const fontStyle = state.font === 'script_neon' ? 'italic ' : '';
+      ctx.font = `${fontStyle}${fontWeight} ${canvasFontSize}px ${getCanvasFontFamily(state.font)}`;
+      const renderedLines = cleanLines.map((ln) =>
+        state.font === 'modern_sans' || state.font === 'bold_condensed' ? ln.toUpperCase() : ln
+      );
+      const maxTextW = Math.max(...renderedLines.map((ln) => ctx.measureText(ln).width), 160);
+      boxW = Math.min(stageW - 96, maxTextW + padX * 2 + (state.font === 'modern_sans' ? 40 : 16));
+      boxH = Math.max(132, renderedLines.length * lineHeight + padY * 2);
+    }
+
+    const plateX = signCenterX - boxW / 2;
+    const plateY = signCenterY - boxH / 2;
+    const plateRadius = state.backing === 'rounded_pill' ? boxH / 2 : state.backing === 'rectangle_panel' ? 12 : 34;
+
+    // Backing Plate
+    ctx.save();
+    drawRoundedRectPath(ctx, plateX, plateY, boxW, boxH, plateRadius);
+    if (state.craft === 'commercial_double_layer') {
+      const pg = ctx.createLinearGradient(plateX, plateY, plateX + boxW, plateY + boxH);
+      pg.addColorStop(0, 'rgba(12,15,22,0.82)');
+      pg.addColorStop(1, 'rgba(5,7,11,0.92)');
+      ctx.fillStyle = pg;
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 38;
+      ctx.shadowOffsetY = 18;
+      ctx.fill();
+      ctx.shadowColor = color.hex;
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = color.hex;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    } else if (state.backing === 'rectangle_panel' || state.backing === 'rounded_pill') {
+      const pg = ctx.createLinearGradient(plateX, plateY, plateX + boxW, plateY + boxH);
+      pg.addColorStop(0, 'rgba(255,255,255,0.14)');
+      pg.addColorStop(1, 'rgba(10,12,18,0.34)');
+      ctx.fillStyle = pg;
+      ctx.shadowColor = 'rgba(0,0,0,0.62)';
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 16;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,0.03)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Brushed Stainless Standoffs on rectangular / pill panels
+    if (state.backing === 'rectangle_panel' || state.backing === 'rounded_pill') {
+      const ox = state.backing === 'rounded_pill' ? Math.max(76, boxH * 0.31) : 18;
+      const oy = state.backing === 'rounded_pill' ? Math.max(26, boxH * 0.13) : 18;
+      [
+        [plateX + ox, plateY + oy],
+        [plateX + boxW - ox, plateY + oy],
+        [plateX + ox, plateY + boxH - oy],
+        [plateX + boxW - ox, plateY + boxH - oy],
+      ].forEach(([sx, sy]) => {
+        const sg = ctx.createRadialGradient(sx - 2, sy - 2, 1, sx, sy, 6.5);
+        sg.addColorStop(0, '#ffffff');
+        sg.addColorStop(0.6, '#9ca3af');
+        sg.addColorStop(1, '#374151');
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = sg;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    // Draw Sign Artwork (Logo or Glowing Text)
+    if (logoImg) {
+      const drawW = boxW - padX * 2;
+      const drawH = boxH - padY * 2;
+      const lx = signCenterX - drawW / 2;
+      const ly = signCenterY - drawH / 2;
+      const glows = state.lighting === 'day' ? [8, 4] : [48, 24, 10];
+      glows.forEach((blur) => {
+        ctx.save();
+        ctx.shadowColor = color.hex;
+        ctx.shadowBlur = blur;
+        ctx.drawImage(logoImg, lx, ly, drawW, drawH);
+        ctx.restore();
+      });
+    } else {
+      const fontWeight = state.font === 'bold_condensed' ? '800' : state.font === 'script_neon' ? '400' : state.font === 'luxury_serif' ? '500' : '600';
+      const fontStyle = state.font === 'script_neon' ? 'italic ' : '';
+      ctx.font = `${fontStyle}${fontWeight} ${canvasFontSize}px ${getCanvasFontFamily(state.font)}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const renderedLines = cleanLines.map((ln) =>
+        state.font === 'modern_sans' || state.font === 'bold_condensed' ? ln.toUpperCase() : ln
+      );
+      const startY = signCenterY - ((renderedLines.length - 1) * lineHeight) / 2;
+
+      renderedLines.forEach((line, idx) => {
+        const ly = startY + idx * lineHeight;
+        if (state.craft === 'acrylic_halo_backlit') {
+          const haloBlurs = state.lighting === 'day' ? [14] : [56, 30, 14];
+          haloBlurs.forEach((b) => {
+            ctx.save();
+            ctx.fillStyle = color.hex;
+            ctx.shadowColor = color.hex;
+            ctx.shadowBlur = b;
+            ctx.fillText(line, signCenterX, ly);
+            ctx.restore();
+          });
+          ctx.save();
+          ctx.fillStyle = '#e8eaee';
+          ctx.shadowColor = 'rgba(0,0,0,0.78)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetY = 4;
+          ctx.fillText(line, signCenterX, ly);
+          ctx.restore();
+        } else {
+          const blurs = state.lighting === 'day' ? [8, 3] : [64, 34, 16, 6];
+          blurs.forEach((b) => {
+            ctx.save();
+            ctx.shadowColor = color.hex;
+            ctx.shadowBlur = b;
+            ctx.fillStyle = color.hex;
+            ctx.fillText(line, signCenterX, ly);
+            ctx.restore();
+          });
+          ctx.save();
+          ctx.fillStyle = color.core;
+          ctx.fillText(line, signCenterX, ly);
+          ctx.restore();
+        }
+      });
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // Architectural Width Dimension Ruler
+    const rulerY = Math.min(stageY + stageH - 72, plateY + boxH + 34);
+    const rx1 = plateX;
+    const rx2 = plateX + boxW;
+    ctx.strokeStyle = 'rgba(245,245,247,0.68)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(rx1, rulerY - 7);
+    ctx.lineTo(rx1, rulerY + 7);
+    ctx.moveTo(rx2, rulerY - 7);
+    ctx.lineTo(rx2, rulerY + 7);
+    const dimLabel = `${size.widthIn}" / ${size.widthCm} cm`;
+    ctx.font = '600 16px "SF Mono", ui-monospace, Menlo, monospace';
+    const labelW = ctx.measureText(dimLabel).width;
+    const midX = (rx1 + rx2) / 2;
+    ctx.moveTo(rx1, rulerY);
+    ctx.lineTo(midX - labelW / 2 - 14, rulerY);
+    ctx.moveTo(midX + labelW / 2 + 14, rulerY);
+    ctx.lineTo(rx2, rulerY);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f5f5f7';
+    ctx.fillText(dimLabel, midX, rulerY + 5);
+    ctx.textAlign = 'left';
+
+    // Top & Bottom HUD pills on visual stage
+    const drawHudPill = (px, py, label, dotHex, alignRight) => {
+      ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+      const tw = ctx.measureText(label).width;
+      const pw = tw + (dotHex ? 40 : 26);
+      const x0 = alignRight ? px - pw : px;
+      drawRoundedRectPath(ctx, x0, py, pw, 34, 17);
+      ctx.fillStyle = 'rgba(6,7,10,0.78)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      if (dotHex) {
+        ctx.beginPath();
+        ctx.arc(x0 + 16, py + 17, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = dotHex;
+        ctx.fill();
+      }
+      ctx.fillStyle = '#f5f5f7';
+      ctx.fillText(label, x0 + (dotHex ? 28 : 13), py + 22);
+    };
+
+    const wallLabel = state.customWallDataUrl
+      ? isZh
+        ? '自定义实拍墙面'
+        : 'Custom Wall Photo'
+      : pick(wall, 'labelEn', 'labelZh');
+    const lightLabel = state.lighting === 'day' ? (isZh ? '日间' : 'Day') : isZh ? '夜间' : 'Night';
+    drawHudPill(stageX + 20, stageY + 20, `${wallLabel}  ·  ${lightLabel}`, null, false);
+    drawHudPill(stageX + stageW - 20, stageY + 20, pick(prot, 'labelEn', 'labelZh'), color.hex, true);
+    drawHudPill(stageX + 20, stageY + stageH - 54, `${pick(color, 'labelEn', 'labelZh')}  ·  ${color.kelvin}`, color.hex, false);
+    drawHudPill(stageX + stageW - 20, stageY + stageH - 54, pick(plug, 'labelEn', 'labelZh'), null, true);
+
+    ctx.restore();
+
+    // Stage border stroke
+    drawRoundedRectPath(ctx, stageX, stageY, stageW, stageH, 20);
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 4. Right Specification Panel
+    const panelX = 1034;
+    const panelY = 178;
+    const panelW = 508;
+    const panelH = 716;
+
+    drawRoundedRectPath(ctx, panelX, panelY, panelW, panelH, 20);
+    ctx.fillStyle = '#0c0d11';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(217, 160, 91, 0.24)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e8be7d';
+    ctx.font = '700 13px "SF Mono", ui-monospace, Menlo, monospace';
+    ctx.fillText(isZh ? '规格参数与审批摘要' : 'SPECIFICATION SHEET', panelX + 28, panelY + 42);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.fillRect(panelX + 28, panelY + 56, panelW - 56, 1);
+
+    const copyDisplay = isLogoMode
+      ? isZh
+        ? '自定义 Logo 徽标 (PNG/SVG)'
+        : 'Custom Logo Emblem (PNG/SVG)'
+      : spec.configuration.text.replace(/\n/g, ' / ');
+
+    const rows = isZh
+      ? [
+          ['定制模式 / 内容', copyDisplay],
+          ['尺寸与适配墙宽', `${size.widthIn}" / ${size.widthCm} cm (${size.code}) · ${size.wallZh}`],
+          ['制作工艺', craft.labelZh],
+          ['LED 色温', `${color.labelZh} · ${color.kelvin} (${color.hex})`],
+          ['亚克力背板', backing.labelZh],
+          ['防护等级', prot.labelZh],
+          ['安规与电压', `${plug.labelZh} · 110–240V → 12V DC`],
+          ['控制方式', state.dimmer ? '无线射频遥控调光 (+$19)' : '标配线控开关'],
+          ['标准交付包', '不锈钢广告钉 · 1:1 打孔纸模板 · 4h 老化视频'],
+          ['直达交期', CFG.leadTimeZh],
+        ]
+      : [
+          ['Mode & Copy', copyDisplay],
+          ['Dimensions', `${size.widthIn}" / ${size.widthCm} cm (${size.code}) · ${size.wallEn}`],
+          ['Craftsmanship', craft.labelEn],
+          ['LED Color & Temp', `${color.labelEn} · ${color.kelvin} (${color.hex})`],
+          ['Acrylic Backing', backing.labelEn],
+          ['Protection', prot.labelEn],
+          ['Power & Safety', `${plug.labelEn} · 110–240V → 12V DC`],
+          ['Controls', state.dimmer ? 'RF Wireless Dimmer (+$19)' : 'Standard Inline Switch'],
+          ['In The Box', 'Standoffs · 1:1 Template · 4h Burn-In Video'],
+          ['Delivery', CFG.leadTimeEn],
+        ];
+
+    let ry = panelY + 90;
+    const rowStep = 45;
+    rows.forEach(([k, v], i) => {
+      ctx.fillStyle = '#8e8e96';
+      ctx.font = '550 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+      ctx.fillText(k, panelX + 28, ry);
+
+      ctx.textAlign = 'right';
+      const maxValW = 304;
+      ctx.fillStyle = '#f5f5f7';
+      ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+      if (i === 3) {
+        const clipped = truncateLine(ctx, v, maxValW - 18);
+        const tw = ctx.measureText(clipped).width;
+        ctx.beginPath();
+        ctx.arc(panelX + panelW - 28 - tw - 11, ry - 4.5, 5, 0, Math.PI * 2);
+        ctx.fillStyle = color.hex;
+        ctx.fill();
+        ctx.fillStyle = '#f5f5f7';
+        ctx.fillText(clipped, panelX + panelW - 28, ry);
+      } else {
+        ctx.fillText(truncateLine(ctx, v, maxValW), panelX + panelW - 28, ry);
+      }
+      ctx.textAlign = 'left';
+
+      if (i < rows.length - 1) {
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillRect(panelX + 28, ry + 15, panelW - 56, 1);
+      }
+      ry += rowStep;
+    });
+
+    // All-In Price Highlight Box
+    const priceBoxY = panelY + panelH - 166;
+    drawRoundedRectPath(ctx, panelX + 24, priceBoxY, panelW - 48, 142, 16);
+    const pGrad = ctx.createLinearGradient(panelX + 24, priceBoxY, panelX + panelW - 24, priceBoxY + 142);
+    pGrad.addColorStop(0, 'rgba(217, 160, 91, 0.14)');
+    pGrad.addColorStop(1, 'rgba(217, 160, 91, 0.04)');
+    ctx.fillStyle = pGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(217, 160, 91, 0.44)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e8be7d';
+    ctx.font = '700 12px "SF Mono", ui-monospace, Menlo, monospace';
+    ctx.fillText(
+      isZh ? '全包直达一口价（美元 USD · 含特快运费）' : 'ALL-IN DELIVERED PRICE (USD · EXPRESS INCLUDED)',
+      panelX + 44,
+      priceBoxY + 32
+    );
+
+    ctx.fillStyle = '#f5f5f7';
+    ctx.font = '760 48px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif';
+    ctx.fillText(`$${pricing.totalUsd}`, panelX + 44, priceBoxY + 86);
+    const numW = ctx.measureText(`$${pricing.totalUsd}`).width;
+
+    ctx.fillStyle = '#d2d2d7';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+    ctx.fillText('USD', panelX + 54 + numW, priceBoxY + 86);
+
+    // Local benchmark & savings pill on right side
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#98989f';
+    ctx.font = '500 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+    const localStr = isZh ? `本地参考 $${pricing.localUsd}` : `Local shop $${pricing.localUsd}`;
+    ctx.fillText(localStr, panelX + panelW - 44, priceBoxY + 62);
+    const lw = ctx.measureText(localStr).width;
+    ctx.strokeStyle = 'rgba(152,152,159,0.7)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(panelX + panelW - 44 - lw, priceBoxY + 57);
+    ctx.lineTo(panelX + panelW - 44, priceBoxY + 57);
+    ctx.stroke();
+
+    const saveTxt = isZh
+      ? `立省 $${pricing.savedUsd} · ${pricing.savedPct}%`
+      : `Save $${pricing.savedUsd} · ${pricing.savedPct}% off`;
+    ctx.fillStyle = '#46d19e';
+    ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText(saveTxt, panelX + panelW - 44, priceBoxY + 88);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#c7c7cc';
+    ctx.font = '500 11.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText(
+      truncateLine(
+        ctx,
+        isZh
+          ? '全系覆盖 $169–$589 USD · 零定金陷阱 · 4 小时老化视频确认后发货'
+          : 'Range: $169–$589 USD · Zero Deposit Traps · Free Transit Remake',
+        panelW - 88
+      ),
+      panelX + 44,
+      priceBoxY + 120
+    );
+
+    // 5. Footer Strip
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.fillRect(58, 916, W - 116, 1);
+
+    ctx.fillStyle = '#98989f';
+    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText(
+      isZh
+        ? '2 年商业级质保  ·  运输破损 100% 免费重做  ·  support@soloforgelabs.com'
+        : '2-Year Commercial Warranty  ·  100% Free Transit Damage Remake  ·  support@soloforgelabs.com',
+      58,
+      948
+    );
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#c7c7cc';
+    ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif';
+    ctx.fillText(
+      isZh ? '可供合伙人 / 物业审批留档  ·  © 2026 SoloForge Labs' : 'Ready for Partner & Landlord Approval  ·  © 2026 SoloForge Labs',
+      W - 58,
+      948
+    );
+    ctx.textAlign = 'left';
+
+    return canvas;
+  }
+
+  async function downloadProofCard() {
+    const spec = buildOrderSpec();
+    showToast(t('proofGenerating'));
+    try {
+      const canvas = await renderProofCardCanvas(spec);
+      const filename = `${spec.order_id}-luminasign-proof-card.png`;
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast(t('proofFailToast'));
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(t('proofToast'));
+        }, 'image/png');
+      } else {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(t('proofToast'));
+      }
+    } catch {
+      showToast(t('proofFailToast'));
+    }
   }
 
   function getActiveCheckoutUrl() {
@@ -954,6 +1784,9 @@
         state.plug = p.plug;
         state.dimmer = p.dimmer;
         state.lighting = 'night';
+        state.mode = 'text';
+        state.offsetX = 0;
+        state.offsetY = 0;
         document.getElementById('signTextInput').value = p.text;
         renderControls();
         renderStageAndQuote();
@@ -1092,6 +1925,15 @@
     downloadJson(`${spec.order_id}-order-spec.json`, spec);
     showToast(t('downloadedToast'));
   });
+
+  const downloadProofBtn = document.getElementById('downloadProofBtn');
+  if (downloadProofBtn) {
+    downloadProofBtn.addEventListener('click', downloadProofCard);
+  }
+  const modalDownloadProofBtn = document.getElementById('modalDownloadProofBtn');
+  if (modalDownloadProofBtn) {
+    modalDownloadProofBtn.addEventListener('click', downloadProofCard);
+  }
 
   document.getElementById('copySummaryBtn').addEventListener('click', async () => {
     const spec = buildOrderSpec();

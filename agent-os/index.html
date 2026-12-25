@@ -7,7 +7,7 @@
   <meta name="description" content="SoloForge Labs 出品：OPC Agent OS v1.0 零依赖本地优先多 Agent 治理操作系统。含 6 大专职 AI 员工编制、v2 七态 DAG 状态机、并发边界冲突锁、opc.py 核心 CLI 与 2026 八通道财务测算引擎。" />
   <meta name="keywords" content="OPC Agent OS, SoloForge Labs, 一人公司, Multi-Agent 治理, Claude Code, Codex, Cursor, Antigravity, DAG 任务调度, 本地优先 CLI" />
   <meta name="author" content="SoloForge Labs" />
-  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="theme-color" content="#06070a" id="meta-theme-color" />
   <meta name="robots" content="index, follow" />
 
   <!-- Brand & PWA -->
@@ -99,12 +99,12 @@
         var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090d16');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fbfbfd' : '#06070a');
       } catch (e) {}
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=1.1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip_to_main">跳转到主内容</a>
@@ -219,16 +219,20 @@
   <header class="topbar">
     <div class="container">
       <div class="topbar__inner">
-        <a class="brand" href="#architect" aria-label="OPC Agent OS Home">
-          <img class="brand__logo" src="./favicon.svg" alt="OPC Agent OS Logo" width="32" height="32" />
-          <span class="brand__text">
-            <span class="brand__name-row">
-              <span class="brand__name">OPC Agent OS</span>
-              <span class="brand__ver">v1.0.0</span>
+        <div class="brand-group">
+          <a class="brand-parent-link" href="../" aria-label="Back to SoloForge Labs">← SoloForge Labs</a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <a class="brand" href="#architect" aria-label="OPC Agent OS Home">
+            <img class="brand__logo" src="./favicon.svg" alt="OPC Agent OS Logo" width="32" height="32" />
+            <span class="brand__text">
+              <span class="brand__name-row">
+                <span class="brand__name">OPC Agent OS</span>
+                <span class="brand__ver">v1.1.0</span>
+              </span>
+              <span class="brand__sub">by SoloForge Labs</span>
             </span>
-            <span class="brand__sub">by SoloForge Labs</span>
-          </span>
-        </a>
+          </a>
+        </div>
 
         <nav class="nav-pills nav-pills--desktop" aria-label="Primary navigation">
           <button type="button" class="nav-pill is-active" data-route="architect" aria-current="page">
@@ -1150,7 +1154,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- STRICT SCRIPT ORDER: config.js MUST load before app.js -->
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./config.js?v=1.1"></script>
+  <script src="./app.js?v=1.1"></script>
 </body>
 </html>

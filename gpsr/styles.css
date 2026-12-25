@@ -1,94 +1,103 @@
-/* ComplianceMark GPSR Studio — EU Compliance Precision Design System
+/* ComplianceMark GPSR Studio v1.2 — SoloForge Labs v4.0 Unified Design System
  * Zero external dependencies. Dark/Light dual themes. High contrast (>= 4.5:1).
  * Physical-mm print engine for thermal labels & A4 8-up sheets.
  */
 
 :root {
-  /* Light Theme — Crisp EU Regulatory Studio */
-  --bg: #f1f5f9;
+  /* Light Theme — SoloForge v4.0 Warm Limestone Gallery */
+  --bg: #f5f5f7;
   --bg-elevated: #ffffff;
-  --bg-subtle: #e2e8f0;
-  --bg-inset: #f8fafc;
-  --bg-glass: rgba(255, 255, 255, 0.88);
-  --border: #cbd5e1;
-  --border-strong: #94a3b8;
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --bg-subtle: #e8e8ed;
+  --bg-inset: #fbfbfd;
+  --bg-glass: rgba(251, 251, 253, 0.84);
+  --border: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --text: #1d1d1f;
+  --text-secondary: #424245;
+  --text-muted: #6e6e73;
 
-  --blue: #2563eb;
-  --blue-bright: #3b82f6;
-  --blue-soft: rgba(59, 130, 246, 0.12);
-  --blue-border: rgba(37, 99, 235, 0.35);
+  --blue: #0071e3;
+  --blue-bright: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-soft: rgba(0, 113, 227, 0.1);
+  --blue-border: rgba(0, 113, 227, 0.32);
 
   --green: #047857;
   --green-bright: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.13);
-  --green-border: rgba(4, 120, 87, 0.35);
+  --green-soft: rgba(16, 185, 129, 0.12);
+  --green-border: rgba(4, 120, 87, 0.32);
 
   --amber: #b45309;
   --amber-bright: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --amber-border: rgba(180, 83, 9, 0.38);
+  --amber-soft: rgba(245, 158, 11, 0.13);
+  --amber-border: rgba(180, 83, 9, 0.34);
 
   --red: #b91c1c;
   --red-bright: #ef4444;
-  --red-soft: rgba(239, 68, 68, 0.12);
-  --red-border: rgba(185, 28, 28, 0.38);
+  --red-soft: rgba(239, 68, 68, 0.1);
+  --red-border: rgba(185, 28, 28, 0.34);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.14);
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  --label-stage-bg: #cbd5e1;
-  --header-h: 64px;
+  --label-stage-bg: #ebebf0;
+  --label-stage-glow: rgba(255, 255, 255, 0.92);
+  --label-stage-edge: rgba(0, 0, 0, 0.06);
+  --label-frame-shadow: 0 26px 56px -14px rgba(0, 0, 0, 0.18), 0 8px 20px -6px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --header-h: 60px;
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --bg-elevated: #111a2e;
-  --bg-subtle: #1b2740;
-  --bg-inset: #0e1628;
-  --bg-glass: rgba(11, 17, 32, 0.86);
-  --border: #253452;
-  --border-strong: #3a4f78;
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  /* Dark Theme — SoloForge v4.0 Obsidian Studio */
+  --bg: #06070a;
+  --bg-elevated: #0c0d11;
+  --bg-subtle: #181a21;
+  --bg-inset: #12141a;
+  --bg-glass: rgba(6, 7, 10, 0.78);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f5f7;
+  --text-secondary: #d2d2d7;
+  --text-muted: #98989f;
 
-  --blue: #60a5fa;
-  --blue-bright: #3b82f6;
-  --blue-soft: rgba(59, 130, 246, 0.18);
-  --blue-border: rgba(96, 165, 250, 0.45);
+  --blue: #2997ff;
+  --blue-bright: #2997ff;
+  --blue-hover: #47a7ff;
+  --blue-soft: rgba(41, 151, 255, 0.14);
+  --blue-border: rgba(41, 151, 255, 0.4);
 
-  --green: #34d399;
-  --green-bright: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.16);
-  --green-border: rgba(52, 211, 153, 0.4);
+  --green: #30d158;
+  --green-bright: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.14);
+  --green-border: rgba(48, 209, 88, 0.36);
 
-  --amber: #fbbf24;
+  --amber: #ffd60a;
   --amber-bright: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.16);
-  --amber-border: rgba(251, 191, 36, 0.42);
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --amber-border: rgba(255, 214, 10, 0.38);
 
-  --red: #f87171;
-  --red-bright: #ef4444;
-  --red-soft: rgba(239, 68, 68, 0.16);
-  --red-border: rgba(248, 113, 113, 0.45);
+  --red: #ff6961;
+  --red-bright: #ff453a;
+  --red-soft: rgba(255, 69, 58, 0.14);
+  --red-border: rgba(255, 105, 97, 0.4);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.72);
 
-  --label-stage-bg: #070b14;
+  --label-stage-bg: #08090d;
+  --label-stage-glow: rgba(41, 151, 255, 0.12);
+  --label-stage-edge: rgba(255, 255, 255, 0.04);
+  --label-frame-shadow: 0 32px 68px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 80px -20px rgba(41, 151, 255, 0.18);
 }
 
 *, *::before, *::after {
@@ -198,6 +207,43 @@ a:hover {
   padding: 8px 0;
 }
 
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.back-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.back-hub-link:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -212,11 +258,11 @@ a:hover {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #0f172a;
-  border: 1px solid rgba(59, 130, 246, 0.45);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #0c0d11;
+  border: 1px solid rgba(41, 151, 255, 0.36);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -366,8 +412,14 @@ a:hover {
 }
 
 .btn-primary:hover {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+.btn-copy-ok {
+  background: var(--green-soft) !important;
+  border-color: var(--green-border) !important;
+  color: var(--green) !important;
 }
 
 .btn-success {
@@ -417,11 +469,16 @@ a:hover {
 
 /* Hero Banner */
 .hero {
-  padding: 28px 0 22px;
+  padding: 36px 0 28px;
   border-bottom: 1px solid var(--border);
   background:
-    radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.14), transparent 42%),
-    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.10), transparent 36%),
+    radial-gradient(ellipse 70% 56% at 50% -10%, rgba(0, 113, 227, 0.08), transparent 65%),
+    var(--bg);
+}
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% -12%, rgba(41, 151, 255, 0.14), transparent 68%),
     var(--bg);
 }
 
@@ -717,35 +774,116 @@ a:hover {
   color: #ffffff;
 }
 
-/* Label Preview Stage */
+/* Industry SKU One-Click Templates */
+.sku-tpl-bar {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
+.sku-tpl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sku-tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sku-tpl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.sku-tpl-btn:hover {
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
+
+.sku-tpl-btn:active {
+  transform: translateY(1px);
+}
+
+.sku-tpl-btn.active {
+  border-color: var(--blue-bright);
+  background: var(--blue-soft);
+  box-shadow: 0 0 0 1px var(--blue-bright);
+}
+
+.sku-tpl-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sku-tpl-title .icon {
+  color: var(--blue);
+}
+
+.sku-tpl-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Label Preview Stage — Soft Studio Radial Pedestal */
 .preview-sticky {
   position: sticky;
   top: calc(var(--header-h) + 16px);
 }
 
 .preview-stage {
-  background: var(--label-stage-bg);
+  position: relative;
+  background-color: var(--label-stage-bg);
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 20px 20px;
-  padding: 24px 16px;
+    radial-gradient(ellipse 72% 62% at 50% 42%, var(--label-stage-glow) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 18% at 50% 88%, var(--label-stage-edge) 0%, transparent 75%);
+  padding: 36px 24px 38px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 360px;
-  gap: 12px;
+  min-height: 390px;
+  gap: 14px;
+  overflow: hidden;
 }
 
 .label-svg-frame {
+  position: relative;
   background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  padding: 6px;
+  border-radius: 8px;
+  box-shadow: var(--label-frame-shadow);
+  padding: 10px;
   max-width: 100%;
   overflow: hidden;
   line-height: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.label-svg-frame:hover {
+  transform: translateY(-2px);
 }
 
 .label-svg-frame svg {
@@ -865,8 +1003,9 @@ a:hover {
 }
 
 .batch-card-body {
-  padding: 12px;
-  background: var(--label-stage-bg);
+  padding: 16px;
+  background-color: var(--label-stage-bg);
+  background-image: radial-gradient(ellipse 75% 65% at 50% 44%, var(--label-stage-glow) 0%, transparent 72%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -879,8 +1018,8 @@ a:hover {
   max-width: 340px;
   height: auto;
   background: #ffffff;
-  border-radius: 3px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
 .batch-card-foot {
@@ -1082,6 +1221,19 @@ mark.hl-caution {
   background: var(--green-soft);
   border: 1px solid var(--green-border);
   color: var(--green);
+}
+
+.findings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.findings-toolbar .lexicon-filter-bar {
+  margin-top: 0;
 }
 
 .lexicon-filter-bar {
@@ -1408,6 +1560,18 @@ mark.hl-caution {
   .container {
     padding: 0 12px;
   }
+  .brand-group {
+    gap: 6px;
+  }
+  .back-hub-link .hub-label {
+    display: none;
+  }
+  .back-hub-link {
+    padding: 5px 7px;
+  }
+  .brand-divider {
+    display: none;
+  }
   .brand {
     gap: 7px;
   }
@@ -1416,8 +1580,11 @@ mark.hl-caution {
     height: 30px;
   }
   .brand-name {
-    font-size: 13.5px;
-    max-width: 146px;
+    font-size: 13px;
+    max-width: 126px;
+  }
+  .sku-tpl-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .brand-sub {
     display: none;
@@ -1465,8 +1632,8 @@ mark.hl-caution {
     padding: 12px;
   }
   .preview-stage {
-    padding: 14px 8px;
-    min-height: 240px;
+    padding: 20px 10px;
+    min-height: 260px;
   }
   .score-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));

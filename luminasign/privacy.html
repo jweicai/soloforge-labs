@@ -4,59 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy · 隐私政策 — LuminaSign Studio | SoloForge Labs</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1.2" />
+  <link rel="stylesheet" href="./styles.css?v=1.2" />
   <style>
-    :root { color-scheme: dark; --bg:#070a10; --card:#0d121c; --surface:#111824; --border:rgba(148,163,184,0.18); --text:#f8fafc; --secondary:#cbd5e1; --muted:#94a3b8; --accent:#f59e0b; --accent-soft:rgba(245,158,11,0.12); }
-    :root[data-theme="light"] { color-scheme: light; --bg:#f6f4ef; --card:#ffffff; --surface:#fbfaf7; --border:rgba(15,23,42,0.14); --text:#111827; --secondary:#334155; --muted:#526074; --accent:#b45309; --accent-soft:rgba(180,83,9,0.10); }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.65; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .topbar { position:sticky; top:0; z-index:20; background:var(--card); border-bottom:1px solid var(--border); }
-    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:60px; flex-wrap:wrap; padding:8px 0; }
-    .nav { display:flex; align-items:center; gap:14px; font-size:13.5px; flex-wrap:wrap; }
-    .nav a { color:var(--secondary); font-weight:600; }
-    .nav a.active { color:var(--accent); }
-    .btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:12.5px; font-weight:600; cursor:pointer; }
-    main { padding:34px 0 60px; }
-    .doc { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px 32px; }
-    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:700; margin-bottom:10px; }
-    h1 { margin:0 0 8px; font-size:28px; line-height:1.2; }
-    .meta { font-size:13px; color:var(--muted); margin-bottom:24px; }
-    .grid-bi { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-    .col h2 { font-size:16.5px; margin:18px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--border); }
-    .col p, .col li { font-size:14px; color:var(--secondary); }
-    .col ul { padding-left:18px; margin:6px 0 12px; }
-    footer { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:760px) { .grid-bi { grid-template-columns:1fr; } .doc { padding:20px; } h1 { font-size:22px; } }
-    @media print { .topbar, .btn { display:none !important; } body { background:#fff; color:#111; } .doc { border:0; padding:0; } }
+    @media print { .legal-topbar, .chip-btn { display:none !important; } body { background:#fff; color:#111; } .legal-doc { border:0; padding:0; box-shadow:none; } }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap bar">
-      <a href="./index.html" style="font-weight:750;color:var(--text);display:inline-flex;align-items:center;gap:8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        LuminaSign Studio
-      </a>
-      <nav class="nav" aria-label="Legal navigation">
+<body class="legal-page">
+  <header class="legal-topbar">
+    <div class="legal-wrap legal-bar">
+      <div class="topbar-brand-group">
+        <a class="hub-backlink" href="../" aria-label="Back to SoloForge Labs">← SoloForge Labs</a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a href="./index.html" style="font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:6px;font-size:14px;">
+          LuminaSign Studio
+        </a>
+      </div>
+      <nav class="legal-nav" aria-label="Legal navigation">
         <a href="./index.html">Home / 主页</a>
         <a href="./privacy.html" class="active">Privacy / 隐私</a>
         <a href="./terms.html">Terms / 条款</a>
         <a href="./refund.html">Refund / 退款</a>
-        <button id="themeBtn" class="btn" type="button">Light</button>
+        <button id="themeBtn" class="chip-btn" type="button">Light</button>
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <article class="doc">
-      <span class="badge">Legal Document · 双语法务文本</span>
+  <main class="legal-wrap">
+    <article class="legal-doc">
+      <span class="legal-badge">Legal Document · 双语法务文本</span>
       <h1>Privacy Policy · 隐私政策</h1>
-      <div class="meta">Entity: <strong>SoloForge Labs</strong> · Product: LuminaSign Studio · Effective Date: <strong>2026-12-25</strong> · Contact: <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></div>
+      <div class="legal-meta">Entity: <strong>SoloForge Labs</strong> · Product: LuminaSign Studio · Effective Date: <strong>2026-12-25</strong> · Contact: <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></div>
 
-      <div class="grid-bi">
-        <section class="col" lang="en">
+      <div class="legal-grid">
+        <section class="legal-col" lang="en">
           <h2>1. Local-First Configurator</h2>
           <p>LuminaSign Studio runs entirely inside your browser. Sign text, color choices, dimensions, and theme preferences are processed locally with no third-party advertising pixels or behavioral tracking scripts.</p>
           <h2>2. Information You Voluntarily Share</h2>
@@ -67,7 +48,7 @@
           <p>We keep order records only as long as necessary to honor your 2-year commercial warranty and tax obligations. Under GDPR, CCPA, and applicable privacy laws, you may request access, correction, or deletion of your personal data by emailing <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a>.</p>
         </section>
 
-        <section class="col" lang="zh-CN">
+        <section class="legal-col" lang="zh-CN">
           <h2>1. 本地优先的在线定制台</h2>
           <p>LuminaSign Studio 实时上墙工作台完全在您的浏览器本地运行，文字内容、色彩、尺寸及主题偏好均仅保留在本地会话，不包含任何第三方广告追踪像素或行为分析脚本。</p>
           <h2>2. 您主动提供的信息</h2>
@@ -79,7 +60,7 @@
         </section>
       </div>
 
-      <footer>
+      <footer class="legal-footer">
         <span>© 2026 SoloForge Labs. Effective 2026-12-25.</span>
         <span><a href="./terms.html">Terms of Service</a> · <a href="./refund.html">Refund &amp; Warranty</a></span>
       </footer>

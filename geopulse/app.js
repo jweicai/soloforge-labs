@@ -1,5 +1,5 @@
 /**
- * GeoPulse Exporter v1.0 — Commercial Web Workbench Logic
+ * GeoPulse Exporter v1.2 — Commercial Web Workbench Logic
  * Zero external dependencies. 100% client-side execution + ECDSA P-256 Web Crypto.
  */
 (function initGeoPulseApp(globalScope) {
@@ -105,19 +105,25 @@
     zh: {
       brandSub: '外贸 AI GEO 与专业单证工作台',
       licenseFree: '未激活 · 激活 Pro',
-      tabGeo: 'AI GEO 检测与 6 件套',
+      tabGeo: 'AI GEO 检测与 7/8 件套',
       tabDocs: '外贸单证联动 (PI/CI/PL)',
       tabOutreach: '买家背调与开发信',
       tabPricing: '服务与授权定价',
       geoEyebrow: '12-Point Generative Engine Readiness',
-      geoTitle: '外贸站 AI GEO 就绪度检测与 6 件套生成器',
+      geoTitle: '外贸站 AI GEO 就绪度检测与 7/8 件套生成器',
       geoDesc: '录入工厂与核心出口参数，实时评估 ChatGPT / Claude / Perplexity 可见度得分，并生成可直接上线的 llms.txt、JSON-LD 与 robots.txt 补丁。',
       loadSample: '载入示范工厂参数',
+      presetLabel: '3 秒零输入体验真实工厂预设：',
+      presetPackaging: '深圳包装厂',
+      presetCnc: '东莞 CNC 厂',
+      presetAutoparts: '宁波汽配厂',
+      presetHint: '联动刷新 12 项评分 / 1v1 对比 / 单证 / 开发信',
       geoFormTitle: '工厂 6 项核心采集信息',
       geoScoreTitle: 'AI 搜索引擎准备度实时评分',
-      exportNote: '预览与复制免费开放；Pro (GEO1.) 解锁 7 件套一键导出下载。',
+      exportNote: '预览与复制免费开放；Pro (GEO1.) 解锁 7/8 件套一键导出下载。',
       copyCurrent: '复制当前文件',
-      exportAllSix: '一键导出全部 7 件套',
+      exportAllSix: '一键导出全部 7/8 件套',
+      wafSummary: '官网返回 HTTP 403 / WAF 误拦 AI 爬虫？展开获取 Cloudflare / Nginx / 宝塔放行规则',
       docsEyebrow: 'Multi-Currency Export Documentation',
       docsTitle: '外贸 B2B 专业单证联动工作台',
       docsDesc: '一次录入 SKU、单价与外箱尺寸，实时联动 Quotation / PI / CI / PL 四类国际单证，精准自动合计箱数、CBM、毛重、净重与总金额。',
@@ -144,19 +150,25 @@
     en: {
       brandSub: 'B2B Export AI GEO & Trade Docs',
       licenseFree: 'Free · Activate Pro',
-      tabGeo: 'AI GEO Audit & 6-Pack',
+      tabGeo: 'AI GEO Audit & 7/8-Pack',
       tabDocs: 'Trade Docs (PI/CI/PL)',
       tabOutreach: 'Buyer Research & Email',
       tabPricing: 'Pricing & License',
       geoEyebrow: '12-Point Generative Engine Readiness',
-      geoTitle: 'AI GEO Readiness Scorer & 6-Piece Pack Generator',
+      geoTitle: 'AI GEO Readiness Scorer & 7/8-File Pack Generator',
       geoDesc: 'Enter factory specs to score visibility across ChatGPT, Claude, and Perplexity, and generate deployment-ready llms.txt, JSON-LD, and robots.txt patches.',
       loadSample: 'Load Sample Factory',
+      presetLabel: 'Instant Real Factory Presets:',
+      presetPackaging: 'Shenzhen Packaging',
+      presetCnc: 'Dongguan CNC',
+      presetAutoparts: 'Ningbo Auto Parts',
+      presetHint: 'Syncs 12-pt score, 1v1 gap, trade docs & outreach',
       geoFormTitle: 'Core 6-Item Factory Intake',
       geoScoreTitle: 'Live AI Search Readiness Score',
-      exportNote: 'Preview & copy are free; Pro (GEO1.) unlocks full 6-file batch download.',
+      exportNote: 'Preview & copy are free; Pro (GEO1.) unlocks 7/8-file batch download.',
       copyCurrent: 'Copy Active File',
-      exportAllSix: 'Export All 6 Files',
+      exportAllSix: 'Export All 7/8 Files',
+      wafSummary: 'Site returning HTTP 403 / WAF blocking AI bots? Expand Cloudflare / Nginx / Baota whitelist rules',
       docsEyebrow: 'Multi-Currency Export Documentation',
       docsTitle: 'B2B Export Documentation Workbench',
       docsDesc: 'Manage SKUs, prices, and carton dimensions once to generate synchronized Quotation, PI, CI, and PL sheets with exact cartons, CBM, weight, and totals.',
@@ -179,6 +191,237 @@
       modalTokenLbl: 'License Token (starts with GEO1.)',
       clearLic: 'Clear License',
       verifyBtn: 'Verify & Activate',
+    },
+  };
+
+  const FACTORY_PRESETS = {
+    packaging: {
+      labelZh: '深圳包装厂',
+      labelEn: 'Shenzhen Packaging',
+      geo: {
+        geoCompany: 'Shenzhen NovaPack Packaging Co., Ltd.',
+        geoDomain: 'novapack-export.com',
+        geoCity: 'Shenzhen, Guangdong, China',
+        geoTagline: 'FSC-Certified Custom Rigid Boxes & Sustainable Folding Cartons for Global Brands',
+        geoProducts:
+          'Custom Magnetic Rigid Gift Box | 1200-1500 gsm FSC greyboard luxury packaging\nEco-Friendly Corrugated Mailer Box | E-flute recyclable DTC shipping mailer\nCosmetic Folding Carton | 350-400 gsm SBS ivory board with foil stamping',
+        geoMarkets: 'United States, Germany, United Kingdom, Canada, Australia',
+        geoMoq: '500 pcs (rigid boxes) / 1,000 pcs (mailers)',
+        geoSampleTime: '3-5 working days (white) / 5-7 days (printed)',
+        geoLeadTime: '10-15 working days after proof approval',
+        geoIncoterms: 'EXW, FOB Shenzhen, CIF, DDP',
+        geoCerts: 'ISO 9001:2015, ISO 14001:2015, FSC Mix Credit, SGS RoHS, BSCI',
+        geoPayment: 'T/T 30% deposit, 70% balance before shipment against inspection report',
+        geoEmail: 'sales@novapack-export.com',
+        geoWhatsapp: '+86 138 0013 8866',
+        geoLanguages: 'en, de, es',
+        benchPeerDomain: 'largecustombox.com',
+        benchPeerScore: '84',
+      },
+      docs: {
+        docNumber: 'NP-PI-20261225-01',
+        docCurrency: 'USD',
+        docIncoterm: 'FOB',
+        docPortLoad: 'Shenzhen, China',
+        docPortDest: 'Los Angeles, USA',
+        docFreight: '0',
+        docValidity: '15 Days · Lead Time 12-15 Working Days',
+        docPaymentTerms: 'T/T 30% Deposit + 70% Before Shipment',
+        docSeller:
+          'Shenzhen NovaPack Packaging Co., Ltd.\nBlock B, Bantian Industrial Park, Longgang, Shenzhen, China | sales@novapack-export.com | +86 138 0013 8866',
+        docBuyer:
+          'Pacific Coast Botanics LLC\n420 Harbor Blvd, Suite 310, Long Beach, CA 90802, USA | purchasing@pcbotanics.com',
+        skuRows: [
+          {
+            sku: 'NP-MAG-01',
+            desc: 'Custom Magnetic Rigid Gift Box (FSC 1200gsm, Foil Logo)',
+            hsCode: '4819.50.00',
+            qty: 1000,
+            unitPrice: 2.35,
+            pcsPerCtn: 50,
+            lengthCm: 52,
+            widthCm: 40,
+            heightCm: 36,
+            gwPerCtn: 14.5,
+            nwPerCtn: 13.2,
+          },
+          {
+            sku: 'NP-MLR-02',
+            desc: 'Eco-Friendly E-Flute Corrugated Mailer Box (Printed 2-Side)',
+            hsCode: '4819.10.00',
+            qty: 2000,
+            unitPrice: 0.78,
+            pcsPerCtn: 100,
+            lengthCm: 58,
+            widthCm: 44,
+            heightCm: 34,
+            gwPerCtn: 12.8,
+            nwPerCtn: 11.6,
+          },
+        ],
+      },
+      outreach: {
+        orBuyerCompany: 'Nordic Brew Roasters',
+        orContact: 'Maja Lindqvist',
+        orCountry: 'Sweden',
+        orBuyerUrl: 'https://nordicbrew-roasters.se',
+        orOurProduct: 'FSC-certified custom corrugated coffee mailer boxes with low MOQ 1,000 pcs and 10-day factory turnaround',
+        orPainPoint: 'expanding quarterly specialty coffee subscription boxes across the EU while keeping packaging fully recyclable and unit cost lean',
+        orSender: 'Alex Chen · Shenzhen NovaPack',
+        orSenderContact: 'sales@novapack-export.com | +86 138 0013 8866',
+      },
+    },
+    cnc: {
+      labelZh: '东莞 CNC 厂',
+      labelEn: 'Dongguan CNC',
+      geo: {
+        geoCompany: 'Dongguan PrecisionX Machining Co., Ltd.',
+        geoDomain: 'precisionx-cnc.com',
+        geoCity: 'Dongguan, Guangdong, China',
+        geoTagline: 'ISO 9001 & AS9100D 5-Axis CNC Machining, Swiss Turning & Anodized Aluminum OEM',
+        geoProducts:
+          '5-Axis CNC Aluminum Housing | 6061-T6/7075-T6, ±0.01mm tolerance, bead-blast anodized\nPrecision Stainless Steel Shaft | SUS304/316L Swiss-turned components for robotics\nCNC Sensor & Medical Bracket | Precision milled parts with full CMM inspection sheet',
+        geoMarkets: 'Germany, United States, Switzerland, Japan, Netherlands',
+        geoMoq: '10 pcs (prototype) / 200 pcs (batch CNC)',
+        geoSampleTime: '5-7 working days (machined prototype + CMM report)',
+        geoLeadTime: '12-18 working days for batch production',
+        geoIncoterms: 'EXW, FOB Shenzhen, CIF, DDP',
+        geoCerts: 'ISO 9001:2015, AS9100D, IATF 16949, RoHS, REACH',
+        geoPayment: 'T/T 40% deposit, 60% balance before shipment against CMM report',
+        geoEmail: 'rfq@precisionx-cnc.com',
+        geoWhatsapp: '+86 139 2255 6188',
+        geoLanguages: 'en, de, ja',
+        benchPeerDomain: 'top-cnc-peer.com',
+        benchPeerScore: '72',
+      },
+      docs: {
+        docNumber: 'PX-PI-20261225-02',
+        docCurrency: 'EUR',
+        docIncoterm: 'DDP',
+        docPortLoad: 'Shenzhen, China',
+        docPortDest: 'Hamburg, Germany',
+        docFreight: '320',
+        docValidity: '20 Days · Tolerance ±0.01mm · CMM Report Included',
+        docPaymentTerms: 'T/T 40% Deposit + 60% Before Shipment',
+        docSeller:
+          'Dongguan PrecisionX Machining Co., Ltd.\nNo. 18 Songshan Lake Rd, Chang’an, Dongguan, China | rfq@precisionx-cnc.com | +86 139 2255 6188',
+        docBuyer:
+          'Alpine Robotics GmbH\nGewerbestrasse 14, 82110 Germering, Munich, Germany | procurement@alpinerobotics.de',
+        skuRows: [
+          {
+            sku: 'PX-ALU-5X',
+            desc: '5-Axis CNC Aluminum Sensor Housing (6061-T6 Clear Anodized)',
+            hsCode: '7616.99.90',
+            qty: 300,
+            unitPrice: 18.5,
+            pcsPerCtn: 25,
+            lengthCm: 46,
+            widthCm: 36,
+            heightCm: 28,
+            gwPerCtn: 16.8,
+            nwPerCtn: 15.4,
+          },
+          {
+            sku: 'PX-SS-SHFT',
+            desc: 'Swiss-Turned SUS316L Precision Shaft (±0.01mm, Passivated)',
+            hsCode: '7326.90.90',
+            qty: 500,
+            unitPrice: 6.2,
+            pcsPerCtn: 50,
+            lengthCm: 40,
+            widthCm: 30,
+            heightCm: 22,
+            gwPerCtn: 18.2,
+            nwPerCtn: 17.0,
+          },
+        ],
+      },
+      outreach: {
+        orBuyerCompany: 'Alpine Robotics GmbH',
+        orContact: 'Lukas Weber',
+        orCountry: 'Germany',
+        orBuyerUrl: 'https://alpinerobotics.de',
+        orOurProduct: 'ISO 9001 & AS9100D 5-axis CNC aluminum housings and SUS316L shafts (±0.01mm tolerance) with full CMM reports and 10-pcs prototype MOQ',
+        orPainPoint: 'reducing DACH machining lead times and lowering landed unit cost on small-batch actuator housings without sacrificing GD&T inspection traceability',
+        orSender: 'Kevin Lin · Dongguan PrecisionX',
+        orSenderContact: 'rfq@precisionx-cnc.com | +86 139 2255 6188',
+      },
+    },
+    autoparts: {
+      labelZh: '宁波汽配厂',
+      labelEn: 'Ningbo Auto Parts',
+      geo: {
+        geoCompany: 'Ningbo TorquePro Auto Parts Co., Ltd.',
+        geoDomain: 'torquepro-auto.com',
+        geoCity: 'Ningbo, Zhejiang, China',
+        geoTagline: 'IATF 16949 OE-Grade Suspension Control Arms, Sway Bar Links & Forged Fasteners',
+        geoProducts:
+          'Forged Aluminum Control Arm | Direct OE fitment for EV & European SUV platforms\nStabilizer Sway Bar End Link | Powder-coated steel with 100% fatigue test batch trace\nHigh-Tensile Wheel Hub Bolt | Grade 10.9 Dacromet-coated forged automotive fastener',
+        geoMarkets: 'United States, Germany, Poland, Mexico, United Arab Emirates',
+        geoMoq: '100 pcs (control arms) / 1,000 pcs (fasteners)',
+        geoSampleTime: '7 working days (existing tooling) / 20 days (new tooling)',
+        geoLeadTime: '25-35 working days for FCL / 18-22 days for LCL',
+        geoIncoterms: 'EXW, FOB Ningbo, CIF, DDP',
+        geoCerts: 'IATF 16949:2016, ISO 9001:2015, ISO 14001:2015, SGS Salt-Spray Report',
+        geoPayment: 'T/T 30% deposit, 70% against copy of B/L (L/C at sight > $50k)',
+        geoEmail: 'export@torquepro-auto.com',
+        geoWhatsapp: '+86 136 5588 9420',
+        geoLanguages: 'en, es, de',
+        benchPeerDomain: 'eu-chassis-peer.com',
+        benchPeerScore: '61',
+      },
+      docs: {
+        docNumber: 'TP-PI-20261225-03',
+        docCurrency: 'USD',
+        docIncoterm: 'FOB',
+        docPortLoad: 'Ningbo, China',
+        docPortDest: 'Rotterdam, Netherlands',
+        docFreight: '0',
+        docValidity: '30 Days · IATF 16949 Batch Traceability',
+        docPaymentTerms: 'T/T 30% Deposit + 70% Against Copy of B/L',
+        docSeller:
+          'Ningbo TorquePro Auto Parts Co., Ltd.\nNo. 88 Haishu Auto Zone, Ningbo, Zhejiang, China | export@torquepro-auto.com | +86 136 5588 9420',
+        docBuyer:
+          'Autobahn Aftermarket Sp. z o.o.\nul. Magazynowa 22, 05-800 Pruszkow, Poland | sourcing@autobahn-parts.pl',
+        skuRows: [
+          {
+            sku: 'TP-CA-802',
+            desc: 'Forged Aluminum Front Lower Control Arm (OE Replacement)',
+            hsCode: '8708.80.99',
+            qty: 200,
+            unitPrice: 34.8,
+            pcsPerCtn: 8,
+            lengthCm: 68,
+            widthCm: 34,
+            heightCm: 24,
+            gwPerCtn: 21.6,
+            nwPerCtn: 19.8,
+          },
+          {
+            sku: 'TP-EL-114',
+            desc: 'Stabilizer Sway Bar End Link (Grade 10.9 Dacromet Hardware)',
+            hsCode: '8708.80.10',
+            qty: 600,
+            unitPrice: 5.4,
+            pcsPerCtn: 40,
+            lengthCm: 44,
+            widthCm: 32,
+            heightCm: 26,
+            gwPerCtn: 17.4,
+            nwPerCtn: 16.0,
+          },
+        ],
+      },
+      outreach: {
+        orBuyerCompany: 'Autobahn Aftermarket Sp. z o.o.',
+        orContact: 'Piotr Nowak',
+        orCountry: 'Poland',
+        orBuyerUrl: 'https://autobahn-parts.pl',
+        orOurProduct: 'IATF 16949 forged aluminum control arms and Dacromet-coated chassis links with 100% fatigue test batch trace',
+        orPainPoint: 'expanding European SUV & EV aftermarket SKUs with reliable mixed-container consolidation out of Ningbo Port',
+        orSender: 'Grace Wu · Ningbo TorquePro',
+        orSenderContact: 'export@torquepro-auto.com | +86 136 5588 9420',
+      },
     },
   };
 
@@ -429,7 +672,7 @@
       clearBtn.style.display = 'inline-flex';
       $('geoExportNote').innerHTML =
         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>` +
-        `<span>${state.lang === 'zh' ? '已激活 Pro 授权，可一键导出全部 7 件套部署文件。' : 'Pro license verified — full 7-file batch export unlocked.'}</span>`;
+        `<span>${state.lang === 'zh' ? '已激活 Pro 授权，可一键导出全部 7/8 件套部署文件（工作台 7 文件）。' : 'Pro license verified — full 7/8-file batch export unlocked (7 web files).'}</span>`;
     } else {
       pill.classList.remove('active');
       txt.textContent = I18N[state.lang].licenseFree;
@@ -459,7 +702,7 @@
     updateLicenseUI();
   }
 
-  // GEO 12-point Scorer & 6-File Generator
+  // GEO 12-point Scorer & 7/8-File Generator
   function readGeoInput() {
     const domain = ($('geoDomain').value.trim() || 'example-factory.com')
       .replace(/^https?:\/\//i, '')
@@ -544,7 +787,7 @@
     let cls = 'grade-d';
     let stroke = '#ef4444';
     if (score >= 90) { grade = 'A'; label = 'AI-Ready Leader'; cls = 'grade-a'; stroke = '#10b981'; }
-    else if (score >= 75) { grade = 'B'; label = 'Searchable'; cls = 'grade-b'; stroke = '#0ea5e9'; }
+    else if (score >= 75) { grade = 'B'; label = 'Searchable'; cls = 'grade-b'; stroke = state.theme === 'light' ? '#0071e3' : '#2997ff'; }
     else if (score >= 55) { grade = 'C'; label = 'Partial Visibility'; cls = 'grade-c'; stroke = '#f59e0b'; }
     else if (score >= 35) { grade = 'D'; label = 'Low Visibility'; cls = 'grade-d'; stroke = '#f97316'; }
 
@@ -855,6 +1098,41 @@ Deliver:
 5. A 3-step outreach cadence (Email 1, LinkedIn/WhatsApp touch, 7-day breakup note).`;
   }
 
+  function applyFactoryPreset(presetKey, silent) {
+    const preset = FACTORY_PRESETS[presetKey];
+    if (!preset) return;
+    Object.entries(preset.geo).forEach(([id, val]) => {
+      const el = $(id);
+      if (el) el.value = val;
+    });
+    Object.entries(preset.docs).forEach(([key, val]) => {
+      if (key === 'skuRows') {
+        state.skuRows = val.map((r) => ({ ...r }));
+      } else {
+        const el = $(key);
+        if (el) el.value = val;
+      }
+    });
+    Object.entries(preset.outreach).forEach(([id, val]) => {
+      const el = $(id);
+      if (el) el.value = val;
+    });
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.preset === presetKey);
+    });
+    renderGeo();
+    renderSkuTable();
+    renderOutreach();
+    if (!silent) {
+      const sc = $('geoScoreNum') ? $('geoScoreNum').textContent : '100';
+      showToast(
+        state.lang === 'zh'
+          ? `已载入：${preset.labelZh}（评分 ${sc}/100 · 单证与开发信已联动刷新）`
+          : `Loaded: ${preset.labelEn} (${sc}/100 · Docs & outreach synced)`
+      );
+    }
+  }
+
   // Events & Bootstrap
   function bindEvents() {
     document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -875,24 +1153,11 @@ Deliver:
     });
 
     $('geoLoadSampleBtn').addEventListener('click', () => {
-      $('geoCompany').value = 'Shenzhen NovaPack Packaging Co., Ltd.';
-      $('geoDomain').value = 'novapack-export.com';
-      $('geoCity').value = 'Shenzhen, Guangdong, China';
-      $('geoTagline').value = 'FSC-Certified Custom Rigid Boxes & Sustainable Folding Cartons for Global Brands';
-      $('geoProducts').value =
-        'Custom Magnetic Rigid Gift Box | 1200-1500 gsm FSC greyboard luxury packaging\nEco-Friendly Corrugated Mailer Box | E-flute recyclable DTC shipping mailer\nCosmetic Folding Carton | 350-400 gsm SBS ivory board with foil stamping';
-      $('geoMarkets').value = 'United States, Germany, United Kingdom, Canada, Australia';
-      $('geoMoq').value = '500 pcs (rigid boxes) / 1,000 pcs (mailers)';
-      $('geoSampleTime').value = '3-5 working days (white) / 5-7 days (printed)';
-      $('geoLeadTime').value = '10-15 working days after proof approval';
-      $('geoIncoterms').value = 'EXW, FOB Shenzhen, CIF, DDP';
-      $('geoCerts').value = 'ISO 9001:2015, ISO 14001:2015, FSC Mix Credit, SGS RoHS, BSCI';
-      $('geoPayment').value = 'T/T 30% deposit, 70% balance before shipment against inspection report';
-      $('geoEmail').value = 'sales@novapack-export.com';
-      $('geoWhatsapp').value = '+86 138 0013 8866';
-      $('geoLanguages').value = 'en, de, es';
-      renderGeo();
-      showToast(state.lang === 'zh' ? '已载入示范工厂参数' : 'Sample factory loaded');
+      applyFactoryPreset('packaging');
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyFactoryPreset(btn.dataset.preset));
     });
 
     document.querySelectorAll('.subtab').forEach((btn) => {
@@ -943,8 +1208,8 @@ Deliver:
         $('licenseModal').classList.add('open');
         setLicenseBanner(
           state.lang === 'zh'
-            ? '请先激活有效的 GEO1. Pro 授权码以解锁全部 6 件套一键导出。'
-            : 'Please activate a valid GEO1. Pro license to batch download all 6 files.',
+            ? '请先激活有效的 GEO1. Pro 授权码以解锁全部 7/8 件套一键导出。'
+            : 'Please activate a valid GEO1. Pro license to batch download all 7/8 files.',
           false
         );
         return;
@@ -953,7 +1218,7 @@ Deliver:
       Object.entries(generatedFiles).forEach(([fname, content], idx) => {
         setTimeout(() => downloadFile(`${prefix}-${fname}`, content), idx * 140);
       });
-      showToast(state.lang === 'zh' ? '正在导出全部 7 件套部署文件' : 'Exporting all 7 deployment files');
+      showToast(state.lang === 'zh' ? '正在导出全部 7/8 件套部署文件（7 文件）' : 'Exporting all 7/8 deployment files (7 files)');
     });
 
     // Docs events

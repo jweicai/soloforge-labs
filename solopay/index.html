@@ -7,7 +7,7 @@
   <meta name="description" content="SoloForge Labs 出品：2026 国内外 8 大收款通道净到手测算、12 个月现金流模拟、多项目首发门禁清单、8 渠道文案裂变与 MoR 独立法务网页生成器。纯静态离线可用，BYOK 零服务器负债。" />
   <meta name="keywords" content="SoloPay, LaunchKit, SoloForge Labs, 独立开发者收款, MoR 费率对比, Polar.sh, Creem, Paddle, 面包多, 微信特约商户, 首发清单" />
   <meta name="author" content="SoloForge Labs" />
-  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="theme-color" content="#06070a" id="meta-theme-color" />
   <meta name="robots" content="index, follow" />
 
   <!-- Brand & PWA Assets -->
@@ -80,14 +80,14 @@
         var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090d16');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fbfbfd' : '#06070a');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=1.1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳至主内容</a>
@@ -99,25 +99,29 @@
   <!-- Persistent Top Navigation Bar -->
   <header class="topbar">
     <div class="topbar__inner">
-      <a class="brand" href="#calculator" aria-label="SoloPay & LaunchKit Home">
-        <div class="brand__logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#sfBrandGrad)" fill-opacity="0.16" stroke="url(#sfBrandGrad)" stroke-width="1.75"/>
-            <path d="M8.5 18L13 9.5L16.2 14.5L19.5 9.5" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="19.5" cy="18.2" r="2.1" fill="#38bdf8"/>
-            <defs>
-              <linearGradient id="sfBrandGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#10b981"/>
-                <stop offset="1" stop-color="#38bdf8"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div class="brand__text">
-          <div class="brand__name">SoloPay &amp; LaunchKit</div>
-          <div class="brand__sub">SoloForge Labs · v1.0</div>
-        </div>
-      </a>
+      <div class="brand-group">
+        <a class="brand-parent-link" href="../" aria-label="Back to SoloForge Labs">← SoloForge Labs</a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="brand" href="#calculator" aria-label="SoloPay & LaunchKit Home">
+          <div class="brand__logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#sfBrandGrad)" fill-opacity="0.16" stroke="url(#sfBrandGrad)" stroke-width="1.75"/>
+              <path d="M8.5 18L13 9.5L16.2 14.5L19.5 9.5" stroke="#2997ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="19.5" cy="18.2" r="2.1" fill="#34d399"/>
+              <defs>
+                <linearGradient id="sfBrandGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2997ff"/>
+                  <stop offset="1" stop-color="#34d399"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand__text">
+            <div class="brand__name">SoloPay &amp; LaunchKit</div>
+            <div class="brand__sub">SoloForge Labs · v1.1</div>
+          </div>
+        </a>
+      </div>
 
       <nav class="tabs" role="tablist" aria-label="Workbench views">
         <button class="tab is-active" role="tab" aria-selected="true" aria-controls="view-calculator" data-tab="calculator" id="tab-btn-calculator" type="button">
@@ -1042,7 +1046,7 @@
   <!-- Toast Container -->
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=1.1"></script>
+  <script src="app.js?v=1.1"></script>
 </body>
 </html>
