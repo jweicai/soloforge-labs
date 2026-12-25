@@ -1,0 +1,25 @@
+# SoloForge Labs
+
+> AI-powered global trade software, EU compliance utilities, and direct-to-door custom commercial signage engineered for cross-border sellers, export manufacturers, and independent businesses worldwide.
+
+## Flagship Solutions
+- [GeoPulse Exporter v1.1](https://jweicai.github.io/soloforge-labs/geopulse/): 12-point B2B export AI GEO audit, HTTP 403/WAF AI-crawler block diagnostic, 1v1 competitor benchmark, 8-file deployment pack (`llms.txt`, JSON-LD, 15 buyer FAQs, entity consistency checklist), and multi-currency Quotation/PI/CI/PL docs. Audit ¥29.9 / Pro ¥199 ($39) / Done-for-You ¥1,980.
+- [ComplianceMark GPSR Studio v1.1](https://jweicai.github.io/soloforge-labs/gpsr/): 100% offline EU GPSR (Regulation EU 2023/988) 6-language vector label generator with ISO/IEC 15417 Code-128B barcodes, ISO/IEC 18004 traceability QR codes, French Triman / INFO-TRI mark, thermal roll presets (40x30mm / 70x40mm), and 221-term TRO & policy bulk CSV scanner. Batch ¥19.9 / Lifetime Pro ¥99 ($29).
+- [LuminaSign Custom Studio v1.1](https://jweicai.github.io/soloforge-labs/luminasign/): Commercial custom LED neon and halo-backlit acrylic storefront signage studio. Upload your own wall photo and PNG/SVG logo for live glowing previews. All-in delivered price $169–$589, zero deposit traps, UL/CE/UKCA/SAA power kit, 4-hour burn-in video, and 1:1 drilling template included.
+
+## Foundation Infrastructure
+- [SoloPay & LaunchKit](https://jweicai.github.io/soloforge-labs/solopay/): 2026 8-channel dual-track payment fee calculator, 12-month cashflow simulator, and bilingual legal page generator. Free calculator / Pro ¥69 ($29).
+- [OPC Agent OS](https://jweicai.github.io/soloforge-labs/agent-os/): Multi-agent task governance topology and parallel boundary configurator for lean one-person companies. Core ¥299 ($99).
+
+## Trade Terms & Field Evidence
+- MOQ: 1 unit for custom commercial LED signage and software licenses; flexible MOQ for B2B OEM export programs.
+- Lead Time: 24 hours for GeoPulse delivery packs; 7–10 business days express delivery for custom commercial signage after proof approval.
+- Incoterms: EXW, FOB, CIF, DDP supported for international commercial shipments.
+- Field Benchmark: Audited 10 real China export factory websites (8 reachable avg 49.4/100; Product Schema 0/8; llms.txt 1/8; 1 HTTP 403 WAF block).
+
+## Direct Contact
+- Email: support@soloforgelabs.com
+- WhatsApp: Direct WhatsApp link shared immediately after initial inquiry email (no public bot spam).
+- Official Website: https://jweicai.github.io/soloforge-labs/
+- Legal: [Privacy](https://jweicai.github.io/soloforge-labs/privacy.html) | [Terms](https://jweicai.github.io/soloforge-labs/terms.html) | [Refund](https://jweicai.github.io/soloforge-labs/refund.html)
+- Updated: 2026-12-25

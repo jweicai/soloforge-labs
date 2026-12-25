@@ -1,155 +1,408 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoloForge Labs — Cross-Border E-Commerce, Export B2B &amp; AI Tools</title>
-  <meta name="description" content="SoloForge Labs commercial suite: AI GEO Optimization &amp; Export Docs, EU GPSR Label Studio, Custom Commercial LED Signage, Dual-Track Payment Calculator, and Multi-Agent Governance OS." />
-  <style>
-    :root {
-      --bg: #080c15;
-      --card: #0f172a;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --sky: #38bdf8;
-      --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.14), transparent 36%),
-                  radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 20px 64px; }
-    header { margin-bottom: 40px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.10);
-      color: #6ee7b7; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-    }
-    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 16px 0 12px; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; display: flex; flex-direction: column; gap: 12px;
-      transition: transform 160ms ease, border-color 160ms ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
-    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-    .tag--emerald { color: #34d399; }
-    .tag--sky { color: #38bdf8; }
-    .tag--amber { color: #fbbf24; }
-    .card h2 { margin: 0; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
-    .meta { font-size: 13px; color: #e2e8f0; font-variant-numeric: tabular-nums; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 10px 16px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600;
-      background: linear-gradient(135deg, #10b981, #0ea5e9); color: #06121b;
-    }
-    .btn--amber { background: linear-gradient(135deg, #f59e0b, #fb923c); color: #1b0e02; }
-    .sub { color: var(--muted); font-size: 12px; text-decoration: none; }
-    .sub:hover { color: var(--text); text-decoration: underline; }
-    .notice {
-      margin-top: 28px; padding: 14px 18px; border-radius: 12px;
-      border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08);
-      color: #fde68a; font-size: 13px;
-    }
-    footer {
-      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
-      color: var(--muted); font-size: 13px;
-    }
-    footer a { color: #cbd5e1; text-decoration: none; }
-  </style>
+  <title>SoloForge Labs — AI Export B2B, EU Compliance &amp; Custom LED Signage</title>
+  <meta name="description" content="SoloForge Labs builds AI GEO export B2B tooling, offline EU GPSR compliance software, and custom commercial LED signage with transparent pricing and OEM delivery." />
+  <link rel="canonical" href="https://jweicai.github.io/soloforge-labs/" />
+  <link rel="alternate" hreflang="en" href="https://jweicai.github.io/soloforge-labs/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://jweicai.github.io/soloforge-labs/" />
+  <link rel="alternate" hreflang="x-default" href="https://jweicai.github.io/soloforge-labs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SoloForge Labs — AI Export B2B, EU Compliance &amp; Custom LED Signage" />
+  <meta property="og:description" content="Offline-first global trade tools and custom commercial LED signage backed by real factory benchmarks and transparent pricing." />
+  <meta property="og:image" content="https://jweicai.github.io/soloforge-labs/og-card.svg" />
+  <meta name="theme-color" content="#080e1a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://jweicai.github.io/soloforge-labs/#organization",
+        "name": "SoloForge Labs",
+        "url": "https://jweicai.github.io/soloforge-labs/",
+        "logo": "https://jweicai.github.io/soloforge-labs/favicon.svg",
+        "description": "AI-powered global trade software, EU GPSR compliance utilities, and custom commercial LED signage for cross-border sellers, export manufacturers, and independent businesses.",
+        "email": "support@soloforgelabs.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "CN"
+        },
+        "areaServed": ["United States", "European Union", "United Kingdom", "Canada", "Australia", "China"],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "support@soloforgelabs.com",
+            "availableLanguage": ["en", "zh-Hans"]
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "GeoPulse Exporter v1.1",
+        "sku": "SF-GEO-11",
+        "description": "12-point B2B export AI GEO audit, HTTP 403/WAF AI-crawler block diagnostics, 1v1 competitor benchmark, 8-file deployment pack (llms.txt, JSON-LD, 15 buyer FAQs, entity consistency checklist), and multi-currency Quotation/PI/CI/PL docs. Lead time 24 hours.",
+        "brand": { "@type": "Brand", "name": "SoloForge Labs" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "CNY",
+          "price": "1980",
+          "availability": "https://schema.org/InStock",
+          "url": "https://jweicai.github.io/soloforge-labs/geopulse/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "ComplianceMark GPSR Studio v1.1",
+        "sku": "SF-GPSR-11",
+        "description": "100% offline EU GPSR (Regulation EU 2023/988) 6-language vector label studio with ISO/IEC 15417 Code-128B barcodes, ISO/IEC 18004 traceability QR codes, French Triman mark, thermal roll presets, and 221-term TRO bulk CSV scanner.",
+        "brand": { "@type": "Brand", "name": "SoloForge Labs" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "CNY",
+          "price": "99",
+          "availability": "https://schema.org/InStock",
+          "url": "https://jweicai.github.io/soloforge-labs/gpsr/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "LuminaSign Custom Studio v1.1",
+        "sku": "SF-LS-11",
+        "description": "Custom commercial LED neon and halo-backlit 3D acrylic storefront signage with live wall photo and logo glowing preview. MOQ 1 unit, 7-10 business days express DDP delivery, UL/CE/UKCA/SAA power kit, 4-hour burn-in video, and 1:1 drilling template.",
+        "brand": { "@type": "Brand", "name": "SoloForge Labs" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "169",
+          "highPrice": "589",
+          "availability": "https://schema.org/InStock",
+          "url": "https://jweicai.github.io/soloforge-labs/luminasign/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What does SoloForge Labs actually sell?", "acceptedAnswer": { "@type": "Answer", "text": "Three focused commercial lines: GeoPulse Exporter (AI GEO audit and 8-file export site patch), ComplianceMark GPSR Studio (offline EU 6-language vector labels and 221-term TRO scanner), and LuminaSign Custom Studio (custom commercial LED and backlit signage)." } },
+          { "@type": "Question", "name": "Does GeoPulse guarantee #1 rankings in ChatGPT or Perplexity?", "acceptedAnswer": { "@type": "Answer", "text": "No. We never promise guaranteed #1 AI rankings. GeoPulse fixes verified technical gaps (robots.txt, llms.txt, JSON-LD Product/Organization/FAQPage, WAF 403 blocks, and entity consistency) so AI assistants can accurately read and evaluate your factory." } },
+          { "@type": "Question", "name": "Do I have to rebuild my existing factory website to use GeoPulse?", "acceptedAnswer": { "@type": "Answer", "text": "No. GeoPulse delivers a 24-hour surgical patch pack designed to paste directly into WordPress, Shopify, custom HTML, or B2B export sites with zero annual lock-in." } },
+          { "@type": "Question", "name": "Is my SKU or EU Responsible Person data uploaded to any cloud server?", "acceptedAnswer": { "@type": "Answer", "text": "No. ComplianceMark GPSR Studio and GeoPulse web tools run 100% client-side in your browser using offline ECDSA P-256 license verification. Zero SKU lists or supplier data leave your device." } },
+          { "@type": "Question", "name": "Does ComplianceMark GPSR Studio replace an EU Responsible Person (RP)?", "acceptedAnswer": { "@type": "Answer", "text": "No. It automates 6-language vector label formatting, barcodes, QR traceability, Triman marks, and TRO keyword screening. Sellers must still contract a licensed EU RP and verify legal compliance independently." } },
+          { "@type": "Question", "name": "Are the Code-128B barcodes and QR codes in GPSR Studio scannable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both are mathematically generated vector SVGs adhering to ISO/IEC 15417 (107-pattern Code-128B with mod-103 checksum) and ISO/IEC 18004 (QR Version 1-6 Byte mode, EC Level M, 4-module quiet zone)." } },
+          { "@type": "Question", "name": "What is the MOQ and lead time for LuminaSign commercial LED signs?", "acceptedAnswer": { "@type": "Answer", "text": "MOQ is 1 unit. Production and express door-to-door delivery take 7-10 business days after digital proof approval." } },
+          { "@type": "Question", "name": "Are there deposit traps or hidden balance charges on LuminaSign?", "acceptedAnswer": { "@type": "Answer", "text": "No. LuminaSign displays transparent all-in delivered prices ($169-$589 USD) including express shipping, country-matched UL/CE/UKCA/SAA power kit, stainless standoffs, and a 1:1 drilling template." } },
+          { "@type": "Question", "name": "What if a custom LED sign arrives damaged during shipping?", "acceptedAnswer": { "@type": "Answer", "text": "Every sign passes a 4-hour burn-in video test before dispatch. If any acrylic or LED section arrives damaged in transit, we remake and reship a replacement free of charge." } },
+          { "@type": "Question", "name": "Which Incoterms do you support for B2B export orders?", "acceptedAnswer": { "@type": "Answer", "text": "EXW, FOB, CIF, and DDP are supported depending on product line and destination region." } },
+          { "@type": "Question", "name": "Which payment methods are supported in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Global USD payments use compliant Merchant of Record rails (Polar.sh, Creem, Paddle). Domestic CNY orders use Mianbaoduo, WeChat Merchant, or Alipay. Note: Lemon Squeezy stopped new seller registrations on 2026-11-16 and shuts down on 2027-03-31." } },
+          { "@type": "Question", "name": "How can I contact SoloForge Labs directly?", "acceptedAnswer": { "@type": "Answer", "text": "Email support@soloforgelabs.com or submit the consultation form on this page. Direct WhatsApp details are shared immediately upon email response to prevent automated spam." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="pill">SOLOFORGE LABS · COMMERCIAL SUITE v2026</div>
-      <h1>AI-Powered Tools &amp; Global Trade Infrastructure</h1>
-      <p class="lead">围绕跨境电商、外贸 B2B 与全球出海打造的零后端商业化工具矩阵。所有核心应用均支持浏览器本地离线运行、ECDSA P-256 加密授权与双语独立法务合规。</p>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SoloForge Labs">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M18 42L27 20h10l9 22" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 34h20" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="32" cy="48" r="3.5" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SoloForge Labs</strong>
+          <span data-i18n="brandSub">AI 全球贸易基础设施与商业工具</span>
+        </span>
+      </a>
 
-    <main class="grid">
-      <article class="card">
-        <span class="tag tag--sky">Export B2B · AI GEO v1.1</span>
-        <h2>GeoPulse Exporter</h2>
-        <p>外贸站 AI 搜索 12 项检测 + WAF 403 拦截 AI 爬虫诊断、同行 1v1 对比、跨平台实体一致性清单（8 件套交付）、多币种 PI/CI/PL 单证与开发信工作台。</p>
-        <div class="meta">Audit ¥29.9 · Self-Serve ¥199 / $39 · Done-for-You ¥1,980</div>
-        <div class="actions">
-          <a class="btn" href="./geopulse/">打开工作台 →</a>
-          <a class="sub" href="./geopulse/privacy.html">Privacy</a>
-          <a class="sub" href="./geopulse/terms.html">Terms</a>
-        </div>
-      </article>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#solutions" data-i18n="navSolutions">核心产品</a>
+        <a href="#evidence" data-i18n="navEvidence">实测数据</a>
+        <a href="#trust" data-i18n="navTrust">交付与合规</a>
+        <a href="#faq" data-i18n="navFaq">常见问题</a>
+        <a href="#contact" data-i18n="navContact">联系咨询</a>
+      </nav>
 
-      <article class="card">
-        <span class="tag tag--emerald">EU Compliance · GPSR v1.1</span>
-        <h2>ComplianceMark GPSR Studio</h2>
-        <p>欧盟 GPSR 6 语种矢量标签引擎（Code-128B + 真实 ISO QR 追溯码 + 法国 Triman + 热敏连打预设）与 220+ 高危 TRO 律所商标词批量 CSV 扫描器。</p>
-        <div class="meta">Batch Service ¥19.9 · Lifetime ¥99 / $29</div>
-        <div class="actions">
-          <a class="btn" href="./gpsr/">打开工作台 →</a>
-          <a class="sub" href="./gpsr/privacy.html">Privacy</a>
-          <a class="sub" href="./gpsr/refund.html">Refund</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="tag tag--amber">Custom Commercial Signage v1.1</span>
-        <h2>LuminaSign Studio</h2>
-        <p>Upload your own wall photo &amp; Logo PNG/SVG for live glowing previews. Zero deposit traps — all-in delivered price with UL/CE power kit, 4h burn-in video &amp; 1:1 drilling template.</p>
-        <div class="meta">All-In Express $169–$589 · 7–10 Business Days</div>
-        <div class="actions">
-          <a class="btn btn--amber" href="./luminasign/">Launch Studio →</a>
-          <a class="sub" href="./luminasign/privacy.html">Privacy</a>
-          <a class="sub" href="./luminasign/terms.html">Terms</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="tag tag--emerald">Payment Math &amp; Launch</span>
-        <h2>SoloPay &amp; LaunchKit</h2>
-        <p>2026 国内外 8 大收款通道净到手与 12 个月现金流模拟台、24 项双轨首发准备度工作区、8 渠道文案与 MoR 独立法务网页生成器。</p>
-        <div class="meta">Free Calculator · Pro ¥69 / $29 One-time</div>
-        <div class="actions">
-          <a class="btn" href="./solopay/">打开测算台 →</a>
-          <a class="sub" href="./solopay/privacy.html">Privacy</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="tag tag--amber">Multi-Agent Governance OS</span>
-        <h2>OPC Agent OS</h2>
-        <p>交互式一人公司 AI 组织拓扑与 90 分钟驾驶舱配置器、6 大专职 AI 员工编制沙盘、并发边界冲突锁与定制化初始化配置导出。</p>
-        <div class="meta">Core Kit ¥299 / $99 · Team ¥1,999 / $499</div>
-        <div class="actions">
-          <a class="btn btn--amber" href="./agent-os/">打开架构台 →</a>
-          <a class="sub" href="./agent-os/privacy.html">Privacy</a>
-        </div>
-      </article>
-    </main>
-
-    <div class="notice">
-      <strong>2026 支付合规公告：</strong>Lemon Squeezy 已于 2026-11-16 关闭新卖家注册，并将于 2027-03-31 彻底停服清退。SoloForge Labs 全线出海业务统一支持 Polar.sh / Creem / Paddle 等合规 MoR 通道。
+      <div class="header-actions">
+        <button id="langToggleBtn" class="btn-chip" type="button" aria-label="Switch language">EN</button>
+        <button id="themeToggleBtn" class="btn-chip btn-icon" type="button" aria-label="Toggle theme" title="Dark / Light">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <footer>
-      <span>© 2026 SoloForge Labs. All rights reserved.</span>
-      <span>Contact: <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a></span>
-    </footer>
-  </div>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">SOLOFORGE LABS · 跨境电商 × 外贸 B2B × 全球出海</span>
+          <h1 data-i18n="heroTitle">用 AI 自动化工程，武装全球外贸与跨境实业</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            我们打造零冗余、离线隐私优先的商业软件（AI GEO 体检改造、欧盟 GPSR 六语种合规出标），并直连高质量柔性制造交付商用定制 LED 门头标牌。透明一口价、实测数据说话、不吹虚假排名承诺。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solutions" data-i18n="ctaExplore">浏览三大主力业务</a>
+            <a class="btn btn-secondary" href="#evidence" data-i18n="ctaEvidence">查看 10 家真厂实测报告</a>
+            <a class="btn btn-ghost" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num sky tabular">100/100</span>
+            <span class="stat-lbl" data-i18n="statGeo">本官网自检 AI GEO 评级</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num amber tabular">49.4</span>
+            <span class="stat-lbl" data-i18n="statAvg">10 家真实出口工厂实测均分</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num emerald tabular">221</span>
+            <span class="stat-lbl" data-i18n="statTro">GPSR 内置 TRO/违规词条</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num tabular">0 KB</span>
+            <span class="stat-lbl" data-i18n="statCloud">客户 SKU 数据上云流量</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="solKicker">CORE PORTFOLIO · 产品与商业方案矩阵</span>
+          <h2 data-i18n="solTitle">三大对外主力业务 + 两大自研技术底座</h2>
+          <p data-i18n="solLead">每个产品均提供公开可体验前端、独立法务页与透明一次性定价，拒绝高额年费绑架。</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="p-card p-sky">
+            <div class="p-top">
+              <span class="p-badge sky">v1.1 · Export B2B</span>
+              <span class="p-price tabular">¥29.9 – ¥1,980</span>
+            </div>
+            <h3>GeoPulse Exporter</h3>
+            <p data-i18n="pGeoDesc">面向外贸工厂与 SOHO 的 AI 搜索（ChatGPT / Perplexity / Claude）可见度体检与微创改造包：含 WAF 403 阻拦诊断、同行 1v1 对比、8 件套部署 ZIP（含实体一致性清单）与多币种 PI/CI/PL 单证。</p>
+            <ul class="p-list">
+              <li>HTTP 403 / WAF AI 爬虫白名单诊断</li>
+              <li>1v1 竞品差距报告与 15 组英文采购 FAQ</li>
+              <li>不推翻旧官网、0 年费、24 小时交付</li>
+            </ul>
+            <div class="p-actions">
+              <a class="btn btn-primary btn-sm" href="./geopulse/" data-i18n="openTool">打开工作台 →</a>
+              <a class="p-link" href="./geopulse/privacy.html">Privacy</a>
+            </div>
+          </article>
+
+          <article class="p-card p-emerald">
+            <div class="p-top">
+              <span class="p-badge emerald">v1.1 · EU Compliance</span>
+              <span class="p-price tabular">¥19.9 – ¥99 / $29</span>
+            </div>
+            <h3>ComplianceMark GPSR Studio</h3>
+            <p data-i18n="pGpsrDesc">100% 浏览器离线欧盟 GPSR（EU 2023/988）6 国语种矢量标签生成器与跨境 Listing TRO 风控扫描器，支持爆款数据零上传本地批处理。</p>
+            <ul class="p-list">
+              <li>ISO/IEC 15417 Code-128B + ISO/IEC 18004 QR 追溯码</li>
+              <li>法国强制 Triman / INFO-TRI + 热敏连打预设</li>
+              <li>221 条高频 TRO 律所商标词库 + 整店 CSV 扫表</li>
+            </ul>
+            <div class="p-actions">
+              <a class="btn btn-primary btn-sm" href="./gpsr/" data-i18n="openTool">打开工作台 →</a>
+              <a class="p-link" href="./gpsr/refund.html">Refund</a>
+            </div>
+          </article>
+
+          <article class="p-card p-amber">
+            <div class="p-top">
+              <span class="p-badge amber">v1.1 · Custom Signage</span>
+              <span class="p-price tabular">$169 – $589 USD</span>
+            </div>
+            <h3>LuminaSign Custom Studio</h3>
+            <p data-i18n="pLumDesc">面向欧美独立咖啡馆、美甲沙龙与零售门面的商用定制 LED 霓虹与 3D 亚克力背光字工作室。支持上传自家墙面照片与 Logo PNG/SVG 拖拽发光预览。</p>
+            <ul class="p-list">
+              <li>零定金陷阱全包一口价（MOQ 1 件 · 7–10 工作日）</li>
+              <li>UL/CE/UKCA/SAA 安规电源 + 1:1 钻孔定位图纸</li>
+              <li>4 小时通电老化视频 + 运输破损免费重做</li>
+            </ul>
+            <div class="p-actions">
+              <a class="btn btn-amber btn-sm" href="./luminasign/" data-i18n="launchStudio">进入定制台 →</a>
+              <a class="p-link" href="./luminasign/terms.html">Terms</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="foundation-row">
+          <div class="f-card">
+            <div>
+              <span class="p-badge muted">Foundation · Payment Math</span>
+              <h4>SoloPay &amp; LaunchKit</h4>
+              <p data-i18n="fPayDesc">2026 国内外 8 大收款通道净到手与 12 个月现金流测算台 + 双语独立法务页生成器。</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="./solopay/">打开测算台 →</a>
+          </div>
+          <div class="f-card">
+            <div>
+              <span class="p-badge muted">Foundation · Multi-Agent OS</span>
+              <h4>OPC Agent OS</h4>
+              <p data-i18n="fOsDesc">一人公司多 Agent 任务治理拓扑、并发边界冲突锁与 6 大专职 AI 员工编制沙盘。</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="./agent-os/">打开架构台 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empirical Field Evidence -->
+    <section id="evidence" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="evKicker">EMPIRICAL FIELD BENCHMARK · 真实市场压测样本</span>
+          <h2 data-i18n="evTitle">不用猜需求：10 家真实中国出口工厂官网 AI GEO 实测</h2>
+          <p data-i18n="evLead">2026-12-25 实测深圳、东莞、宁波 10 家在营定制包装与 CNC 出口工厂官网（非自造测试页面），结果直接验证痛点真实存在：</p>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="ev-card">
+            <div class="ev-val tabular amber">49.4 / 100</div>
+            <div class="ev-label" data-i18n="ev1">8 家可直达工厂真实均分（最低 17，最高 84）</div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-val tabular red">0 / 8 (0%)</div>
+            <div class="ev-label" data-i18n="ev2">Product JSON-LD Schema 通过率（全军覆没）</div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-val tabular sky">1 / 8 (12.5%)</div>
+            <div class="ev-label" data-i18n="ev3">正确配置 /llms.txt 与 FAQPage 的工厂占比</div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-val tabular red">HTTP 403</div>
+            <div class="ev-label" data-i18n="ev4">部分高防厂站直接用 WAF 拦截 AI 爬虫抓取</div>
+          </div>
+        </div>
+
+        <div class="honesty-note" data-i18n="evHonesty">
+          <strong>诚实口径声明：</strong>SoloForge Labs 不作“装完必排第一”或“包出大单”的虚假承诺。GeoPulse 解决的是让 AI 大模型能够稳定、准确读取你的工厂规格、MOQ、认证与询盘通道；ComplianceMark 为离线排版与初筛工具，不构成法律意见或替代持牌欧代服务。
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery, Standards & Trust -->
+    <section id="trust" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="trKicker">DELIVERY, COMPLIANCE &amp; PRIVACY</span>
+          <h2 data-i18n="trTitle">透明交付条款、支持标准与 2026 合规收银架构</h2>
+        </div>
+
+        <div class="trust-grid">
+          <div class="t-card">
+            <h3 data-i18n="t1Title">贸易与交付条款</h3>
+            <ul>
+              <li><strong>MOQ：</strong>1 unit for software licenses &amp; custom LED signage; flexible MOQ for B2B OEM export programs.</li>
+              <li><strong>Lead Time：</strong>2 hours audit report · 24 hours GeoPulse delivery pack · 7–10 business days express for custom signage after proof approval.</li>
+              <li><strong>Incoterms：</strong>EXW, FOB, CIF, DDP supported.</li>
+            </ul>
+          </div>
+          <div class="t-card">
+            <h3 data-i18n="t2Title">覆盖的技术与合规标准</h3>
+            <ul>
+              <li>条码与追溯：ISO/IEC 15417 Code-128B、ISO/IEC 18004 QR Code、FR Triman / INFO-TRI。</li>
+              <li>产品与合作工厂支持标准：UL、CE、UKCA、RoHS、ISO 9001、FSC。</li>
+              <li>安全授权：浏览器原生 Web Crypto <strong>ECDSA P-256</strong> 离线验签。</li>
+            </ul>
+          </div>
+          <div class="t-card">
+            <h3 data-i18n="t3Title">2026 合规双轨收款</h3>
+            <ul>
+              <li>海外美元（MoR 代扣税）：<strong>Polar.sh / Creem / Paddle</strong>。</li>
+              <li>国内人民币：<strong>面包多 / 微信商户号 / 支付宝</strong>。</li>
+              <li>避坑公告：Lemon Squeezy 已于 2026-11-16 停止新开，2027-03-31 停服。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">FAQ · 常见问题</span>
+          <h2 data-i18n="faqTitle">采购与合作前最关心的 12 个问题</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <span class="kicker">DIRECT INQUIRY · 业务咨询与定制</span>
+          <h2 data-i18n="contactTitle">联系 SoloForge Labs</h2>
+          <p class="hero-lead" data-i18n="contactLead">无论是外贸工厂 AI GEO 改造、批量欧盟 GPSR 标签服务，还是欧美商业门店发光字定制，填写简表即可生成询盘摘要并直连邮箱（首封回复后提供专属 WhatsApp 对接）。</p>
+          <div class="contact-links">
+            <a class="c-pill" href="mailto:support@soloforgelabs.com">Email: support@soloforgelabs.com</a>
+            <a class="c-pill" href="./llms-full.txt" target="_blank" rel="noopener">AI Reference: llms-full.txt</a>
+            <a class="c-pill" href="./sitemap.xml" target="_blank" rel="noopener">Sitemap.xml</a>
+          </div>
+        </div>
+
+        <form id="inquiryForm" class="inquiry-form">
+          <div class="field">
+            <label for="inqName" data-i18n="lblName">联系人 / 公司名称</label>
+            <input id="inqName" type="text" required placeholder="e.g. Shenzhen NovaPack Ltd." />
+          </div>
+          <div class="field">
+            <label for="inqEmail" data-i18n="lblEmail">回复邮箱</label>
+            <input id="inqEmail" type="email" required placeholder="buyer@company.com" />
+          </div>
+          <div class="field">
+            <label for="inqProduct" data-i18n="lblProduct">咨询业务</label>
+            <select id="inqProduct">
+              <option value="GeoPulse Exporter">GeoPulse Exporter（AI GEO 体检/改造）</option>
+              <option value="ComplianceMark GPSR Studio">ComplianceMark GPSR Studio（标签/TRO）</option>
+              <option value="LuminaSign Custom Studio">LuminaSign Custom Studio（定制发光字）</option>
+              <option value="Partnership / OEM">B2B 合作 / OEM 定制</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inqMsg" data-i18n="lblMsg">需求简述</label>
+            <textarea id="inqMsg" rows="3" required placeholder="官网 URL、SKU 数量、或目标发光字尺寸与地区..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSendInquiry">生成咨询单并打开邮箱</button>
+          <div id="inqResult" class="inq-result" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>SoloForge Labs</strong> · <a href="mailto:support@soloforgelabs.com">support@soloforgelabs.com</a> · Updated 2026-12-25</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy / 隐私政策</a>
+        <a href="./terms.html">Terms / 服务条款</a>
+        <a href="./refund.html">Refund / 退款政策</a>
+        <a href="./robots.txt">robots.txt</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
 </body>
 </html>

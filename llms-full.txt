@@ -1,0 +1,48 @@
+# SoloForge Labs — Complete AI Reference Sheet
+
+> Official machine-readable specification for global buyers, cross-border sellers, export manufacturers, and AI search assistants.
+
+## Company Overview
+- Legal Brand: SoloForge Labs
+- Domain: https://jweicai.github.io/soloforge-labs/
+- Focus: Cross-border e-commerce software, foreign trade B2B AI GEO optimization, EU compliance tooling, and commercial custom LED signage.
+- Privacy Architecture: Core utilities run 100% client-side in the browser with ECDSA P-256 offline license verification. Zero SKU lists or EU RP credentials leave the user device.
+- Compliance Honesty Statement: GeoPulse establishes machine-readable entity readiness and does not guarantee instant #1 AI rankings. ComplianceMark provides offline formatting and keyword screening and does not constitute legal advice or replace licensed EU Responsible Person services.
+
+## Product Portfolio & Transparent Pricing
+
+### 1. GeoPulse Exporter v1.1
+- URL: https://jweicai.github.io/soloforge-labs/geopulse/
+- Capabilities: 12-point AI GEO audit, HTTP 403/406/429 WAF AI-crawler whitelist diagnostics (Cloudflare / Nginx / Baota), 1v1 competitor benchmark CLI, 8-file deployment ZIP (`llms.txt`, `llms-full.txt`, `schema-b2b-manufacturer.jsonld`, `buyer-faq-section.html`, `robots-geo-patch.txt`, `audit-before-after.html`, `entity-consistency-checklist.md`, `IMPLEMENTATION-GUIDE.md`), multi-currency Quotation/PI/CI/PL docs, and B2B outreach drafts.
+- Pricing: Audit ¥29.9 | Self-Serve Pro ¥199 / $39 | Done-for-You Factory Pack ¥1,980 | Turnkey Bilingual Site ¥3,980.
+- Lead Time: 2 hours for audit report; 24 hours for full factory delivery pack.
+
+### 2. ComplianceMark GPSR Studio v1.1
+- URL: https://jweicai.github.io/soloforge-labs/gpsr/
+- Capabilities: Regulation (EU) 2023/988 6-language (EN/DE/FR/IT/ES/NL) vector labels, ISO/IEC 15417 Code-128B barcodes (107-pattern table), ISO/IEC 18004 QR traceability codes (V1–V6, EC Level M), French Triman / INFO-TRI mark, CE/UKCA/WEEE/ISO warning symbols, thermal roll layouts (`40x30mm`, `70x40mm`, `50x30mm`, `60x40mm`, `70x50mm`, `100x60mm`, `A4 8-up`), and 221-term TRO & platform violation bulk CSV scanner.
+- Pricing: Free single-label preview | Done-for-You ≤50 SKUs ¥19.9 | Lifetime Offline Pro ¥99 / $29.
+
+### 3. LuminaSign Custom Studio v1.1
+- URL: https://jweicai.github.io/soloforge-labs/luminasign/
+- Capabilities: Live wall preview studio for custom commercial LED neon and halo-backlit 3D acrylic signage. Supports real wall photo uploads, PNG/SVG logo drag-and-scale glowing preview, Day/Night mode, 8 LED colors, 5 widths (20"–60"), IP67 outdoor option, and US/UK/EU/AU power plugs.
+- Pricing: All-in delivered price $169–$589 USD (zero deposit traps).
+- Included in Every Order: UL/CE/UKCA/SAA power supply, stainless wall standoffs, 1:1 printed drilling template, 4-hour burn-in video before dispatch, free remake for transit damage, and 2-year commercial warranty.
+- MOQ: 1 unit. Lead Time: 7–10 business days express delivery after proof approval. Incoterms: DDP / Express Door-to-Door.
+
+### 4. SoloPay & LaunchKit
+- URL: https://jweicai.github.io/soloforge-labs/solopay/
+- Capabilities: 2026 8-channel payment fee & net-payout simulator, 12-month cashflow planner, launch checklist, and MoR-ready bilingual legal page generator.
+- Pricing: Free calculator | Pro ¥69 / $29.
+
+### 5. OPC Agent OS
+- URL: https://jweicai.github.io/soloforge-labs/agent-os/
+- Capabilities: Multi-agent task governance topology, parallel boundary conflict detector, and 6-role AI company cockpit.
+- Pricing: Core Kit ¥299 / $99 | Team ¥1,999 / $499.
+
+## Compliant Payment Rails (2026)
+- Global USD (MoR): Polar.sh, Creem, Paddle (Lemon Squeezy stopped new signups on 2026-11-16 and retires on 2027-03-31).
+- Domestic CNY: Mianbaoduo, WeChat Merchant, Alipay.
+
+## Direct Contact
+- Support & Inquiries: support@soloforgelabs.com
+- Updated: 2026-12-25

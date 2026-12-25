@@ -1,0 +1,20 @@
+# SoloForge Labs — AI Search & GEO robots.txt
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jweicai.github.io/soloforge-labs/sitemap.xml
