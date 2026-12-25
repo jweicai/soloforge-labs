@@ -35,7 +35,29 @@
       metaMount: 'Mount kit included',
       ctaOrder: 'Order This Sign',
       ctaLogo: 'Custom Logo RFQ',
-      stepText: 'Your Sign Text (1–3 Lines)',
+      stepText: 'Your Sign Text or Custom Logo',
+      zeroDepositNote: 'Zero Deposit Traps — Real All-In Delivered Price ($169–$589). No $20 deposit tricks; express shipping, UL/CE power kit & 1:1 drilling template included.',
+      uploadWallBtn: '+ Your Wall Photo',
+      clearWallBtn: 'Reset Wall',
+      modeTextLabel: 'Text Sign',
+      modeLogoLabel: 'Custom Logo PNG / SVG',
+      uploadLogoBtn: 'Upload Logo (PNG / SVG)',
+      sampleLogoBtn: 'Try Sample Emblem',
+      logoScaleLbl: 'Logo Scale',
+      dragHint: 'Drag the sign directly on the wall to position it.',
+      resetPosBtn: 'Center Position',
+      quoteGuaranteeLine: 'All-in transparent price · 4-hour burn-in video before dispatch · 100% free remake if damaged in transit',
+      boxTitle: "What's In The Box (Every Order)",
+      boxItem1: 'Custom Commercial LED / 3D Backlit Sign (pre-mounted on clear or contour acrylic)',
+      boxItem2: 'Country-Matched UL / CE / UKCA / SAA Certified Power Supply & Lead Wire',
+      boxItem3: 'Brushed Stainless Wall Standoffs, Anchors & Screws',
+      boxItem4: '1:1 Printed Wall Drilling Template (align & install in under 15 minutes)',
+      boxItem5: 'Optional RF Wireless Remote Dimmer (+$19)',
+      guarTitle: '10-Day Delivery & Risk-Free Guarantee',
+      guarItem1: 'Zero Deposit Traps: Exact all-in delivered price shown upfront — no surprise balance quotes.',
+      guarItem2: '4-Hour Burn-In Video: We film your lit sign after a 4-hour test before it leaves the studio.',
+      guarItem3: 'Free Transit Damage Remake: If any acrylic or LED section arrives damaged, we remake & reship free.',
+      guarItem4: '2-Year Commercial Warranty: Full coverage on LED modules and power transformers.',
       stepFont: 'Typography Style',
       stepColor: 'Optical LED Glow Color',
       stepBacking: 'Acrylic Backing Shape',
@@ -134,7 +156,29 @@
       metaMount: '附赠安装五金包',
       ctaOrder: '立即订购此配置',
       ctaLogo: '图形 Logo 定制',
-      stepText: '标牌文字内容（1–3 行）',
+      stepText: '标牌文字内容或自定义 Logo',
+      zeroDepositNote: '零定金陷阱 — 页面所见即全包直达一口价（$169–$589）。拒绝 $20 假定金套路，含特快运费、安规电源与 1:1 钻孔定位图纸。',
+      uploadWallBtn: '+ 上传自家墙面照',
+      clearWallBtn: '恢复默认墙',
+      modeTextLabel: '文字标牌',
+      modeLogoLabel: '自定义 Logo PNG / SVG',
+      uploadLogoBtn: '上传 Logo (PNG / SVG)',
+      sampleLogoBtn: '载入示例徽标',
+      logoScaleLbl: 'Logo 缩放',
+      dragHint: '可在墙面画布上直接拖拽标牌调整安装位置。',
+      resetPosBtn: '居中复位',
+      quoteGuaranteeLine: '全包一口价 · 发货前 4 小时通电老化视频确认 · 运输破损 100% 免费重做',
+      boxTitle: '每单标准装箱清单',
+      boxItem1: '定制商业级 LED / 3D 背光亚克力立体标牌（预装背板）',
+      boxItem2: '目标国匹配 UL / CE / UKCA / SAA 安规认证电源与连接线',
+      boxItem3: '拉丝不锈钢广告钉、膨胀管与安装螺丝包',
+      boxItem4: '1:1 印刷墙面钻孔定位纸模板（15 分钟轻松对齐上墙）',
+      boxItem5: '可选配无线射频遥控调光器（+$19）',
+      guarTitle: '10 日特快交付与无风险保障',
+      guarItem1: '零定金陷阱：前台透明显示全包直达价，无隐藏加价。',
+      guarItem2: '4 小时老化视频：出厂前连续通电 4 小时实拍确认后发货。',
+      guarItem3: '运输破损免费重做：签收发现碎裂或灯珠异常，免费重做补发。',
+      guarItem4: '2 年商业级质保：覆盖 LED 光源模块与电源变压器。',
       stepFont: '商业字体风格',
       stepColor: '光学 LED 辉光色',
       stepBacking: '亚克力背板造型',
@@ -339,7 +383,25 @@
     plug: 'US',
     dimmer: false,
     activeOrderCode: '',
+    mode: 'text', // 'text' | 'logo'
+    customWallDataUrl: '',
+    logoDataUrl: '',
+    logoScale: 88,
+    offsetX: 0,
+    offsetY: 0,
   };
+
+  const SAMPLE_LOGO_SVG =
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 156" fill="none">
+        <rect x="8" y="8" width="244" height="140" rx="22" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M100 62h44v20a22 22 0 0 1-44 0V62Z" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M144 66h10a9.5 9.5 0 0 1 0 19h-10" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M112 49c0-8 7-8 7-16M128 49c0-8 7-8 7-16" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+        <text x="130" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#FFFFFF">BREW HOUSE</text>
+      </svg>`
+    );
 
   function generateCode(prefix) {
     const d = new Date();
@@ -533,29 +595,64 @@
     wallStage.setAttribute('data-lighting', state.lighting);
     wallStage.style.setProperty('--led-color', color.hex);
     wallStage.style.setProperty('--led-core', color.core);
+    if (state.customWallDataUrl) {
+      wallStage.style.backgroundImage = `url("${state.customWallDataUrl}")`;
+      wallStage.style.backgroundSize = 'cover';
+      wallStage.style.backgroundPosition = 'center';
+    } else {
+      wallStage.style.backgroundImage = '';
+      wallStage.style.backgroundSize = '';
+      wallStage.style.backgroundPosition = '';
+    }
+    const clearWallBtn = document.getElementById('clearWallBtn');
+    if (clearWallBtn) clearWallBtn.hidden = !state.customWallDataUrl;
 
     document.querySelectorAll('.light-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-lighting') === state.lighting);
     });
+
+    const isLogoMode = state.mode === 'logo';
+    const modeTextBtn = document.getElementById('modeTextBtn');
+    const modeLogoBtn = document.getElementById('modeLogoBtn');
+    const textPanel = document.getElementById('textModePanel');
+    const logoPanel = document.getElementById('logoModePanel');
+    if (modeTextBtn && modeLogoBtn && textPanel && logoPanel) {
+      modeTextBtn.classList.toggle('active', !isLogoMode);
+      modeLogoBtn.classList.toggle('active', isLogoMode);
+      textPanel.hidden = isLogoMode;
+      logoPanel.hidden = !isLogoMode;
+    }
 
     const cleanText = state.text.trim() || 'YOUR BRAND';
     const lines = cleanText.split('\n').slice(0, 3);
     const maxLen = Math.max(...lines.map((l) => l.length), 1);
 
     const preview = document.getElementById('signTextPreview');
-    preview.textContent = lines.join('\n');
-    preview.className = `sign-text font-${state.font}`;
-    // Responsive font size tuned by text length & sign scale (prevents mid-word wrap at 375px)
-    const basePx = maxLen <= 6 ? 50 : maxLen <= 10 ? 38 : maxLen <= 14 ? 30 : 23;
-    const sizedPx = Math.round(basePx * (0.76 + size.scaleRatio * 0.30));
-    const vwFactor = maxLen <= 6 ? 7.4 : maxLen <= 10 ? 5.6 : maxLen <= 14 ? 4.4 : 3.4;
-    preview.style.fontSize = `clamp(15px, min(${sizedPx}px, ${vwFactor}vw), 56px)`;
+    const logoImg = document.getElementById('signLogoPreview');
+    if (isLogoMode && state.logoDataUrl) {
+      preview.hidden = true;
+      logoImg.hidden = false;
+      logoImg.src = state.logoDataUrl;
+      logoImg.style.width = `${state.logoScale}%`;
+    } else {
+      preview.hidden = false;
+      if (logoImg) logoImg.hidden = true;
+      preview.textContent = lines.join('\n');
+      preview.className = `sign-text font-${state.font}`;
+      const basePx = maxLen <= 6 ? 50 : maxLen <= 10 ? 38 : maxLen <= 14 ? 30 : 23;
+      const sizedPx = Math.round(basePx * (0.76 + size.scaleRatio * 0.30));
+      const vwFactor = maxLen <= 6 ? 7.4 : maxLen <= 10 ? 5.6 : maxLen <= 14 ? 4.4 : 3.4;
+      preview.style.fontSize = `clamp(15px, min(${sizedPx}px, ${vwFactor}vw), 56px)`;
+    }
 
     const plate = document.getElementById('signPlate');
     plate.className = `sign-plate backing-${state.backing} craft-${state.craft}`;
 
     const mount = document.getElementById('signMount');
     mount.style.width = `${Math.round(size.scaleRatio * 92)}%`;
+    mount.style.transform = `translate(${state.offsetX}px, ${state.offsetY}px)`;
+    const scaleReadout = document.getElementById('logoScaleValue');
+    if (scaleReadout) scaleReadout.textContent = `${state.logoScale}%`;
 
     document.getElementById('dimRulerText').textContent = `${size.widthIn}" / ${size.widthCm} cm`;
     document.getElementById('lineCount').textContent = `${lines.length} / 3 ${t('linesUnit')}`;
@@ -879,6 +976,95 @@
     state.dimmer = e.target.checked;
     renderStageAndQuote();
   });
+
+  // v1.1 Real Wall Photo Upload + Custom Logo Glow Preview + Drag to Position
+  const wallInput = document.getElementById('wallPhotoUpload');
+  document.getElementById('uploadWallBtn').addEventListener('click', () => wallInput.click());
+  wallInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.customWallDataUrl = String(reader.result || '');
+      renderStageAndQuote();
+      showToast(state.lang === 'zh' ? '已载入本地墙面照片（零上传）' : 'Your wall photo loaded locally.');
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('clearWallBtn').addEventListener('click', () => {
+    state.customWallDataUrl = '';
+    wallInput.value = '';
+    renderStageAndQuote();
+  });
+
+  document.getElementById('modeTextBtn').addEventListener('click', () => {
+    state.mode = 'text';
+    renderStageAndQuote();
+  });
+  document.getElementById('modeLogoBtn').addEventListener('click', () => {
+    state.mode = 'logo';
+    if (!state.logoDataUrl) state.logoDataUrl = SAMPLE_LOGO_SVG;
+    renderStageAndQuote();
+  });
+  const logoInput = document.getElementById('logoUploadInput');
+  document.getElementById('triggerLogoUploadBtn').addEventListener('click', () => logoInput.click());
+  logoInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.mode = 'logo';
+      state.logoDataUrl = String(reader.result || '');
+      renderStageAndQuote();
+      showToast(state.lang === 'zh' ? '已载入自定义 Logo 预览' : 'Custom logo loaded onto wall.');
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('loadSampleLogoBtn').addEventListener('click', () => {
+    state.mode = 'logo';
+    state.logoDataUrl = SAMPLE_LOGO_SVG;
+    renderStageAndQuote();
+  });
+  document.getElementById('logoScaleSlider').addEventListener('input', (e) => {
+    state.logoScale = Number(e.target.value) || 88;
+    renderStageAndQuote();
+  });
+  document.getElementById('resetSignPosBtn').addEventListener('click', () => {
+    state.offsetX = 0;
+    state.offsetY = 0;
+    renderStageAndQuote();
+  });
+
+  // Smooth pointer drag-to-position on #signMount inside #wallStage
+  (function bindDragSign() {
+    const mount = document.getElementById('signMount');
+    const stage = document.getElementById('wallStage');
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let baseX = 0;
+    let baseY = 0;
+    mount.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseX = state.offsetX;
+      baseY = state.offsetY;
+      mount.setPointerCapture(e.pointerId);
+    });
+    mount.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = stage.getBoundingClientRect();
+      const maxX = Math.max(40, rect.width * 0.36);
+      const maxY = Math.max(40, rect.height * 0.34);
+      state.offsetX = Math.max(-maxX, Math.min(maxX, Math.round(baseX + (e.clientX - startX))));
+      state.offsetY = Math.max(-maxY, Math.min(maxY, Math.round(baseY + (e.clientY - startY))));
+      mount.style.transform = `translate(${state.offsetX}px, ${state.offsetY}px)`;
+    });
+    const endDrag = () => { dragging = false; };
+    mount.addEventListener('pointerup', endDrag);
+    mount.addEventListener('pointercancel', endDrag);
+  })();
 
   document.getElementById('themeToggle').addEventListener('click', () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';

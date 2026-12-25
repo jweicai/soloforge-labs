@@ -115,6 +115,293 @@
   }
 
   // =========================================================================
+  // 1B. Pure-JS ISO/IEC 18004 QR Code Generator (Byte Mode, EC Level M, V1-V6)
+  //     Zero dependencies. Real GF(256) Reed-Solomon + BCH(15,5) format bits.
+  // =========================================================================
+  const QR_SPEC_M = [
+    null,
+    { v: 1, size: 21, total: 26, data: 16, ecPerBlock: 10, blocks: 1, dataPerBlock: 16, align: [] },
+    { v: 2, size: 25, total: 44, data: 28, ecPerBlock: 16, blocks: 1, dataPerBlock: 28, align: [6, 18] },
+    { v: 3, size: 29, total: 70, data: 44, ecPerBlock: 26, blocks: 1, dataPerBlock: 44, align: [6, 22] },
+    { v: 4, size: 33, total: 100, data: 64, ecPerBlock: 18, blocks: 2, dataPerBlock: 32, align: [6, 26] },
+    { v: 5, size: 37, total: 134, data: 86, ecPerBlock: 24, blocks: 2, dataPerBlock: 43, align: [6, 30] },
+    { v: 6, size: 41, total: 172, data: 108, ecPerBlock: 16, blocks: 4, dataPerBlock: 27, align: [6, 34] },
+  ];
+
+  const QR_GF_EXP = new Uint8Array(512);
+  const QR_GF_LOG = new Uint8Array(256);
+  (function initQrGf() {
+    let x = 1;
+    for (let i = 0; i < 255; i += 1) {
+      QR_GF_EXP[i] = x;
+      QR_GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i += 1) {
+      QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    }
+  })();
+
+  function qrGfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+  }
+
+  function qrRsGeneratorPoly(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i += 1) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = QR_GF_EXP[i];
+      for (let j = 0; j < poly.length; j += 1) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= qrGfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function qrRsEncode(dataBytes, ecLen) {
+    const gen = qrRsGeneratorPoly(ecLen);
+    const buf = new Array(dataBytes.length + ecLen).fill(0);
+    for (let i = 0; i < dataBytes.length; i += 1) buf[i] = dataBytes[i];
+    for (let i = 0; i < dataBytes.length; i += 1) {
+      const coef = buf[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j += 1) {
+          buf[i + j] ^= qrGfMul(gen[j], coef);
+        }
+      }
+    }
+    return buf.slice(dataBytes.length);
+  }
+
+  function qrFormatBitsM(maskId) {
+    // EC Level M = 00, mask = 3 bits -> 5-bit data
+    const data = (0b00 << 3) | (maskId & 7);
+    let rem = data << 10;
+    for (let i = 14; i >= 10; i -= 1) {
+      if ((rem >> i) & 1) {
+        rem ^= 0x537 << (i - 10);
+      }
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const out = [];
+    for (let i = 0; i < str.length; i += 1) {
+      const c = str.charCodeAt(i);
+      if (c < 128) out.push(c);
+      else if (c < 2048) {
+        out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+    }
+    return out;
+  }
+
+  function encodeQrMatrix(rawText) {
+    let text = String(rawText || '').trim() || 'https://soloforgelabs.com';
+    let payload = utf8Bytes(text);
+    // Max capacity for V6-M byte mode is 106 bytes; safely trim if longer
+    if (payload.length > 106) {
+      text = text.slice(0, 100);
+      payload = utf8Bytes(text);
+      while (payload.length > 106) {
+        text = text.slice(0, -1);
+        payload = utf8Bytes(text);
+      }
+    }
+    let spec = QR_SPEC_M[6];
+    for (let v = 1; v <= 6; v += 1) {
+      // Byte mode header: 4 mode bits + 8 count bits = 12 bits
+      if (payload.length + 2 <= QR_SPEC_M[v].data) {
+        spec = QR_SPEC_M[v];
+        break;
+      }
+    }
+
+    // Build bitstream
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i -= 1) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(payload.length, 8);
+    for (let i = 0; i < payload.length; i += 1) pushBits(payload[i], 8);
+
+    const maxDataBits = spec.data * 8;
+    const terminator = Math.min(4, maxDataBits - bits.length);
+    for (let i = 0; i < terminator; i += 1) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCodewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let k = 0; k < 8; k += 1) b = (b << 1) | bits[i + k];
+      dataCodewords.push(b);
+    }
+    const padBytes = [0xec, 0x11];
+    let pIdx = 0;
+    while (dataCodewords.length < spec.data) {
+      dataCodewords.push(padBytes[pIdx % 2]);
+      pIdx += 1;
+    }
+
+    // Split into RS blocks and interleave
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let b = 0; b < spec.blocks; b += 1) {
+      const blk = dataCodewords.slice(offset, offset + spec.dataPerBlock);
+      offset += spec.dataPerBlock;
+      dataBlocks.push(blk);
+      ecBlocks.push(qrRsEncode(blk, spec.ecPerBlock));
+    }
+
+    const interleaved = [];
+    for (let i = 0; i < spec.dataPerBlock; i += 1) {
+      for (let b = 0; b < spec.blocks; b += 1) interleaved.push(dataBlocks[b][i]);
+    }
+    for (let i = 0; i < spec.ecPerBlock; i += 1) {
+      for (let b = 0; b < spec.blocks; b += 1) interleaved.push(ecBlocks[b][i]);
+    }
+
+    // Initialize matrix & reserved map
+    const N = spec.size;
+    const mat = Array.from({ length: N }, () => new Array(N).fill(0));
+    const reserved = Array.from({ length: N }, () => new Array(N).fill(false));
+
+    const setMod = (r, c, val, isRes) => {
+      if (r < 0 || c < 0 || r >= N || c >= N) return;
+      mat[r][c] = val ? 1 : 0;
+      if (isRes) reserved[r][c] = true;
+    };
+
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr += 1) {
+        for (let dc = -1; dc <= 7; dc += 1) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || c < 0 || r >= N || c >= N) continue;
+          const inCore = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          let dark = false;
+          if (inCore) {
+            const onOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            dark = onOuter || inCenter;
+          }
+          setMod(r, c, dark ? 1 : 0, true);
+        }
+      }
+    };
+
+    placeFinder(0, 0);
+    placeFinder(0, N - 7);
+    placeFinder(N - 7, 0);
+
+    // Alignment patterns (V2-V6)
+    if (spec.align.length >= 2) {
+      for (let i = 0; i < spec.align.length; i += 1) {
+        for (let j = 0; j < spec.align.length; j += 1) {
+          const cr = spec.align[i];
+          const cc = spec.align[j];
+          if ((cr === 6 && cc === 6) || (cr === 6 && cc === N - 7) || (cr === N - 7 && cc === 6)) {
+            continue;
+          }
+          for (let dr = -2; dr <= 2; dr += 1) {
+            for (let dc = -2; dc <= 2; dc += 1) {
+              const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+              setMod(cr + dr, cc + dc, dark ? 1 : 0, true);
+            }
+          }
+        }
+      }
+    }
+
+    // Timing patterns on row 6 and col 6
+    for (let i = 8; i < N - 8; i += 1) {
+      const bit = i % 2 === 0 ? 1 : 0;
+      setMod(6, i, bit, true);
+      setMod(i, 6, bit, true);
+    }
+
+    // Dark module & reserve format info strips
+    setMod(4 * spec.v + 9, 8, 1, true);
+    for (let i = 0; i < 9; i += 1) {
+      if (!reserved[8][i]) reserved[8][i] = true;
+      if (!reserved[i][8]) reserved[i][8] = true;
+    }
+    for (let i = 0; i < 8; i += 1) {
+      reserved[8][N - 1 - i] = true;
+      reserved[N - 1 - i][8] = true;
+    }
+
+    // Place data + EC bits in zigzag columns
+    const bitStream = [];
+    for (let i = 0; i < interleaved.length; i += 1) {
+      for (let k = 7; k >= 0; k -= 1) bitStream.push((interleaved[i] >> k) & 1);
+    }
+    let bitIdx = 0;
+    let upward = true;
+    for (let col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col -= 1;
+      for (let step = 0; step < N; step += 1) {
+        const row = upward ? N - 1 - step : step;
+        for (let dc = 0; dc < 2; dc += 1) {
+          const c = col - dc;
+          if (!reserved[row][c]) {
+            const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx] : 0;
+            bitIdx += 1;
+            // Deterministic Mask 0: (row + col) % 2 === 0
+            const masked = ((row + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+            mat[row][c] = masked;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Write BCH(15,5) format info for EC Level M + Mask 0
+    const fmt = qrFormatBitsM(0);
+    for (let i = 0; i < 6; i += 1) setMod(8, i, (fmt >> i) & 1, true);
+    setMod(8, 7, (fmt >> 6) & 1, true);
+    setMod(8, 8, (fmt >> 7) & 1, true);
+    setMod(7, 8, (fmt >> 8) & 1, true);
+    for (let i = 9; i < 15; i += 1) setMod(14 - i, 8, (fmt >> i) & 1, true);
+
+    for (let i = 0; i < 8; i += 1) setMod(N - 1 - i, 8, (fmt >> i) & 1, true);
+    for (let i = 8; i < 15; i += 1) setMod(8, N - 15 + i, (fmt >> i) & 1, true);
+
+    return { version: spec.v, size: N, matrix: mat, quietZone: 4, text };
+  }
+
+  function renderQrSvg(text, x, y, size) {
+    const qr = encodeQrMatrix(text);
+    const qz = qr.quietZone;
+    const total = qr.size + qz * 2;
+    const cell = size / total;
+    let rects = `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>`;
+    for (let r = 0; r < qr.size; r += 1) {
+      for (let c = 0; c < qr.size; c += 1) {
+        if (qr.matrix[r][c]) {
+          const rx = (x + (c + qz) * cell).toFixed(3);
+          const ry = (y + (r + qz) * cell).toFixed(3);
+          const cw = (cell + 0.04).toFixed(3);
+          rects += `<rect x="${rx}" y="${ry}" width="${cw}" height="${cw}" fill="#000000"/>`;
+        }
+      }
+    }
+    return `<g class="gpsr-qr-code" data-qr-version="${qr.version}" data-qr-size="${qr.size}">${rects}</g>`;
+  }
+
+  // =========================================================================
   // 2. EU GPSR 6-Language Official Field Lexicon (EN / DE / FR / IT / ES / NL)
   // =========================================================================
   const LANG_ORDER = ['en', 'de', 'fr', 'it', 'es', 'nl'];
@@ -338,12 +625,36 @@
       </g>`;
   }
 
+  function symbolTriman(x, y, h) {
+    // French mandatory Triman + INFO-TRI badge (Decree n° 2014-1577 / AGEC Law)
+    const s = (h / 40).toFixed(3);
+    return `
+      <g class="symbol-triman" transform="translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${s})">
+        <rect x="0" y="0" width="60" height="40" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+        <rect x="2" y="2" width="12" height="10" rx="1.5" fill="#000000"/>
+        <text x="8" y="9.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="900" fill="#ffffff">FR</text>
+        <circle cx="22" cy="14" r="3.6" fill="#000000"/>
+        <path d="M18 20h8l-1.5 9h-5z" fill="#000000"/>
+        <path d="M27.5 16 A11.5 11.5 0 0 1 39 21" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round"/>
+        <polygon points="40.5,23.5 36,21.5 40.5,18" fill="#000000"/>
+        <path d="M38.5 27 A11.5 11.5 0 0 1 28 33.5" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round"/>
+        <polygon points="25.5,33.5 29.5,30.5 30,36" fill="#000000"/>
+        <path d="M23 32 A11.5 11.5 0 0 1 13.5 25" fill="none" stroke="#000000" stroke-width="2.1" stroke-linecap="round"/>
+        <polygon points="12.5,22.5 17,24.5 12.2,27.5" fill="#000000"/>
+        <text x="48" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.2" font-weight="800" fill="#000000">INFO</text>
+        <text x="48" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.2" font-weight="800" fill="#000000">TRI</text>
+        <text x="30" y="38.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.6" font-weight="700" fill="#000000">TRI FACILE</text>
+      </g>`;
+  }
+
   // =========================================================================
   // 4. Label Size Presets & SVG Vector Layout Renderer
   // =========================================================================
   const SIZE_PRESETS = {
+    '40x30': { id: '40x30', wMm: 40, hMm: 30, label: '40×30mm 热敏', isA4: false },
     '50x30': { id: '50x30', wMm: 50, hMm: 30, label: '50×30mm', isA4: false },
     '60x40': { id: '60x40', wMm: 60, hMm: 40, label: '60×40mm', isA4: false },
+    '70x40': { id: '70x40', wMm: 70, hMm: 40, label: '70×40mm 热敏', isA4: false },
     '70x50': { id: '70x50', wMm: 70, hMm: 50, label: '70×50mm', isA4: false },
     '100x60': { id: '100x60', wMm: 100, hMm: 60, label: '100×60mm', isA4: false },
     'a4-8up': { id: 'a4-8up', wMm: 96, hMm: 68, label: 'A4 8-up', isA4: true },
@@ -537,6 +848,10 @@
       out += symbolAge03(sx, symY, iconH);
       sx += iconH * 1.02 + gap;
     }
+    if (syms.triman && sx + iconH * 1.5 <= W - pad - 8) {
+      out += symbolTriman(sx, symY, iconH);
+      sx += iconH * 1.5 + gap;
+    }
 
     // Active languages tag on right of symbol row
     const langTag = langs.map((l) => l.toUpperCase()).join('·');
@@ -544,10 +859,21 @@
       out += `<text x="${(W - pad - 8).toFixed(1)}" y="${(symTop + symRowH * 0.56).toFixed(1)}" text-anchor="end" font-family="ui-monospace, monospace" font-size="${(fsWarn * 0.96).toFixed(1)}" font-weight="700" fill="#475569">${escapeXml(langTag)}</text>`;
     }
 
-    // Bottom Barcode Zone (ISO/IEC 15417 Code-128B)
+    // Bottom Barcode Zone (ISO/IEC 15417 Code-128B) + optional GPSR Traceability QR Code
+    const showQr = Boolean(syms.qrCode && (item.traceUrl || options.traceUrl));
+    const qrText = (item.traceUrl || options.traceUrl || '').trim();
     const bcY = H - pad - barcodeH;
     out += `<line x1="${pad}" y1="${(bcY - 2).toFixed(1)}" x2="${(W - pad).toFixed(1)}" y2="${(bcY - 2).toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>`;
-    out += renderBarcodeSvgGroup(encoded, pad + 8, bcY + 3, innerW - 16, barcodeH - 6);
+    if (showQr && qrText) {
+      const qrSize = Math.min(barcodeH - 4, ultraCompact ? 62 : compact ? 74 : 96);
+      const qrX = W - pad - qrSize - 6;
+      const qrY = bcY + (barcodeH - qrSize) / 2;
+      const bcAvailW = Math.max(120, qrX - (pad + 12));
+      out += renderBarcodeSvgGroup(encoded, pad + 8, bcY + 3, bcAvailW, barcodeH - 6);
+      out += renderQrSvg(qrText, qrX, qrY, qrSize);
+    } else {
+      out += renderBarcodeSvgGroup(encoded, pad + 8, bcY + 3, innerW - 16, barcodeH - 6);
+    }
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${preset.wMm}mm" height="${preset.hMm}mm" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision">${out}</svg>`;
     return { svg, encoded, preset };
@@ -646,6 +972,145 @@
     { term: 'Instant Results', severity: 'caution', category: '夸大慎用', reason: '即时见效夸大承诺易触发客诉与平台广告风控。', reasonEn: 'Exaggerated performance timeline.', replacement: 'designed for fast, convenient use' },
     { term: 'Unbreakable', severity: 'caution', category: '夸大慎用', reason: '物理绝对词，跌落损坏易引发“描述不符”退货与差评。', reasonEn: 'Absolute durability claim invites disputes.', replacement: 'impact-resistant / shatter-resistant' },
     { term: 'Fireproof', severity: 'caution', category: '夸大慎用', reason: '绝对防火承诺存在法律责任隐患，通常应使用阻燃/耐高温。', reasonEn: 'Absolute safety term carries liability.', replacement: 'flame-retardant / heat-resistant' },
+
+    // --- EXPANDED SCHEDULE A LAW-FIRM TRO TRADEMARKS (GBC / Keith / David / HSP / Sriplaw / AM Sullivan) ---
+    { term: 'Dyson', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Dyson 强力维权吸尘器/吹风机配件及造型词。', reasonEn: 'Heavily enforced appliance IP.', replacement: 'cordless stick vacuum accessory' },
+    { term: 'Theragun', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: 'Therabody 对筋膜枪关键词与外观持续维权。', reasonEn: 'Actively enforced massage gun trademark.', replacement: 'percussion massage gun' },
+    { term: 'Squishmallows', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: 'Jazwares 高频起诉毛绒玩具蹭词与近似款。', reasonEn: 'Frequently litigated plush toy brand.', replacement: 'soft plush pillow toy' },
+    { term: 'Labubu', severity: 'tro', category: 'TRO 商标', lawFirm: 'Pop Mart', reason: '泡泡玛特核心潮玩 IP，周边公仔服饰侵权高危。', reasonEn: 'Strictly enforced designer toy IP.', replacement: 'collectible vinyl figure' },
+    { term: 'Pop Mart', severity: 'tro', category: 'TRO 商标', lawFirm: 'Pop Mart', reason: '盲盒潮玩强维权品牌名。', reasonEn: 'Protected blind-box toy trademark.', replacement: 'mystery collectible toy box' },
+    { term: 'Stussy', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '潮牌服饰高频 TRO 标的，严禁使用品牌词。', reasonEn: 'Actively litigated streetwear trademark.', replacement: 'streetwear graphic hoodie' },
+    { term: 'Carhartt', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '工装服饰强维权商标。', reasonEn: 'Protected workwear apparel brand.', replacement: 'heavy-duty canvas work jacket' },
+    { term: 'Patagonia', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '户外服饰高危商标，严禁借词引流。', reasonEn: 'Strictly enforced outdoor apparel brand.', replacement: 'fleece outdoor pullover' },
+    { term: 'The North Face', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'VF 集团核心户外品牌，TRO 常客。', reasonEn: 'Heavily enforced outdoor brand.', replacement: 'insulated winter puffer jacket' },
+    { term: 'Oakley', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Luxottica 旗下眼镜品牌，镜片配件高频冻结。', reasonEn: 'GBC-enforced eyewear trademark.', replacement: 'polarized sports sunglasses' },
+    { term: 'Ray-Ban', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Luxottica 核心太阳镜品牌，标题严禁出现。', reasonEn: 'Strictly enforced eyewear brand.', replacement: 'classic aviator sunglasses' },
+    { term: 'Tiffany', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '珠宝首饰与“Tiffany blue”高频维权。', reasonEn: 'Strictly enforced luxury jewelry IP.', replacement: 'sterling silver pendant / robin-egg blue' },
+    { term: 'Pandora', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '串珠手链类目高频起诉“compatible with Pandora”。', reasonEn: 'Frequently litigated charm bracelet IP.', replacement: 'European-style charm bracelet' },
+    { term: 'Cartier', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '腕表珠宝顶奢强维权标的。', reasonEn: 'Heavily enforced luxury trademark.', replacement: 'minimalist gold-tone bangle' },
+    { term: 'Burberry', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '格纹围巾服饰高频起诉品牌。', reasonEn: 'Protected luxury fashion IP.', replacement: 'classic plaid wool scarf' },
+    { term: 'Gucci', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '顶奢强维权红线商标。', reasonEn: 'Zero-tolerance luxury trademark.', replacement: 'retro stripe leather belt' },
+    { term: 'Louis Vuitton', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'LVMH 核心商标，严禁缩写或擦边词。', reasonEn: 'Zero-tolerance luxury trademark.', replacement: 'structured monogram-free tote' },
+    { term: 'Chanel', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '美妆包袋严打高危品牌。', reasonEn: 'Zero-tolerance luxury trademark.', replacement: 'quilted chain crossbody bag' },
+    { term: 'Hermes', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '包袋配饰高频维权商标。', reasonEn: 'Strictly enforced luxury brand.', replacement: 'structured leather top-handle bag' },
+    { term: 'Nike', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '运动鞋服高频维权商标。', reasonEn: 'Strictly enforced sportswear IP.', replacement: 'lightweight athletic running shoes' },
+    { term: 'Adidas', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '三条纹与品牌名强保护。', reasonEn: 'Strictly enforced sportswear IP.', replacement: 'breathable knit sneakers' },
+    { term: 'Converse', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '帆布鞋外观及品牌高危。', reasonEn: 'Protected footwear trademark.', replacement: 'classic canvas high-top shoes' },
+    { term: 'Vans', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '棋盘格滑板鞋高频维权。', reasonEn: 'Protected skate shoe trademark.', replacement: 'checkerboard slip-on sneakers' },
+    { term: 'Timberland', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '大黄靴经典品牌高危词。', reasonEn: 'Protected boot trademark.', replacement: 'waterproof nubuck work boots' },
+    { term: 'Dr. Martens', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '黄线马丁靴强保护商标。', reasonEn: 'Protected leather boot IP.', replacement: 'lace-up chunky leather boots' },
+    { term: 'New Balance', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'N 字标与鞋款词强维权。', reasonEn: 'Strictly enforced athletic footwear IP.', replacement: 'cushioned retro walking shoes' },
+    { term: 'Salomon', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '越野跑鞋近年高频起诉品牌。', reasonEn: 'Actively enforced outdoor shoe brand.', replacement: 'trail running grip shoes' },
+    { term: 'Arc\'teryx', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '冲锋衣顶流维权品牌。', reasonEn: 'Strictly enforced technical apparel IP.', replacement: '3-layer waterproof shell jacket' },
+    { term: 'Lululemon', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '瑜伽服裤高频 TRO 投诉品牌。', reasonEn: 'Actively enforced activewear trademark.', replacement: 'high-waist buttery yoga leggings' },
+    { term: 'Gymshark', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: '健身服饰受严格商标保护。', reasonEn: 'Protected fitness apparel brand.', replacement: 'seamless compression gym shorts' },
+    { term: 'Chrome Hearts', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '十字银饰服饰顶高危维权标的。', reasonEn: 'Heavily litigated jewelry/apparel IP.', replacement: 'gothic sterling silver ring' },
+    { term: 'Supreme', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '潮牌红底白字极高频维权。', reasonEn: 'Heavily enforced streetwear IP.', replacement: 'minimalist box-free logo tee' },
+    { term: 'AirPods', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Apple 无线耳机强商标，配件易误写侵权。', reasonEn: 'Apple registered trademark.', replacement: 'wireless Bluetooth earbuds case' },
+    { term: 'iPhone', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '需使用“compatible with iPhone”而非“iPhone case”。', reasonEn: 'Apple trademark; use nominative wording carefully.', replacement: 'compatible with 6.1-inch smartphone' },
+    { term: 'iPad', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Apple 平板商标，配件勿直接充当主词。', reasonEn: 'Apple registered trademark.', replacement: 'tablet protective folio cover' },
+    { term: 'MacBook', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Apple 笔记本商标，保护壳类目慎用。', reasonEn: 'Apple registered trademark.', replacement: '14-inch slim laptop sleeve' },
+    { term: 'Bluetooth', severity: 'tro', category: 'TRO 商标', lawFirm: 'SIG', reason: 'Bluetooth 属 SIG 认证商标，无授权成员勿乱标徽标。', reasonEn: 'Requires Bluetooth SIG qualification.', replacement: 'wireless 5.3 audio connection' },
+    { term: 'Qi2', severity: 'tro', category: 'TRO 商标', lawFirm: 'WPC', reason: 'WPC 无线充电认证商标，未认证禁标。', reasonEn: 'Certification mark requiring WPC approval.', replacement: 'magnetic wireless fast charger' },
+    { term: 'Thunderbolt', severity: 'tro', category: 'TRO 商标', lawFirm: 'Intel', reason: 'Intel 注册接口商标，普通 USB4 线勿冒标。', reasonEn: 'Intel registered connector trademark.', replacement: '40Gbps USB-C data cable' },
+    { term: 'HDMI', severity: 'tro', category: 'TRO 商标', lawFirm: 'HDMI LA', reason: 'HDMI 属授权许可商标，未交会员费禁印标。', reasonEn: 'Licensed connector trademark.', replacement: '4K HD digital video cable' },
+    { term: 'Spider-Man', severity: 'tro', category: 'TRO 商标', lawFirm: 'Disney', reason: '漫威迪士尼超级英雄，极高频 TRO。', reasonEn: 'Zero-tolerance Disney/Marvel IP.', replacement: 'web hero costume / comic wall art' },
+    { term: 'Marvel', severity: 'tro', category: 'TRO 商标', lawFirm: 'Disney', reason: '迪士尼旗下高频维权动漫宇宙。', reasonEn: 'Strictly enforced entertainment IP.', replacement: 'superhero comic theme' },
+    { term: 'Disney', severity: 'tro', category: 'TRO 商标', lawFirm: 'Disney', reason: '全球顶级版权/商标维权方。', reasonEn: 'Zero-tolerance copyright & trademark IP.', replacement: 'fairytale princess theme' },
+    { term: 'Mickey Mouse', severity: 'tro', category: 'TRO 商标', lawFirm: 'Disney', reason: '经典卡通形象高危商标版权。', reasonEn: 'Strictly protected Disney IP.', replacement: 'polka-dot cartoon mouse motif' },
+    { term: 'Pokemon', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '任天堂/TPC 全球严打卡牌与玩偶蹭词。', reasonEn: 'Heavily litigated gaming IP.', replacement: 'anime trading card binder' },
+    { term: 'Pikachu', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '高危二次元商标，严禁用于标题/变体。', reasonEn: 'Protected Nintendo/TPC character IP.', replacement: 'yellow lightning plush toy' },
+    { term: 'Sanrio', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '三丽鸥全系角色高频 TRO 发案。', reasonEn: 'Actively litigated character IP.', replacement: 'cute kawaii stationery set' },
+    { term: 'Hello Kitty', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '凯蒂猫极高危版权/商标标的。', reasonEn: 'Strictly enforced Sanrio character IP.', replacement: 'pastel bow cat accessories' },
+    { term: 'Kuromi', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '三丽鸥近年高频维权角色。', reasonEn: 'Actively litigated Sanrio character.', replacement: 'purple bunny gothic keychain' },
+    { term: 'Minecraft', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '微软 Mojang 游戏周边高危 IP。', reasonEn: 'Protected Microsoft gaming IP.', replacement: 'pixel block party supplies' },
+    { term: 'Roblox', severity: 'tro', category: 'TRO 商标', lawFirm: 'David', reason: '游戏派对/玩具类目常见维权词。', reasonEn: 'Protected gaming platform IP.', replacement: 'blocky avatar birthday decor' },
+    { term: 'Fortnite', severity: 'tro', category: 'TRO 商标', lawFirm: 'David', reason: 'Epic Games 核心维权 IP。', reasonEn: 'Protected Epic Games trademark.', replacement: 'battle royale gamer poster' },
+    { term: 'Paw Patrol', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: 'Spin Master 幼童玩具高频诉讼。', reasonEn: 'Actively litigated kids TV IP.', replacement: 'rescue puppy toy truck' },
+    { term: 'Peppa Pig', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: 'Hasbro 旗下高危儿童动漫 IP。', reasonEn: 'Strictly enforced Hasbro children IP.', replacement: 'cartoon pig family stickers' },
+    { term: 'Harry Potter', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '华纳兄弟魔杖/围巾极高频维权。', reasonEn: 'Strictly enforced Warner Bros IP.', replacement: 'wizard school robe / magic wand' },
+    { term: 'Star Wars', severity: 'tro', category: 'TRO 商标', lawFirm: 'Disney', reason: '卢卡斯影业光剑周边高频起诉。', reasonEn: 'Zero-tolerance Lucasfilm/Disney IP.', replacement: 'sci-fi LED light saber toy' },
+    { term: 'Batman', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'DC 漫画核心英雄商标。', reasonEn: 'Protected Warner/DC Comics IP.', replacement: 'dark knight bat cape costume' },
+    { term: 'Naruto', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '日漫高频发案周边 IP。', reasonEn: 'Protected anime franchise IP.', replacement: 'ninja headband cosplay prop' },
+    { term: 'One Piece', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '海贼王动漫模型服饰高频维权。', reasonEn: 'Protected anime franchise IP.', replacement: 'pirate straw hat cosplay' },
+    { term: 'Demon Slayer', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '鬼灭之刃格纹服饰高频投诉。', reasonEn: 'Actively enforced anime IP.', replacement: 'Japanese samurai cosplay cloak' },
+    { term: 'Taylor Swift', severity: 'tro', category: 'TRO 商标', lawFirm: 'David', reason: '明星姓名权/周边服饰高频诉讼。', reasonEn: 'Strictly enforced celebrity trademark.', replacement: 'retro pop concert bracelet' },
+    { term: 'Barbiecore', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Mattel 衍生词仍具商标混淆风险。', reasonEn: 'Derivative Mattel trademark risk.', replacement: 'hot pink glam aesthetic' },
+    { term: 'Hot Wheels', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Mattel 合金小车商标高危词。', reasonEn: 'Protected Mattel toy vehicle IP.', replacement: '1:64 die-cast racing car set' },
+    { term: 'Uno', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Mattel 纸牌游戏强商标。', reasonEn: 'Protected card game trademark.', replacement: 'color number family card game' },
+    { term: 'Monopoly', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Hasbro 桌游核心商标。', reasonEn: 'Protected Hasbro board game IP.', replacement: 'property trading board game' },
+    { term: 'Jenga', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '叠叠乐积木注册商标。', reasonEn: 'Registered tumbling tower trademark.', replacement: 'wooden stacking tower game' },
+    { term: 'Beyblade', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '陀螺玩具高频维权 IP。', reasonEn: 'Protected spinning top toy IP.', replacement: 'battling spinning top arena' },
+    { term: 'Tamagotchi', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '万代电子宠物注册商标。', reasonEn: 'Registered Bandai toy trademark.', replacement: 'digital virtual pet keychain' },
+    { term: 'Funko Pop', severity: 'tro', category: 'TRO 商标', lawFirm: 'Keith', reason: '大头潮玩手办强保护品牌。', reasonEn: 'Strictly enforced collectible brand.', replacement: 'bobblehead vinyl figure display' },
+    { term: 'Cricut', severity: 'tro', category: 'TRO 商标', lawFirm: 'AM Sullivan', reason: '刻字机乙烯基膜高频侵权词。', reasonEn: 'Protected crafting machine brand.', replacement: 'heat transfer vinyl sheets' },
+    { term: 'Keurig', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '咖啡机胶囊配件高频排查词。', reasonEn: 'Protected coffee maker trademark.', replacement: 'reusable single-serve coffee pod' },
+    { term: 'Nespresso', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '雀巢咖啡胶囊系统强商标。', reasonEn: 'Protected Nestle coffee system IP.', replacement: 'espresso capsule storage rack' },
+    { term: 'Vitamix', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '破壁机刀头杯体强商标。', reasonEn: 'Protected blender brand.', replacement: 'high-speed blender pitcher' },
+    { term: 'KitchenAid', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '厨师机配件类目高频下架。', reasonEn: 'Strictly enforced appliance brand.', replacement: 'stand mixer stainless bowl' },
+    { term: 'Le Creuset', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '珐琅铸铁锅强维权商标。', reasonEn: 'Protected cookware trademark.', replacement: 'enameled cast iron Dutch oven' },
+    { term: 'Lodge', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '铸铁煎锅配件保护商标。', reasonEn: 'Protected cast iron cookware brand.', replacement: 'pre-seasoned cast iron skillet' },
+    { term: 'Peloton', severity: 'tro', category: 'TRO 商标', lawFirm: 'AM Sullivan', reason: '动感单车座垫鞋配件常中招。', reasonEn: 'Actively enforced fitness equipment IP.', replacement: 'indoor cycling bike mat' },
+    { term: 'TRX', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: '悬挂训练带高频维权商标。', reasonEn: 'Strictly enforced fitness strap IP.', replacement: 'suspension resistance trainer' },
+    { term: 'Bosu', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: '半球平衡球强保护商标。', reasonEn: 'Registered balance trainer trademark.', replacement: 'half balance stability ball' },
+    { term: 'TheraBand', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: '弹力带复健品类常见投诉词。', reasonEn: 'Registered resistance band trademark.', replacement: 'latex-free exercise band' },
+    { term: 'Fitbit', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '智能表带配件禁直接当主品牌词。', reasonEn: 'Google/Fitbit registered trademark.', replacement: 'silicone fitness tracker band' },
+    { term: 'Garmin', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '户外运动手表配件慎用主词。', reasonEn: 'Protected GPS wearable trademark.', replacement: 'quick-release sports watch strap' },
+    { term: 'OtterBox', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '防摔手机壳强保护品牌。', reasonEn: 'Strictly enforced phone case brand.', replacement: 'rugged shockproof phone case' },
+    { term: 'Anker', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '3C 充电品牌词禁蹭流。', reasonEn: 'Protected electronics trademark.', replacement: '65W GaN fast wall charger' },
+    { term: 'Spigen', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '手机膜壳品牌保护词。', reasonEn: 'Protected mobile accessory brand.', replacement: 'tempered glass screen protector' },
+    { term: 'Mophie', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '背夹电池知名商标。', reasonEn: 'Protected power bank trademark.', replacement: 'portable battery charging case' },
+    { term: 'Roku', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '流媒体遥控器配件高频排查。', reasonEn: 'Protected streaming device brand.', replacement: 'universal TV replacement remote' },
+    { term: 'Ring', severity: 'tro', category: 'TRO 商标', lawFirm: 'Amazon', reason: '亚马逊自有门铃安防商标。', reasonEn: 'Amazon-owned smart security IP.', replacement: 'wireless video doorbell mount' },
+    { term: 'Echo Dot', severity: 'tro', category: 'TRO 商标', lawFirm: 'Amazon', reason: '亚马逊智能音箱商标，配件需注意合规声明。', reasonEn: 'Amazon-owned speaker trademark.', replacement: 'smart speaker tabletop stand' },
+    { term: 'Kindle', severity: 'tro', category: 'TRO 商标', lawFirm: 'Amazon', reason: '电子书阅读器商标，保护壳类目禁滥用。', reasonEn: 'Amazon-owned e-reader trademark.', replacement: '6.8-inch e-reader sleeve' },
+    { term: 'Tesla', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '汽车周边脚垫/挂件严禁印标或借名。', reasonEn: 'Strictly enforced automotive trademark.', replacement: 'EV center console organizer' },
+    { term: 'Harley-Davidson', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '摩托服饰徽章极高频 TRO。', reasonEn: 'Heavily litigated motorcycle brand.', replacement: 'vintage cruiser leather vest' },
+    { term: 'Yamaha', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '乐器摩托汽配受强商标保护。', reasonEn: 'Protected motorsports & music IP.', replacement: 'universal motorcycle mirror set' },
+    { term: 'DeWalt', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '黄黑电动工具与锂电包强维权。', reasonEn: 'Strictly enforced power tool IP.', replacement: '20V cordless drill battery pack' },
+    { term: 'Makita', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '电动工具电池兼容配件易踩雷。', reasonEn: 'Protected power tool trademark.', replacement: 'compact brushless driver kit' },
+    { term: 'Milwaukee', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '红黑工具品牌严禁未经授权标注。', reasonEn: 'Strictly enforced power tool brand.', replacement: 'heavy-duty tool storage pouch' },
+    { term: 'Snap-on', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '专业汽修工具强保护品牌。', reasonEn: 'Protected professional tool IP.', replacement: 'chrome vanadium wrench set' },
+    { term: 'Caraway', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '陶瓷不粘锅新兴维权品牌。', reasonEn: 'Protected DTC cookware brand.', replacement: 'ceramic non-stick saucepan set' },
+    { term: 'Olaplex', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '美发护发强维权品牌。', reasonEn: 'Actively enforced haircare trademark.', replacement: 'bond-building hair repair mask' },
+    { term: 'Kérastase', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '欧莱雅旗下高端美发商标。', reasonEn: 'Protected luxury haircare brand.', replacement: 'nourishing argan hair serum' },
+    { term: 'Sol de Janeiro', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '身体乳香氛爆品高危模仿词。', reasonEn: 'Actively enforced beauty brand.', replacement: 'vanilla caramel body mist' },
+    { term: 'Tatcha', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '护肤类目受保护品牌名。', reasonEn: 'Protected skincare trademark.', replacement: 'hydrating rice enzyme cream' },
+    { term: 'Glossier', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '彩妆及周边包袋受保护词。', reasonEn: 'Protected beauty trademark.', replacement: 'dewy tinted lip gloss' },
+    { term: 'Sephora', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '渠道品牌名禁用于自营商品引流。', reasonEn: 'Protected beauty retailer trademark.', replacement: 'gift-ready makeup brush set' },
+    { term: 'KONG', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '宠物耐咬橡胶玩具强保护品牌。', reasonEn: 'Actively enforced pet toy trademark.', replacement: 'durable rubber dog chew toy' },
+    { term: 'Furminator', severity: 'tro', category: 'TRO 商标', lawFirm: 'HSP', reason: '宠物去毛梳高频侵权词。', reasonEn: 'Registered pet grooming trademark.', replacement: 'undercoat deshedding pet brush' },
+    { term: 'BarkBox', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '宠物礼盒订阅品牌商标。', reasonEn: 'Protected pet brand trademark.', replacement: 'plush squeaky dog toy bundle' },
+    { term: 'Catit', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '猫咪饮水机滤芯配件保护词。', reasonEn: 'Protected pet fountain brand.', replacement: 'pet water fountain carbon filter' },
+    { term: 'Litter-Robot', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '自动猫砂盆配件高危词。', reasonEn: 'Protected automated litter box IP.', replacement: 'automatic litter box waste liner' },
+    { term: 'Simplehuman', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '家居感应垃圾桶/垃圾袋保护词。', reasonEn: 'Protected homeware trademark.', replacement: 'custom-fit drawstring trash bag' },
+    { term: 'Swiffer', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '宝洁拖把除尘纸强维权商标。', reasonEn: 'Registered P&G cleaning trademark.', replacement: 'disposable electrostatic mop pads' },
+    { term: 'Magic Eraser', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: 'Mr. Clean 纳米海绵高频踩雷词。', reasonEn: 'Registered P&G trademark.', replacement: 'melamine cleaning sponge' },
+    { term: 'Windex', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '玻璃清洁剂注册商标。', reasonEn: 'Registered SC Johnson trademark.', replacement: 'streak-free glass cleaner spray' },
+    { term: 'Febreze', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '除味喷雾宝洁商标。', reasonEn: 'Registered P&G trademark.', replacement: 'fabric odor neutralizer spray' },
+    { term: 'Tide Pod', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '洗衣凝珠宝洁商标。', reasonEn: 'Registered P&G trademark.', replacement: 'laundry detergent pods' },
+    { term: 'Gorilla Glue', severity: 'tro', category: 'TRO 商标', lawFirm: 'Sriplaw', reason: '强力胶水注册品牌商标。', reasonEn: 'Protected adhesive brand.', replacement: 'heavy-duty polyurethane glue' },
+    { term: 'Command Strip', severity: 'tro', category: 'TRO 商标', lawFirm: 'GBC', reason: '3M 无痕挂钩胶条高频误用。', reasonEn: 'Registered 3M trademark.', replacement: 'damage-free adhesive wall strips' },
+    { term: 'Plexiglas', severity: 'tro', category: 'TRO 商标', lawFirm: 'Arkema', reason: '亚克力板材注册商标。', reasonEn: 'Registered acrylic sheet trademark.', replacement: 'clear cast acrylic sheet (PMMA)' },
+    { term: 'Kevlar', severity: 'tro', category: 'TRO 商标', lawFirm: 'DuPont', reason: '杜邦芳纶纤维强保护商标。', reasonEn: 'Registered DuPont fiber trademark.', replacement: 'aramid cut-resistant fiber' },
+    { term: 'Lycra', severity: 'tro', category: 'TRO 商标', lawFirm: 'Lycra Co', reason: '弹性面料认证商标，需吊牌授权。', reasonEn: 'Registered elastane trademark.', replacement: 'spandex / elastane stretch blend' },
+    { term: 'Spandex-free FDA', severity: 'violation', category: '合规下架', reason: '混合虚假医疗监管承诺，触发审查。', reasonEn: 'Misleading regulatory claim.', replacement: 'latex-free soft knit fabric' },
+    { term: 'UL Listed', severity: 'violation', category: '合规下架', reason: '未取得真实 UL 档案号严禁宣称 UL Listed，易触发下架召回。', reasonEn: 'Requires verifiable UL file number.', replacement: 'tested to applicable electrical safety standards' },
+    { term: 'RoHS Certified', severity: 'violation', category: '合规下架', reason: '无实验室报告号泛写认证存在合规抽检风险。', reasonEn: 'Requires test report backup.', replacement: 'RoHS-compliant materials (test report available)' },
+    { term: 'BPA Free Guaranteed', severity: 'violation', category: '合规下架', reason: '绝对化材质保证需检测报告支撑。', reasonEn: 'Unsubstantiated absolute material claim.', replacement: 'made from BPA-free polypropylene (tested)' },
+    { term: 'Cures Arthritis', severity: 'violation', category: '合规下架', reason: '直接针对关节炎的医疗治愈违禁词。', reasonEn: 'Illegal arthritis cure claim.', replacement: 'provides gentle joint compression support' },
+    { term: 'Relieves Anxiety', severity: 'violation', category: '合规下架', reason: '精神疾病缓解宣称易触发医疗合规审核。', reasonEn: 'Restricted mental-health treatment claim.', replacement: 'promotes calm, relaxing comfort' },
+    { term: 'FDA Cleared', severity: 'violation', category: '合规下架', reason: '仅 510(k) 医疗器械可用 FDA Cleared，普通品乱写必下架。', reasonEn: 'Reserved for 510(k)-cleared devices.', replacement: 'gentle everyday home wellness accessory' },
+    { term: 'USDA Organic', severity: 'violation', category: '合规下架', reason: '美国农业部有机标须经授权机构年审认证。', reasonEn: 'Protected organic certification mark.', replacement: 'made with plant-based botanical extracts' },
+    { term: 'Amazon\'s Choice', severity: 'caution', category: '夸大慎用', reason: '禁止在标题或图片自封 Amazon 平台徽章。', reasonEn: 'Prohibited self-claimed Amazon badge.', replacement: 'popular everyday pick' },
+    { term: 'Doctor Approved', severity: 'caution', category: '夸大慎用', reason: '缺乏真实医师背书依据易触发平台下架。', reasonEn: 'Requires verifiable endorsement proof.', replacement: 'ergonomically designed for daily support' },
+    { term: 'Zero Risk', severity: 'caution', category: '夸大慎用', reason: '绝对无风险承诺违反欧美广告法规范。', reasonEn: 'Absolute risk-free promise.', replacement: 'easy setup and responsive support' },
+    { term: 'Permanent Hair Removal', severity: 'violation', category: '合规下架', reason: '仅 FDA 批准的电解设备可宣称永久脱毛，家用 IPL 禁止。', reasonEn: 'Restricted permanent medical claim.', replacement: 'long-lasting smooth skin reduction' },
+    { term: 'Anti-Aging Miracle', severity: 'caution', category: '夸大慎用', reason: '夸大抗衰违背 Meta/TikTok/Amazon 美妆审核政策。', reasonEn: 'Exaggerated anti-aging promise.', replacement: 'helps visibly soften fine lines' },
+    { term: 'Pesticide Free', severity: 'violation', category: '合规下架', reason: '涉及 EPA FIFRA 农药声明监管，须严格实证。', reasonEn: 'Triggers EPA FIFRA pesticide claim review.', replacement: 'naturally scented botanical spray' },
+    { term: '100% Waterproof', severity: 'caution', category: '夸大慎用', reason: '需明确 IP 等级（如 IP67），否则易遭差评与退货。', reasonEn: 'Specify exact IP rating instead.', replacement: 'IP67 water-resistant rated' },
+    { term: 'Hypoallergenic Certified', severity: 'violation', category: '合规下架', reason: '无标准认证机构的伪认证声明易遭欧盟抽查。', reasonEn: 'Unsubstantiated hypoallergenic certification.', replacement: 'formulated gently for sensitive skin' },
+    { term: 'Child-Safe Guaranteed', severity: 'caution', category: '夸大慎用', reason: '绝对安全承诺违背 GPSR 风险警示原则。', reasonEn: 'Avoid absolute child-safety guarantees.', replacement: 'EN 71 tested for ages 3+ (with adult supervision)' },
   ];
 
   // =========================================================================
@@ -662,7 +1127,7 @@
       statusPro: 'Pro 已激活',
       heroEyebrow: 'Regulation (EU) 2023/988 · 100% 离线浏览器本地处理',
       heroTitle: '欧盟 GPSR 六语种矢量标签 & TRO 违规词合规工作台',
-      heroLead: '纯原生数学绘制 ISO/IEC 15417 可扫描 Code-128B 矢量条码、标准 CE/UKCA/WEEE/ISO 警告符号与热敏/A4 毫米级打印排版；内置 6 国法定字段、6 大品类警示语与 80+ 高危 TRO 律所商标词库，数据永不上传第三方服务器。',
+      heroLead: '纯原生数学绘制 ISO/IEC 15417 可扫描 Code-128B 矢量条码、标准 CE/UKCA/WEEE/ISO 警告符号与热敏/A4 毫米级打印排版；内置 6 国法定字段、6 大品类警示语与 220+ 高危 TRO 律所商标词库，数据永不上传第三方服务器。',
       heroCtaLabel: '立即生成矢量标签',
       heroCtaBatch: 'CSV 批量导标',
       heroCtaTro: '扫描 Listing TRO 风险',
@@ -686,6 +1151,7 @@
       lblEcRep: '欧盟责任人 / 欧代信息 (EU Responsible Person · EC REP)',
       lblCategory: '法定安全警示语品类 (6 大类官方多语种词库)',
       lblCustomWarning: '补充警示或规格备注（可选，留空自动使用多语种法定词库）',
+      lblTraceUrl: '电子说明书 / 追溯二维码链接 (GPSR E-Manual & Traceability QR URL)',
       lblLangSelect: '打印语种组合 (EN / DE / FR / IT / ES / NL)',
       btnSelectAllLangs: '全选 6 语',
       lblSymbols: '标准 SVG 矢量合规符号开关',
@@ -710,12 +1176,18 @@
       btnUnlockPro: '输入 GPS1. 授权码解锁',
       e3Kicker: '引擎 03 · 跨境 Listing 风险离线扫描器',
       e3Title: '高危 TRO 商标词 & 平台医疗/绝对化违规词毫秒级体检',
-      e3Desc: '粘贴 Amazon / TikTok Shop / 独立站英文 Title、Bullet Points 或 Description，离线比对 80+ 真实高频踩雷词库，分级高亮并提供地道合规英文替换词与整改清单。',
+      e3Desc: '粘贴 Amazon / TikTok Shop / 独立站英文 Title、Bullet Points 或 Description，离线比对 220+ 真实高频踩雷词库，分级高亮并提供地道合规英文替换词与整改清单。',
       btnLoadSampleListing: '载入高危示例文案',
       btnExportTroMd: '导出整改清单 (.md)',
       troInputTitle: '粘贴英文 Listing 文案（Title / Bullets / Description）',
       btnClear: '清空',
       btnScanNow: '立即扫描',
+      troBulkTitle: '整店批量 Listing CSV 扫描（Amazon / Temu / TikTok）',
+      troBulkHint: '支持字段: sku, title, bullets, description（纯浏览器离线批量比对，绝不上传爆款数据）',
+      btnTroChooseCsv: '上传 Listing CSV',
+      btnTroCsvSample: '下载模板',
+      btnTroLoadSample: '载入 4 款示例',
+      btnTroExportBatch: '导出整店避雷报告 (.md)',
       troHighlightTitle: '命中片段分级高亮',
       troLegend: '红=TRO高危 · 琥珀=违规下架 · 蓝=夸大慎用',
       scoreUnit: '安全分',
@@ -730,7 +1202,7 @@
       fFree1: '6 国语种单张 GPSR 矢量标签无限生成与 SVG 下载',
       fFree2: 'ISO/IEC 15417 标准可扫描 Code-128B 条码',
       fFree3: 'CSV 批量解析预览前 2 张标签',
-      fFree4: '80+ 高危 TRO / 违规词离线扫描与整改导出',
+      fFree4: '220+ 高危 TRO / 违规词离线扫描与整改导出',
       ctaFree: '继续免费使用',
       tierExpBadge: '上新救急 · 代出快车',
       tierExpName: '人工快出救急包',
@@ -773,7 +1245,7 @@
       statusPro: 'Pro Active',
       heroEyebrow: 'Regulation (EU) 2023/988 · 100% Offline Local Processing',
       heroTitle: 'EU GPSR 6-Language Vector Labels & TRO Risk Scanner',
-      heroLead: 'Pure mathematical ISO/IEC 15417 scannable Code-128B vector barcodes, standard CE/UKCA/WEEE/ISO marks, and thermal/A4 millimeter print layouts. Built-in 6-language regulatory lexicon and 80+ high-risk TRO trademark rules — zero data leaves your browser.',
+      heroLead: 'Pure mathematical ISO/IEC 15417 scannable Code-128B vector barcodes, standard CE/UKCA/WEEE/ISO marks, and thermal/A4 millimeter print layouts. Built-in 6-language regulatory lexicon and 220+ high-risk TRO trademark rules — zero data leaves your browser.',
       heroCtaLabel: 'Generate Vector Label',
       heroCtaBatch: 'Batch CSV Pipeline',
       heroCtaTro: 'Scan Listing for TRO',
@@ -797,6 +1269,7 @@
       lblEcRep: 'EU Responsible Person (EC REP)',
       lblCategory: 'Statutory Safety Warning Category (6 Languages)',
       lblCustomWarning: 'Extra Note / Spec (optional)',
+      lblTraceUrl: 'E-Manual / Traceability QR URL (GPSR)',
       lblLangSelect: 'Print Languages (EN / DE / FR / IT / ES / NL)',
       btnSelectAllLangs: 'Select All 6',
       lblSymbols: 'Standard Vector Compliance Symbols',
@@ -821,12 +1294,18 @@
       btnUnlockPro: 'Unlock with GPS1. Key',
       e3Kicker: 'Engine 03 · Offline Listing Risk Scanner',
       e3Title: 'High-Risk TRO Trademark & Policy Violation Scanner',
-      e3Desc: 'Paste your Amazon, TikTok Shop, or store English Title, Bullets, or Description to highlight 80+ risky terms with compliant English alternatives and a Markdown checklist export.',
+      e3Desc: 'Paste your Amazon, TikTok Shop, or store English Title, Bullets, or Description to highlight 220+ risky terms with compliant English alternatives and a Markdown checklist export.',
       btnLoadSampleListing: 'Load Risky Sample',
       btnExportTroMd: 'Export Checklist (.md)',
       troInputTitle: 'Paste English Listing Copy (Title / Bullets / Description)',
       btnClear: 'Clear',
       btnScanNow: 'Scan Now',
+      troBulkTitle: 'Bulk Storefront Listing CSV Scanner (Amazon / Temu / TikTok)',
+      troBulkHint: 'Columns: sku, title, bullets, description — 100% offline scan, zero data uploaded.',
+      btnTroChooseCsv: 'Upload Listing CSV',
+      btnTroCsvSample: 'CSV Template',
+      btnTroLoadSample: 'Load 4 Samples',
+      btnTroExportBatch: 'Export Store Report (.md)',
       troHighlightTitle: 'Highlighted Risk Spans',
       troLegend: 'Red=TRO High · Amber=Policy Violation · Blue=Caution',
       scoreUnit: 'Safety',
@@ -841,7 +1320,7 @@
       fFree1: 'Unlimited single 6-language GPSR vector label & SVG downloads',
       fFree2: 'ISO/IEC 15417 scannable Code-128B barcodes',
       fFree3: 'CSV batch preview for the first 2 SKUs',
-      fFree4: '80+ TRO / policy scanner with Markdown export',
+      fFree4: '220+ TRO / policy scanner with Markdown export',
       ctaFree: 'Use Free Now',
       tierExpBadge: 'Express Service',
       tierExpName: 'Done-For-You Pack',
@@ -889,7 +1368,16 @@
     ecRep: 'EuroTrust Compliance GmbH | Friedrichstrasse 123, 10117 Berlin, DE | eurep@eurotrust-example.eu',
     category: 'general',
     customWarning: '',
+    traceUrl: 'https://docs.apexsmart.example/manual/cbo-m4',
   };
+
+  const SAMPLE_TRO_CSV = [
+    'sku,title,bullets,description',
+    'SKU-AMZ-001,"Heavy Duty Velcro Phone Grip Compatible with MagSafe & Stanley","Best Seller! Lifetime Warranty and Money Back Guarantee","Safer than Popsocket or OtterBox cases. Eco-friendly packaging."',
+    'SKU-AMZ-002,"Plush Cartoon Cat Toy Inspired by Hello Kitty & Kuromi","Soft Squishmallows feel for kids aged 3+","Ideal gift next to Barbie or LEGO brick sets."',
+    'SKU-AMZ-003,"FDA Approved Silicone Scalp Massager - 100% Antibacterial","Treats Acne & Cures Eczema with Miracle Instant Results","CE Approved and UL Listed wellness tool."',
+    'SKU-AMZ-004,"Silicone Cable Organizer 4-Pack for Desk & Travel","Flexible BPA-free matte finish with clean adhesive base","Tested for everyday cable management in home and office spaces."',
+  ].join('\n');
 
   const SAMPLE_CSV = [
     'sku,product_name,model,batch,origin,category,manufacturer,ec_rep,warning',
@@ -927,12 +1415,15 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       isoWarn: true,
       age03: false,
       ecRepBox: true,
+      triman: true,
+      qrCode: true,
     },
     recycleCode: 'PAP 21',
     barcodeMode: 'compact',
     batchItems: [],
     troFilter: 'all',
     lastTroReport: null,
+    troBatchResults: [],
     license: null, // { valid: true, email, key, payload }
   };
 
@@ -1241,6 +1732,7 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       ecRep: document.getElementById('fEcRep').value.trim(),
       category: document.getElementById('fCategory').value,
       customWarning: document.getElementById('fCustomWarning').value.trim(),
+      traceUrl: (document.getElementById('fTraceUrl') && document.getElementById('fTraceUrl').value.trim()) || '',
     };
   }
 
@@ -1251,6 +1743,7 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       symbols: state.symbols,
       recycleCode: state.recycleCode,
       barcodeMode: state.barcodeMode,
+      traceUrl: (document.getElementById('fTraceUrl') && document.getElementById('fTraceUrl').value.trim()) || '',
     };
   }
 
@@ -1539,6 +2032,148 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
     showToast(state.lang === 'zh' ? '已导出整改清单 .md' : 'Exported remediation checklist .md');
   }
 
+  function parseCsvMatrix(rawText) {
+    const text = String(rawText || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text[i];
+      const next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cell += '"'; i += 1; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cell += ch; }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(cell.trim());
+        cell = '';
+      } else if (ch === '\r' && next === '\n') {
+        row.push(cell.trim());
+        rows.push(row);
+        row = [];
+        cell = '';
+        i += 1;
+      } else if (ch === '\n' || ch === '\r') {
+        row.push(cell.trim());
+        rows.push(row);
+        row = [];
+        cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell.trim());
+      rows.push(row);
+    }
+    return rows.filter((r) => r.some((v) => v.length > 0));
+  }
+
+  function runTroBatchScan(csvText) {
+    const matrix = parseCsvMatrix(csvText);
+    if (matrix.length === 0) {
+      state.troBatchResults = [];
+      renderTroBatchResults();
+      return;
+    }
+    const header = matrix[0].map((h) => h.toLowerCase().replace(/[^a-z0-9_]/g, ''));
+    const hasHeader = header.includes('sku') || header.includes('title');
+    const start = hasHeader ? 1 : 0;
+    const findCol = (names, fb) => {
+      for (const n of names) {
+        const idx = header.indexOf(n);
+        if (idx !== -1) return idx;
+      }
+      return fb;
+    };
+    const iSku = hasHeader ? findCol(['sku', 'asin', 'id'], 0) : 0;
+    const iTitle = hasHeader ? findCol(['title', 'name', 'product_title'], 1) : 1;
+    const iBullets = hasHeader ? findCol(['bullets', 'bullet_points', 'features'], 2) : 2;
+    const iDesc = hasHeader ? findCol(['description', 'desc', 'body'], 3) : 3;
+
+    const results = [];
+    for (let i = start; i < matrix.length; i += 1) {
+      const r = matrix[i];
+      const sku = r[iSku] || `ROW-${i}`;
+      const combined = [r[iTitle] || '', r[iBullets] || '', r[iDesc] || ''].filter(Boolean).join('\n');
+      const report = scanListingText(combined);
+      results.push({ sku, title: r[iTitle] || '', report });
+    }
+    state.troBatchResults = results;
+    renderTroBatchResults();
+  }
+
+  function renderTroBatchResults() {
+    const badge = document.getElementById('troBulkCountBadge');
+    const box = document.getElementById('troBatchResults');
+    if (!badge || !box) return;
+    const rows = state.troBatchResults || [];
+    badge.textContent = `${rows.length} SKUs`;
+    if (rows.length === 0) {
+      box.innerHTML = `<div class="alert-box">${state.lang === 'zh' ? '点击“载入 4 款示例”或上传你的 Amazon/Temu 商品 CSV，一次扫描整店 TRO 高危词。' : 'Click Load 4 Samples or upload your listing CSV to batch-scan your storefront.'}</div>`;
+      return;
+    }
+    const bodyHtml = rows.map((item) => {
+      const r = item.report;
+      const scCls = r.score >= 85 ? 'ok' : r.score >= 60 ? 'warn' : 'danger';
+      const topTerms = r.findings.slice(0, 4).map((f) => {
+        const cls = f.severity === 'tro' ? 'danger' : f.severity === 'violation' ? 'warn' : '';
+        return `<span class="spec-badge ${cls}">${escapeHtml(f.term)}${f.lawFirm ? ' · ' + escapeHtml(f.lawFirm) : ''}</span>`;
+      }).join('');
+      const more = r.findings.length > 4 ? `<span class="spec-badge">+${r.findings.length - 4}</span>` : '';
+      return `
+        <tr>
+          <td class="mono"><strong>${escapeHtml(item.sku)}</strong></td>
+          <td class="tabular"><span class="spec-badge ${scCls}">${r.score}/100</span></td>
+          <td class="tabular">${r.counts.tro} / ${r.counts.violation} / ${r.counts.caution}</td>
+          <td><div class="tro-bulk-terms">${topTerms || `<span class="spec-badge ok">PASS</span>`}${more}</div></td>
+        </tr>`;
+    }).join('');
+    box.innerHTML = `
+      <div class="tro-bulk-table-wrap">
+        <table class="tro-bulk-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>${state.lang === 'zh' ? '安全分' : 'Score'}</th>
+              <th>${state.lang === 'zh' ? 'TRO / 违规 / 慎用' : 'TRO / Viol / Caut'}</th>
+              <th>${state.lang === 'zh' ? '核心命中词（含律所标注）' : 'Top Flagged Terms'}</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function exportTroBatchMarkdown() {
+    const rows = state.troBatchResults || [];
+    if (rows.length === 0) {
+      showToast(state.lang === 'zh' ? '请先载入或上传 Listing CSV' : 'Load or upload a Listing CSV first');
+      return;
+    }
+    const lines = [
+      '# ComplianceMark GPSR Studio — Storefront Bulk TRO Audit Report',
+      '',
+      `- Generated: ${new Date().toISOString().slice(0, 10)}`,
+      `- Total SKUs Scanned: **${rows.length}**`,
+      `- Lexicon Coverage: **${TRO_LEXICON.length} terms** (GBC / Keith / David / HSP / Sriplaw / AM Sullivan + Platform Policies)`,
+      '',
+      '| SKU | Safety Score | High TRO | Violations | Caution | Flagged Terms & Replacements |',
+      '| :--- | :---: | :---: | :---: | :---: | :--- |',
+    ];
+    for (const item of rows) {
+      const r = item.report;
+      const fixStr = r.findings.map((f) => `\`${f.term}\` → \`${f.replacement}\``).join('; ') || 'PASS';
+      lines.push(`| \`${item.sku}\` | ${r.score}/100 | ${r.counts.tro} | ${r.counts.violation} | ${r.counts.caution} | ${fixStr} |`);
+    }
+    lines.push('', '---', 'Generated 100% offline by **ComplianceMark GPSR Studio** (SoloForge Labs).');
+    downloadFile('storefront-tro-bulk-report.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+    showToast(state.lang === 'zh' ? '已导出整店避雷报告 .md' : 'Exported bulk TRO report .md');
+  }
+
   // =========================================================================
   // 14. Theme & Language Switching
   // =========================================================================
@@ -1606,10 +2241,12 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
     });
 
     // Single label inputs
-    ['fProductName', 'fSku', 'fModel', 'fBatch', 'fOrigin', 'fManufacturer', 'fEcRep', 'fCategory', 'fCustomWarning']
+    ['fProductName', 'fSku', 'fModel', 'fBatch', 'fOrigin', 'fManufacturer', 'fEcRep', 'fCategory', 'fCustomWarning', 'fTraceUrl']
       .forEach((id) => {
-        document.getElementById(id).addEventListener('input', renderSinglePreview);
-        document.getElementById(id).addEventListener('change', renderSinglePreview);
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', renderSinglePreview);
+        el.addEventListener('change', renderSinglePreview);
       });
 
     // Auto-suggest toy warning symbol when selecting toy category
@@ -1695,6 +2332,8 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
       document.getElementById('fEcRep').value = SAMPLE_SINGLE.ecRep;
       document.getElementById('fCategory').value = SAMPLE_SINGLE.category;
       document.getElementById('fCustomWarning').value = SAMPLE_SINGLE.customWarning;
+      const traceEl = document.getElementById('fTraceUrl');
+      if (traceEl) traceEl.value = SAMPLE_SINGLE.traceUrl;
       renderSinglePreview();
       showToast(state.lang === 'zh' ? '已重置为标准示例' : 'Reset to standard sample');
     });
@@ -1799,6 +2438,29 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
     });
     document.getElementById('exportTroMdBtn').addEventListener('click', exportTroMarkdown);
 
+    // Bulk TRO Listing CSV scanner
+    const troCsvInput = document.getElementById('troCsvFile');
+    document.getElementById('troChooseCsvBtn').addEventListener('click', () => troCsvInput.click());
+    troCsvInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        runTroBatchScan(String(reader.result || ''));
+        showToast(state.lang === 'zh' ? `已扫描 ${state.troBatchResults.length} 款 Listing` : `Scanned ${state.troBatchResults.length} listings`);
+      };
+      reader.readAsText(f, 'utf-8');
+    });
+    document.getElementById('troDownloadCsvSampleBtn').addEventListener('click', () => {
+      downloadFile('listing-tro-scan-template.csv', '\uFEFF' + SAMPLE_TRO_CSV, 'text/csv;charset=utf-8');
+      showToast(state.lang === 'zh' ? '已下载 Listing CSV 模板' : 'Downloaded Listing CSV template');
+    });
+    document.getElementById('troLoadSampleCsvBtn').addEventListener('click', () => {
+      runTroBatchScan(SAMPLE_TRO_CSV);
+      showToast(state.lang === 'zh' ? '已扫描 4 款示例 Listing' : 'Scanned 4 sample listings');
+    });
+    document.getElementById('troExportBatchMdBtn').addEventListener('click', exportTroBatchMarkdown);
+
     document.querySelectorAll('[data-tro-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-tro-filter]').forEach((b) => b.classList.remove('btn-primary'));
@@ -1868,6 +2530,7 @@ Unlike cheap Styrofoam or Tupperware knockoffs, our miracle unbreakable organize
     document.getElementById('csvTextarea').value = SAMPLE_CSV;
     state.batchItems = parseCsv(SAMPLE_CSV);
     document.getElementById('troInput').value = SAMPLE_LISTING;
+    runTroBatchScan(SAMPLE_TRO_CSV);
     const allFilter = document.getElementById('filterAllBtn');
     if (allFilter) allFilter.classList.add('btn-primary');
 

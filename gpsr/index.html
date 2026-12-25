@@ -78,7 +78,7 @@
             </span>
             <h1 data-i18n="heroTitle">欧盟 GPSR 六语种矢量标签 &amp; TRO 违规词合规工作台</h1>
             <p class="hero-lead" data-i18n="heroLead">
-              纯原生数学绘制 ISO/IEC 15417 可扫描 Code-128B 矢量条码、标准 CE/UKCA/WEEE/ISO 警告符号与热敏/A4 毫米级打印排版；内置 6 国法定字段、6 大品类警示语与 80+ 高危 TRO 律所商标词库，数据永不上传第三方服务器。
+              纯原生数学绘制 ISO/IEC 15417 可扫描 Code-128B 矢量条码、标准 CE/UKCA/WEEE/ISO 警告符号与热敏/A4 毫米级打印排版；内置 6 国法定字段、6 大品类警示语与 220+ 高危 TRO 律所商标词库，数据永不上传第三方服务器。
             </p>
             <div class="hero-cta-row">
               <a class="btn btn-primary" href="#label">
@@ -197,6 +197,10 @@
                   <label for="fCustomWarning" data-i18n="lblCustomWarning">补充警示或规格备注（可选，留空自动使用多语种法定词库）</label>
                   <input class="input" id="fCustomWarning" type="text" placeholder="e.g. Max input: 5V/2A | Keep away from moisture">
                 </div>
+                <div class="field span-2">
+                  <label for="fTraceUrl" data-i18n="lblTraceUrl">电子说明书 / 追溯二维码链接 (GPSR E-Manual &amp; Traceability QR URL)</label>
+                  <input class="input mono" id="fTraceUrl" type="url" value="https://docs.apexsmart.example/manual/cbo-m4" placeholder="https://your-domain.com/manual/sku-001">
+                </div>
               </div>
 
               <!-- Language Selection -->
@@ -229,6 +233,8 @@
                   <label class="chip-check is-active"><input type="checkbox" value="isoWarn" checked> ISO 警告三角</label>
                   <label class="chip-check"><input type="checkbox" value="age03"> 0-3 禁幼童</label>
                   <label class="chip-check is-active"><input type="checkbox" value="ecRepBox" checked> EC REP 框</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="triman" checked> FR Triman 回收</label>
+                  <label class="chip-check is-active"><input type="checkbox" value="qrCode" checked> GPSR 追溯二维码</label>
                 </div>
                 <div class="form-grid" style="margin-top:10px">
                   <div class="field">
@@ -258,8 +264,10 @@
                   <span class="field-hint tabular" id="activeSizeHint">70 × 50 mm</span>
                 </div>
                 <div class="preset-row" id="sizePresetRow">
+                  <button type="button" class="preset-btn" data-size="40x30">40×30mm 热敏</button>
                   <button type="button" class="preset-btn" data-size="50x30">50×30mm</button>
                   <button type="button" class="preset-btn" data-size="60x40">60×40mm</button>
+                  <button type="button" class="preset-btn" data-size="70x40">70×40mm 热敏</button>
                   <button type="button" class="preset-btn active" data-size="70x50">70×50mm</button>
                   <button type="button" class="preset-btn" data-size="100x60">100×60mm</button>
                   <button type="button" class="preset-btn" data-size="a4-8up">A4 8-up</button>
@@ -454,6 +462,30 @@
             </div>
           </div>
         </div>
+
+        <!-- Bulk Listing CSV TRO Scanner -->
+        <div class="panel tro-bulk-card" style="margin-top:18px">
+          <div class="panel-header">
+            <span class="panel-title">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span data-i18n="troBulkTitle">整店批量 Listing CSV 扫描（Amazon / Temu / TikTok）</span>
+            </span>
+            <span class="spec-badge ok tabular" id="troBulkCountBadge">0 SKUs</span>
+          </div>
+          <div class="panel-body">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <span class="field-hint" data-i18n="troBulkHint">支持字段: sku, title, bullets, description（纯浏览器离线批量比对，绝不上传爆款数据）</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <input type="file" id="troCsvFile" accept=".csv,text/csv" class="sr-only">
+                <button type="button" class="btn btn-sm" id="troChooseCsvBtn" data-i18n="btnTroChooseCsv">上传 Listing CSV</button>
+                <button type="button" class="btn btn-sm" id="troDownloadCsvSampleBtn" data-i18n="btnTroCsvSample">下载模板</button>
+                <button type="button" class="btn btn-sm" id="troLoadSampleCsvBtn" data-i18n="btnTroLoadSample">载入 4 款示例</button>
+                <button type="button" class="btn btn-sm btn-primary" id="troExportBatchMdBtn" data-i18n="btnTroExportBatch">导出整店避雷报告 (.md)</button>
+              </div>
+            </div>
+            <div id="troBatchResults"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -483,7 +515,7 @@
               <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree1">6 国语种单张 GPSR 矢量标签无限生成与 SVG 下载</span></li>
               <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree2">ISO/IEC 15417 标准可扫描 Code-128B 条码</span></li>
               <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree3">CSV 批量解析预览前 2 张标签</span></li>
-              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree4">80+ 高危 TRO / 违规词离线扫描与整改导出</span></li>
+              <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="fFree4">220+ 高危 TRO / 违规词离线扫描与整改导出</span></li>
             </ul>
             <a class="btn" href="#label" data-i18n="ctaFree">继续免费使用</a>
           </div>

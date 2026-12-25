@@ -115,9 +115,9 @@
       loadSample: '载入示范工厂参数',
       geoFormTitle: '工厂 6 项核心采集信息',
       geoScoreTitle: 'AI 搜索引擎准备度实时评分',
-      exportNote: '预览与复制免费开放；Pro (GEO1.) 解锁 6 件套一键导出下载。',
+      exportNote: '预览与复制免费开放；Pro (GEO1.) 解锁 7 件套一键导出下载。',
       copyCurrent: '复制当前文件',
-      exportAllSix: '一键导出全部 6 件套',
+      exportAllSix: '一键导出全部 7 件套',
       docsEyebrow: 'Multi-Currency Export Documentation',
       docsTitle: '外贸 B2B 专业单证联动工作台',
       docsDesc: '一次录入 SKU、单价与外箱尺寸，实时联动 Quotation / PI / CI / PL 四类国际单证，精准自动合计箱数、CBM、毛重、净重与总金额。',
@@ -425,11 +425,11 @@
     const clearBtn = $('clearLicenseBtn');
     if (state.license && state.license.valid) {
       pill.classList.add('active');
-      txt.textContent = `Pro (${state.license.payload.t.toUpperCase()}) · ${state.license.payload.o}`;
+      txt.textContent = state.license.payload.t.toUpperCase() === 'FACTORY' ? 'Pro · Factory' : 'Pro Active';
       clearBtn.style.display = 'inline-flex';
       $('geoExportNote').innerHTML =
         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>` +
-        `<span>${state.lang === 'zh' ? '已激活 Pro 授权，可一键导出全部 6 件套部署文件。' : 'Pro license verified — full 6-file batch export unlocked.'}</span>`;
+        `<span>${state.lang === 'zh' ? '已激活 Pro 授权，可一键导出全部 7 件套部署文件。' : 'Pro license verified — full 7-file batch export unlocked.'}</span>`;
     } else {
       pill.classList.remove('active');
       txt.textContent = I18N[state.lang].licenseFree;
@@ -627,7 +627,9 @@
 
     const robotsTxt = `# GeoPulse Exporter — AI Search & GEO robots.txt Patch\n# Domain: ${c.baseUrl}\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: *\nAllow: /\n# Disallow: /admin/\n# Disallow: /wp-admin/\n\nSitemap: ${c.baseUrl}/sitemap.xml\n`;
 
-    const guideMd = `# 10-Minute GEO Deployment Guide — ${c.company}\n\n1. Upload \`llms.txt\` and \`llms-full.txt\` to \`${c.baseUrl}/\`.\n2. Merge \`robots-geo-patch.txt\` into \`${c.baseUrl}/robots.txt\`.\n3. Embed \`schema-b2b-manufacturer.jsonld\` inside \`<head>\` wrapped in \`<script type="application/ld+json">\`, then verify JSON syntax.\n4. Paste \`buyer-faq-section.html\` into your homepage or FAQ section.\n5. Add hreflang tags: ${c.languages.map((l) => `\`${l}\``).join(', ')} plus \`x-default\`.\n`;
+    const guideMd = `# 10-Minute GEO Deployment Guide — ${c.company}\n\n1. Upload \`llms.txt\` and \`llms-full.txt\` to \`${c.baseUrl}/\`.\n2. Merge \`robots-geo-patch.txt\` into \`${c.baseUrl}/robots.txt\`.\n3. Embed \`schema-b2b-manufacturer.jsonld\` inside \`<head>\` wrapped in \`<script type="application/ld+json">\`, then verify JSON syntax.\n4. Paste \`buyer-faq-section.html\` into your homepage or FAQ section.\n5. Add hreflang tags: ${c.languages.map((l) => `\`${l}\``).join(', ')} plus \`x-default\`.\n6. Complete \`entity-consistency-checklist.md\` across Alibaba, Made-in-China, LinkedIn & Google Business.\n`;
+
+    const entityMd = `# Cross-Platform Entity Consistency Checklist — ${c.company}\n\n> **Honesty Note**: GEO strengthens machine-readable entity accuracy across AI assistants. It does **not** guarantee instant #1 rankings.\n\n## Canonical Source of Truth\n- Legal Name: \`${c.company}\`\n- Domain: \`${c.baseUrl}/\`\n- Location: \`${c.city}\`\n- Certifications: \`${c.certs.join(', ')}\`\n- Email: \`${c.email}\`\n- WhatsApp: \`${c.whatsapp || 'Add verified WhatsApp'}\`\n- MOQ: \`${c.moq}\`\n- Lead Time: \`${c.leadTime}\`\n\n## 5-Platform Alignment Matrix\n| Platform | Name | Domain | Address | Certs | Contact |\n|---|---|---|---|---|---|\n| Official Website | [ ] | [ ] | [ ] | [ ] | [ ] |\n| Alibaba International | [ ] | [ ] | [ ] | [ ] | [ ] |\n| Made-in-China / Global Sources | [ ] | [ ] | [ ] | [ ] | [ ] |\n| LinkedIn Company Page | [ ] | [ ] | [ ] | [ ] | [ ] |\n| Google Business Profile | [ ] | [ ] | [ ] | [ ] | [ ] |\n`;
 
     generatedFiles = {
       'llms.txt': llmsTxt,
@@ -635,10 +637,30 @@
       'schema-b2b-manufacturer.jsonld': JSON.stringify(jsonLdObj, null, 2) + '\n',
       'buyer-faq-section.html': faqHtml,
       'robots-geo-patch.txt': robotsTxt,
+      'entity-consistency-checklist.md': entityMd,
       'IMPLEMENTATION-GUIDE.md': guideMd,
     };
 
     $('geoCodeViewer').textContent = generatedFiles[state.activeGeoFile] || '';
+    updateBenchmarkStrip(score);
+  }
+
+  function updateBenchmarkStrip(myScore) {
+    const youEl = $('benchYouScore');
+    const noteEl = $('benchDeltaNote');
+    const peerDomEl = $('benchPeerDomain');
+    const peerScoreEl = $('benchPeerScore');
+    if (!youEl || !noteEl || !peerScoreEl) return;
+    youEl.textContent = String(myScore);
+    const peerScore = Math.max(0, Math.min(100, Number(peerScoreEl.value) || 0));
+    const avgGap = (myScore - 49.4).toFixed(1);
+    const peerGap = myScore - peerScore;
+    const avgTxt = Number(avgGap) >= 0 ? `+${avgGap}` : avgGap;
+    const peerTxt = peerGap >= 0 ? `+${peerGap}` : String(peerGap);
+    const peerDom = (peerDomEl && peerDomEl.value.trim()) || 'competitor';
+    noteEl.textContent = state.lang === 'zh'
+      ? `对比 10 家真实出口工厂均分 (49.4)：${avgTxt} 分 ｜ 对比同行 ${peerDom} (${peerScore})：${peerTxt} 分`
+      : `vs 10-factory avg (49.4): ${avgTxt} pts | vs ${peerDom} (${peerScore}): ${peerTxt} pts`;
   }
 
   // Trade Docs Workbench
@@ -885,6 +907,37 @@ Deliver:
       copyText(generatedFiles[state.activeGeoFile] || '');
     });
 
+    if ($('benchPeerDomain')) {
+      $('benchPeerDomain').addEventListener('input', () => updateBenchmarkStrip(Number($('geoScoreNum').textContent) || 0));
+    }
+    if ($('benchPeerScore')) {
+      $('benchPeerScore').addEventListener('input', () => updateBenchmarkStrip(Number($('geoScoreNum').textContent) || 0));
+    }
+    if ($('benchExportMdBtn')) {
+      $('benchExportMdBtn').addEventListener('click', () => {
+        const myScore = Number($('geoScoreNum').textContent) || 0;
+        const peerDom = ($('benchPeerDomain').value.trim()) || 'competitor.com';
+        const peerScore = Math.max(0, Math.min(100, Number($('benchPeerScore').value) || 0));
+        const company = $('geoCompany').value.trim() || 'Your Factory';
+        const gap = myScore - peerScore;
+        const md = [
+          `# 1v1 AI GEO Gap Summary — ${company} vs ${peerDom}`,
+          '',
+          `- Your Site Score: **${myScore} / 100**`,
+          `- Competitor (${peerDom}) Score: **${peerScore} / 100**`,
+          `- Gap (You − Peer): **${gap >= 0 ? '+' + gap : gap} pts**`,
+          `- 10 Real China Export Factories Benchmark Avg: **49.4 / 100** (Product Schema pass rate: **0 / 8**)`,
+          '',
+          'Run full automated live comparison with GeoPulse CLI:',
+          '```bash',
+          `python3 cli/geopulse.py benchmark --url https://${($('geoDomain').value.trim() || 'your-factory.com')} --competitor-url https://${peerDom} --company "${company}" --competitor-name "${peerDom}" --out 1v1-benchmark.html --md 1v1-benchmark.md`,
+          '```',
+        ].join('\n');
+        downloadFile('geo-1v1-gap-summary.md', md);
+        showToast(state.lang === 'zh' ? '已导出 1v1 差距报告 .md' : 'Exported 1v1 gap report .md');
+      });
+    }
+
     $('geoDownloadAllBtn').addEventListener('click', () => {
       if (!state.license || !state.license.valid) {
         $('licenseModal').classList.add('open');
@@ -900,7 +953,7 @@ Deliver:
       Object.entries(generatedFiles).forEach(([fname, content], idx) => {
         setTimeout(() => downloadFile(`${prefix}-${fname}`, content), idx * 140);
       });
-      showToast(state.lang === 'zh' ? '正在导出全部 6 件套部署文件' : 'Exporting all 6 deployment files');
+      showToast(state.lang === 'zh' ? '正在导出全部 7 件套部署文件' : 'Exporting all 7 deployment files');
     });
 
     // Docs events

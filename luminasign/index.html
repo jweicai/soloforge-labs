@@ -86,6 +86,10 @@
             <span data-i18n="trustShip">7–10 Business Days Express</span>
           </span>
         </div>
+        <div class="zero-deposit-banner" role="note">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="zeroDepositNote">Zero Deposit Traps — Real All-In Delivered Price ($169–$589). No $20 deposit tricks; express shipping, UL/CE power kit &amp; 1:1 drilling template included.</span>
+        </div>
       </div>
     </section>
 
@@ -96,6 +100,15 @@
         <div class="stage-col">
           <div class="stage-toolbar">
             <div id="wallPills" class="wall-pills" role="group" aria-label="Wall backgrounds"></div>
+            <div class="stage-upload-actions">
+              <input id="wallPhotoUpload" type="file" accept="image/*" hidden />
+              <button id="uploadWallBtn" type="button" class="wall-pill wall-pill-accent">
+                <span data-i18n="uploadWallBtn">+ Your Wall Photo</span>
+              </button>
+              <button id="clearWallBtn" type="button" class="wall-pill" hidden>
+                <span data-i18n="clearWallBtn">Reset Wall</span>
+              </button>
+            </div>
             <div class="light-switch" role="group" aria-label="Lighting mode">
               <button type="button" class="light-btn" data-lighting="day">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
@@ -126,6 +139,7 @@
                 <span class="standoff bl" aria-hidden="true"></span>
                 <span class="standoff br" aria-hidden="true"></span>
                 <div id="signTextPreview" class="sign-text font-modern_sans">VELVET&#10;ROASTERY</div>
+                <img id="signLogoPreview" class="sign-logo-preview" alt="Custom glowing logo preview" hidden />
               </div>
               <div class="dim-ruler tabular">
                 <span class="dim-line" aria-hidden="true"></span>
@@ -179,24 +193,49 @@
                 <span data-i18n="ctaLogo">Custom Logo RFQ</span>
               </a>
             </div>
+            <div class="quote-guarantee-line" data-i18n="quoteGuaranteeLine">
+              All-in transparent price · 4-hour burn-in video before dispatch · 100% free remake if damaged in transit
+            </div>
           </div>
         </div>
 
         <!-- Configurator Controls -->
         <div class="controls-col">
-          <!-- Step 1: Text -->
+          <!-- Step 1: Text or Custom Logo Mode -->
           <div class="ctrl-card">
             <div class="ctrl-head">
-              <span class="ctrl-title"><span class="step-num">1</span><span data-i18n="stepText">Your Sign Text (1–3 Lines)</span></span>
+              <span class="ctrl-title"><span class="step-num">1</span><span data-i18n="stepText">Your Sign Text or Custom Logo</span></span>
               <span id="lineCount" class="ctrl-hint tabular">2 / 3 lines</span>
             </div>
-            <textarea id="signTextInput" class="area-input" rows="2" maxlength="48" placeholder="Enter business name or tagline">VELVET
+            <div class="mode-switch-row" role="group" aria-label="Sign mode">
+              <button id="modeTextBtn" type="button" class="mode-btn active" data-i18n="modeTextLabel">Text Sign</button>
+              <button id="modeLogoBtn" type="button" class="mode-btn" data-i18n="modeLogoLabel">Custom Logo PNG / SVG</button>
+            </div>
+            <div id="textModePanel">
+              <textarea id="signTextInput" class="area-input" rows="2" maxlength="48" placeholder="Enter business name or tagline">VELVET
 ROASTERY</textarea>
-            <div class="preset-row">
-              <button type="button" class="preset-chip" data-preset="OPEN LATE">OPEN LATE</button>
-              <button type="button" class="preset-chip" data-preset="VELVET&#10;ROASTERY">VELVET ROASTERY</button>
-              <button type="button" class="preset-chip" data-preset="Glow Atelier">Glow Atelier</button>
-              <button type="button" class="preset-chip" data-preset="THE LOUNGE&#10;EST. 2026">THE LOUNGE</button>
+              <div class="preset-row">
+                <button type="button" class="preset-chip" data-preset="OPEN LATE">OPEN LATE</button>
+                <button type="button" class="preset-chip" data-preset="VELVET&#10;ROASTERY">VELVET ROASTERY</button>
+                <button type="button" class="preset-chip" data-preset="Glow Atelier">Glow Atelier</button>
+                <button type="button" class="preset-chip" data-preset="THE LOUNGE&#10;EST. 2026">THE LOUNGE</button>
+              </div>
+            </div>
+            <div id="logoModePanel" hidden>
+              <input id="logoUploadInput" type="file" accept="image/png,image/svg+xml,image/webp" hidden />
+              <div class="logo-upload-row">
+                <button id="triggerLogoUploadBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="uploadLogoBtn">Upload Logo (PNG / SVG)</button>
+                <button id="loadSampleLogoBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="sampleLogoBtn">Try Sample Emblem</button>
+              </div>
+              <div class="logo-slider-row">
+                <label for="logoScaleSlider" class="ctrl-hint" data-i18n="logoScaleLbl">Logo Scale</label>
+                <input id="logoScaleSlider" type="range" min="45" max="115" value="88" />
+                <span id="logoScaleValue" class="ctrl-hint tabular">88%</span>
+              </div>
+              <div class="logo-slider-row" style="justify-content:space-between;">
+                <span class="ctrl-hint" data-i18n="dragHint">Drag the sign directly on the wall to position it.</span>
+                <button id="resetSignPosBtn" type="button" class="preset-chip" data-i18n="resetPosBtn">Center Position</button>
+              </div>
             </div>
           </div>
 
@@ -312,6 +351,28 @@ ROASTERY</textarea>
             <h3 data-i18n="proc3Title">3. Express Door-to-Door Delivery</h3>
             <p data-i18n="proc3Body">Ships in reinforced neutral corner-guarded packaging with mounting hardware and a 1:1 drilling template. Arrives in 7–10 business days.</p>
           </article>
+        </div>
+
+        <div class="box-guarantee-card">
+          <div class="box-col">
+            <h3 data-i18n="boxTitle">What&apos;s In The Box (Every Order)</h3>
+            <ul class="box-list">
+              <li data-i18n="boxItem1">Custom Commercial LED / 3D Backlit Sign (pre-mounted on clear or contour acrylic)</li>
+              <li data-i18n="boxItem2">Country-Matched UL / CE / UKCA / SAA Certified Power Supply &amp; Lead Wire</li>
+              <li data-i18n="boxItem3">Brushed Stainless Wall Standoffs, Anchors &amp; Screws</li>
+              <li data-i18n="boxItem4">1:1 Printed Wall Drilling Template (align &amp; install in under 15 minutes)</li>
+              <li data-i18n="boxItem5">Optional RF Wireless Remote Dimmer (+$19)</li>
+            </ul>
+          </div>
+          <div class="box-col guarantee-col">
+            <h3 data-i18n="guarTitle">10-Day Delivery &amp; Risk-Free Guarantee</h3>
+            <ul class="box-list">
+              <li data-i18n="guarItem1"><strong>Zero Deposit Traps:</strong> Exact all-in delivered price shown upfront — no surprise balance quotes.</li>
+              <li data-i18n="guarItem2"><strong>4-Hour Burn-In Video:</strong> We film your lit sign after a 4-hour test before it leaves the studio.</li>
+              <li data-i18n="guarItem3"><strong>Free Transit Damage Remake:</strong> If any acrylic or LED section arrives damaged, we remake &amp; reship free.</li>
+              <li data-i18n="guarItem4"><strong>2-Year Commercial Warranty:</strong> Full coverage on LED modules and power transformers.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

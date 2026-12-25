@@ -1408,15 +1408,36 @@ mark.hl-caution {
   .container {
     padding: 0 12px;
   }
+  .brand {
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-name {
+    font-size: 13.5px;
+    max-width: 146px;
+  }
   .brand-sub {
     display: none;
   }
   .header-actions {
-    gap: 5px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .license-pill {
-    padding: 5px 8px;
+    padding: 4px 7px;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .header-actions .btn-sm {
+    padding: 5px 7px;
     font-size: 11px;
+  }
+  .header-actions .btn-icon {
+    width: 28px;
+    height: 28px;
   }
   .btn-label-desktop {
     display: none;
@@ -1458,6 +1479,44 @@ mark.hl-caution {
   .legal-card {
     padding: 18px;
   }
+}
+
+/* Bulk TRO Scanner Table */
+.tro-bulk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.tro-bulk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tro-bulk-table th,
+.tro-bulk-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tro-bulk-table th {
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tro-bulk-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tro-bulk-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 /* Vector-Accurate Physical Millimeter Print Engine */
